@@ -68,7 +68,7 @@
     .header-title { font-size: 16px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.4px; text-shadow: 0 2px 4px rgba(0,0,0,0.3); }
     .header-year { font-size: 13px; font-weight: 700; color: #bfdbfe; margin-top: 2px; }
     
-    /* === THANH ĐIỀU HƯỚNG 12 TAB NỔI 3D === */
+    /* === THANH ĐIỀU HƯỚNG 13 TAB NỔI 3D === */
     .nav-tabs {
       display: grid; grid-template-columns: repeat(2, 1fr);
       background: #cbd5e1;
@@ -90,7 +90,7 @@
     }
     .nav-tab-btn:hover { background: linear-gradient(180deg, #ffffff 0%, #e0f2fe 100%); border-color: #93c5fd; border-bottom-color: #60a5fa; color: #1d4ed8; }
     .nav-tab-btn:active { transform: translateY(2.5px); border-bottom-width: 1px; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.12); }
-    .nav-tab-btn.active { background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%); color: #ffffff; border: 1px solid #3b82f6; border-bottom: 3.5px solid #1e3a8a; box-shadow: 0 4px 10px rgba(29, 78, 216, 0.35); }
+    .nav-tab-btn.active { background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%) !important; color: #ffffff !important; border: 1px solid #3b82f6 !important; border-bottom: 3.5px solid #1e3a8a !important; box-shadow: 0 4px 10px rgba(29, 78, 216, 0.35); }
 
     /* === KHUNG TÌM KIẾM & CARD === */
     .search-card {
@@ -221,24 +221,25 @@
       <div class="header-year">NĂM HỌC 2026 - 2027</div>
     </div>
 
-    <!-- THANH ĐIỀU HƯỚNG 12 TAB NỔI 3D -->
+    <!-- THANH ĐIỀU HƯỚNG 13 TAB NỔI 3D -->
     <div class="nav-tabs">
-      <button class="nav-tab-btn active" onclick="switchTab('tkb')">📅 Tra Cứu TKB</button>
-      <button class="nav-tab-btn" onclick="switchTab('lichtuan')">📆 Lịch Tuần</button>
-      <button class="nav-tab-btn" onclick="switchTab('lichthang')">🗓️ Lịch Tháng</button>
-      <button class="nav-tab-btn" onclick="switchTab('trucdtn')">🎖️ Trực ĐTN</button>
-      <button class="nav-tab-btn" onclick="switchTab('thidua')">🏆 Thi Đua Chi Đoàn</button>
-      <button class="nav-tab-btn" onclick="switchTab('daythay')">📚 Tổ trưởng/ Tổ phó CM</button>
-      <button class="nav-tab-btn" onclick="switchTab('danhba')">📞 Danh Bạ GV</button>
-      <button class="nav-tab-btn" onclick="switchTab('codo')">🚩 Trực Cờ Đỏ</button>
-      <button class="nav-tab-btn" onclick="switchTab('khnhatruong')">🏫 Kế Hoạch Nhà Trường</button>
-      <button class="nav-tab-btn" onclick="switchTab('khdoantn')">📋 Kế Hoạch Đoàn TN</button>
-      <button class="nav-tab-btn" style="grid-column: span 2; background: linear-gradient(180deg, #eff6ff 0%, #dbeafe 100%); border-color: #93c5fd; border-bottom-color: #2563eb; color: #1e3a8a;" onclick="switchTab('gvcn')">👩‍🏫 GVCN Báo Cáo Nghỉ Học / Đi Muộn Có Phép</button>
-      <button class="nav-tab-btn" style="grid-column: span 2; background: linear-gradient(180deg, #fefce8 0%, #fef08a 100%); border-color: #facc15; border-bottom-color: #ca8a04; color: #854d0e;" onclick="switchTab('thongke')">📊 Bảng Theo Dõi Sĩ Số & Nề Nếp Trong Ngày</button>
+      <button class="nav-tab-btn active" data-tab="tkb" onclick="switchTab('tkb')">📅 Tra Cứu TKB</button>
+      <button class="nav-tab-btn" data-tab="lichtuan" onclick="switchTab('lichtuan')">📆 Lịch Tuần</button>
+      <button class="nav-tab-btn" data-tab="lichthang" onclick="switchTab('lichthang')">🗓️ Lịch Tháng</button>
+      <button class="nav-tab-btn" data-tab="trucdtn" onclick="switchTab('trucdtn')">🎖️ Trực ĐTN</button>
+      <button class="nav-tab-btn" data-tab="thidua" onclick="switchTab('thidua')">🏆 Thi Đua Chi Đoàn</button>
+      <button class="nav-tab-btn" data-tab="daythay" onclick="switchTab('daythay')">📚 Tổ trưởng/ Tổ phó CM</button>
+      <button class="nav-tab-btn" data-tab="danhba" onclick="switchTab('danhba')">📞 Danh Bạ GV</button>
+      <button class="nav-tab-btn" data-tab="codo" onclick="switchTab('codo')">🚩 Trực Cờ Đỏ</button>
+      <button class="nav-tab-btn" data-tab="khnhatruong" onclick="switchTab('khnhatruong')">🏫 Kế Hoạch Nhà Trường</button>
+      <button class="nav-tab-btn" data-tab="khdoantn" onclick="switchTab('khdoantn')">📋 Kế Hoạch Đoàn TN</button>
+      <button class="nav-tab-btn" data-tab="gvcn" style="grid-column: span 2; background: linear-gradient(180deg, #eff6ff 0%, #dbeafe 100%); border-color: #93c5fd; border-bottom-color: #2563eb; color: #1e3a8a;" onclick="switchTab('gvcn')">👩‍🏫 GVCN Báo Cáo Nghỉ Học / Đi Muộn Có Phép</button>
+      <button class="nav-tab-btn" data-tab="thongke" style="background: linear-gradient(180deg, #fefce8 0%, #fef08a 100%); border-color: #facc15; border-bottom-color: #ca8a04; color: #854d0e;" onclick="switchTab('thongke')">📊 Theo Dõi Sĩ Số & Nề Nếp</button>
+      <button class="nav-tab-btn" data-tab="theodoidaythay" style="background: linear-gradient(180deg, #ecfdf5 0%, #d1fae5 100%); border-color: #6ee7b7; border-bottom-color: #059669; color: #065f46;" onclick="switchTab('theodoidaythay')">📑 Bảng Theo Dõi Dạy Thay</button>
     </div>
 
     <!-- TAB 1: TRA CỨU TKB -->
-    <div id="tabTKB">
+    <div id="tabTKB" class="tab-pane">
       <div class="search-card">
         <span class="search-icon">🔍</span>
         <input type="text" id="teacherInput" class="search-input" placeholder="Gõ tên GV (vd: tung, chinh, hien)..." autocomplete="off">
@@ -254,7 +255,7 @@
     </div>
 
     <!-- TAB 2: LỊCH TUẦN -->
-    <div id="tabLichTuan" style="display:none;">
+    <div id="tabLichTuan" class="tab-pane" style="display:none;">
       <div class="schedule-card">
         <div class="schedule-header-bar">
           <div class="schedule-title">📆 Lịch Công Tác Tuần</div>
@@ -265,7 +266,7 @@
     </div>
 
     <!-- TAB 3: LỊCH THÁNG -->
-    <div id="tabLichThang" style="display:none;">
+    <div id="tabLichThang" class="tab-pane" style="display:none;">
       <div class="schedule-card">
         <div class="schedule-header-bar">
           <div class="schedule-title">🗓️ Kế Hoạch / Lịch Tháng</div>
@@ -276,7 +277,7 @@
     </div>
 
     <!-- TAB 4: LỊCH TRỰC ĐTN -->
-    <div id="tabTrucDTN" style="display:none;">
+    <div id="tabTrucDTN" class="tab-pane" style="display:none;">
       <div class="schedule-card">
         <div class="schedule-header-bar">
           <div class="schedule-title">🎖️ Lịch Trực Đoàn Thanh Niên</div>
@@ -287,7 +288,7 @@
     </div>
 
     <!-- TAB 5: THI ĐUA CHI ĐOÀN -->
-    <div id="tabThiDua" style="display:none;">
+    <div id="tabThiDua" class="tab-pane" style="display:none;">
       <div class="schedule-card">
         <div class="schedule-header-bar">
           <div class="schedule-title">🏆 Điểm Thi Đua Các Chi Đoàn</div>
@@ -298,7 +299,7 @@
     </div>
 
     <!-- TAB 6: TỔ TRƯỞNG / TỔ PHÓ CM -->
-    <div id="tabDayThay" style="display:none;">
+    <div id="tabDayThay" class="tab-pane" style="display:none;">
       <div style="background:#fef2f2; border:1.5px solid #f87171; padding:10px 12px; border-radius:10px; margin-bottom:10px; box-shadow: 0 2px 6px rgba(185, 28, 28, 0.08);">
         <label style="font-size:12px; font-weight:800; color:#b91c1c; display:block; margin-bottom:4px;">
           🔑 MẬT KHẨU TỔ TRƯỞNG / TỔ PHÓ CHUYÊN MÔN (*):
@@ -440,7 +441,7 @@
     </div>
 
     <!-- TAB 7: DANH BẠ GIÁO VIÊN -->
-    <div id="tabDanhBa" style="display:none;">
+    <div id="tabDanhBa" class="tab-pane" style="display:none;">
       <div class="search-card">
         <span class="search-icon">🔍</span>
         <input type="text" id="dbSearchInput" class="search-input" placeholder="Tìm theo tên, môn hoặc chức vụ..." oninput="filterDanhBa()">
@@ -449,7 +450,7 @@
     </div>
 
     <!-- TAB 8: TRỰC CỜ ĐỎ -->
-    <div id="tabCoDo" style="display:none;">
+    <div id="tabCoDo" class="tab-pane" style="display:none;">
       <div class="card-codo">
         <div style="font-size:14px; font-weight:800; color:#b91c1c; margin-bottom:10px; text-transform:uppercase; text-align:center;">
           🚩 Điểm Danh Đi Học Muộn & Nề Nếp Cổng Trường
@@ -562,7 +563,7 @@
     </div>
 
     <!-- TAB 9: KẾ HOẠCH NHÀ TRƯỜNG -->
-    <div id="tabKhNhaTruong" style="display:none;">
+    <div id="tabKhNhaTruong" class="tab-pane" style="display:none;">
       <div class="schedule-card">
         <div class="schedule-header-bar">
           <div class="schedule-title">🏫 Kế Hoạch Nhà Trường</div>
@@ -573,7 +574,7 @@
     </div>
 
     <!-- TAB 10: KẾ HOẠCH ĐOÀN THANH NIÊN -->
-    <div id="tabKhDoanTn" style="display:none;">
+    <div id="tabKhDoanTn" class="tab-pane" style="display:none;">
       <div class="schedule-card">
         <div class="schedule-header-bar">
           <div class="schedule-title">📋 Kế Hoạch Đoàn Thanh Niên</div>
@@ -584,7 +585,7 @@
     </div>
 
     <!-- TAB 11: GVCN BÁO CÁO NGHỈ HỌC / ĐI MUỘN CÓ PHÉP (NHIỀU HỌC SINH) -->
-    <div id="tabGvcn" style="display:none;">
+    <div id="tabGvcn" class="tab-pane" style="display:none;">
       <div class="card-daythay" style="border-color:#93c5fd; background:#f8fafc;">
         <div style="font-size:14px; font-weight:800; color:#1e3a8a; margin-bottom:4px; text-transform:uppercase; text-align:center;">
           👩‍🏫 GVCN Báo Cáo Sĩ Số & Xin Phép Học Sinh
@@ -644,7 +645,7 @@
     </div>
 
     <!-- TAB 12: BẢNG THEO DÕI SĨ SỐ & NỀ NẾP TRỰC TUYẾN TRONG NGÀY -->
-    <div id="tabThongKe" style="display:none;">
+    <div id="tabThongKe" class="tab-pane" style="display:none;">
       <div class="schedule-card">
         <div class="schedule-header-bar">
           <div class="schedule-title">📊 Sĩ Số & Nề Nếp Trực Tuyến</div>
@@ -696,6 +697,57 @@
         <!-- BẢNG DỮ LIỆU CHI TIẾT -->
         <div id="tkTableContainer">
           <div class="placeholder-state">Đang tải dữ liệu sĩ số & nề nếp...</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 13: BẢNG THEO DÕI DẠY THAY TRỰC TUYẾN -->
+    <div id="tabTheoDoiDayThay" class="tab-pane" style="display:none;">
+      <div class="schedule-card">
+        <div class="schedule-header-bar">
+          <div class="schedule-title">📑 Bảng Theo Dõi Dạy Thay</div>
+          <div style="display:flex; gap:5px; align-items:center; flex-wrap:wrap;">
+            <select id="dtCheDoXem" class="form-control" style="padding:4px 8px; font-size:12px; width:auto; font-weight:700;" onchange="doiCheDoXemDayThay()">
+              <option value="thang" selected>📅 Trong tháng này</option>
+              <option value="ngay">📆 Theo ngày chọn</option>
+              <option value="tatca">🗂️ Toàn bộ năm học</option>
+            </select>
+            <input type="date" id="dtNgayXem" class="form-control" style="padding:4px 8px; font-size:12px; width:auto; display:none;" onchange="taiTabTheoDoiDayThay()">
+            <button type="button" onclick="taiTabTheoDoiDayThay()" style="padding:5px 9px; border-radius:7px; border:1px solid #cbd5e1; background:#ecfdf5; color:#047857; font-weight:700; font-size:12px; cursor:pointer;">🔄 Tải lại</button>
+          </div>
+        </div>
+
+        <!-- 3 THẺ THỐNG KÊ NHANH -->
+        <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:6px; margin-bottom:10px;">
+          <div style="background:#f0fdf4; border:1px solid #bbf7d0; border-left:4px solid #16a34a; border-radius:8px; padding:7px 8px;">
+            <div style="font-size:10.5px; font-weight:700; color:#166534;">🟢 ĐÃ DUYỆT</div>
+            <div id="kpiDtDaDuyet" style="font-size:16px; font-weight:800; color:#16a34a; margin-top:2px;">0 tiết</div>
+          </div>
+          <div style="background:#fefce8; border:1px solid #fde047; border-left:4px solid #ca8a04; border-radius:8px; padding:7px 8px;">
+            <div style="font-size:10.5px; font-weight:700; color:#854d0e;">🟡 CHỜ DUYỆT</div>
+            <div id="kpiDtChoDuyet" style="font-size:16px; font-weight:800; color:#ca8a04; margin-top:2px;">0 tiết</div>
+          </div>
+          <div style="background:#fef2f2; border:1px solid #fecaca; border-left:4px solid #dc2626; border-radius:8px; padding:7px 8px;">
+            <div style="font-size:10.5px; font-weight:700; color:#991b1b;">🔴 TỪ CHỐI</div>
+            <div id="kpiDtTuChoi" style="font-size:16px; font-weight:800; color:#dc2626; margin-top:2px;">0 tiết</div>
+          </div>
+        </div>
+
+        <!-- BỘ LỌC 3 CHIỀU -->
+        <div style="display:flex; gap:6px; margin-bottom:10px; flex-wrap:wrap;">
+          <select id="dtFilterTrangThai" class="form-control" style="flex:1; min-width:125px; font-size:12px; padding:6px;" onchange="renderBangTheoDoiDayThay()">
+            <option value="ALL">📋 Tất cả trạng thái</option>
+            <option value="da_duyet">✅ Đã duyệt</option>
+            <option value="cho_duyet">⏳ Chờ duyệt</option>
+            <option value="tu_choi">❌ Từ chối</option>
+          </select>
+          <input type="text" id="dtFilterGv" class="form-control" style="flex:1.3; min-width:130px; font-size:12px; padding:6px;" placeholder="Tìm tên GV nhờ/thay..." oninput="renderBangTheoDoiDayThay()">
+          <input type="text" id="dtFilterLopMon" class="form-control" style="flex:0.9; min-width:95px; font-size:12px; padding:6px;" placeholder="Lớp / Môn..." oninput="renderBangTheoDoiDayThay()">
+        </div>
+
+        <!-- BẢNG DỮ LIỆU CHI TIẾT -->
+        <div id="dtTableContainer">
+          <div class="placeholder-state">Đang tải danh sách dạy thay...</div>
         </div>
       </div>
     </div>
@@ -840,9 +892,26 @@
       { key: "doan thanh tung", label: "Thầy Đoàn Thanh Tùng (BT Đoàn)", role: "⭐ BÍ THƯ ĐOÀN" }
     ];
 
+    // ==================== HÀM TIỆN ÍCH CHUẨN MÚI GIỜ VIỆT NAM ====================
+    function getLocalTodayISO() {
+      const now = new Date();
+      const offsetMs = now.getTimezoneOffset() * 60000;
+      return new Date(now.getTime() - offsetMs).toISOString().split('T')[0];
+    }
+
+    function removeVietnameseTones(str) {
+      if (!str) return "";
+      return str.toString().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[đĐ]/g, "d").toLowerCase().trim().replace(/\s+/g, " ");
+    }
+
     // ==================== HÀM GỌI API CHUẨN (GET & POST) ====================
-    async function apiGet(fnName) {
-      const url = `${GAS_API_URL}?fn=${encodeURIComponent(fnName)}&_t=${Date.now()}`;
+    async function apiGet(fnName, queryParams) {
+      let url = `${GAS_API_URL}?fn=${encodeURIComponent(fnName)}&_t=${Date.now()}`;
+      if (queryParams) {
+        Object.keys(queryParams).forEach(k => {
+          url += `&${encodeURIComponent(k)}=${encodeURIComponent(queryParams[k])}`;
+        });
+      }
       const res = await fetch(url);
       return await res.json();
     }
@@ -871,10 +940,11 @@
 
     window.onload = async function() {
       themBuoiDayThay();
-      const todayStr = new Date().toISOString().split('T')[0];
+      const todayStr = getLocalTodayISO();
       document.getElementById("nhNgayHop").value = todayStr;
       document.getElementById("gvcnNgayBaoCao").value = todayStr;
       document.getElementById("tkNgayXem").value = todayStr;
+      document.getElementById("dtNgayXem").value = todayStr;
 
       // 1. Nạp ngay dữ liệu từ bộ nhớ đệm trình duyệt (nếu có) để App hiện lên dưới 0.1 giây
       try {
@@ -899,28 +969,23 @@
       }
     };
 
-    function removeVietnameseTones(str) {
-      if (!str) return "";
-      return str.toString().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[đĐ]/g, "d").toLowerCase().trim().replace(/\s+/g, " ");
-    }
-
     function switchTab(tab) {
-      document.querySelectorAll('.nav-tab-btn').forEach(b => b.classList.remove('active'));
-      ['tabTKB', 'tabLichTuan', 'tabLichThang', 'tabTrucDTN', 'tabThiDua', 'tabDayThay', 'tabDanhBa', 'tabCoDo', 'tabKhNhaTruong', 'tabKhDoanTn', 'tabGvcn', 'tabThongKe'].forEach(id => {
-        document.getElementById(id).style.display = 'none';
+      document.querySelectorAll('.nav-tab-btn').forEach(b => {
+        b.classList.toggle('active', b.getAttribute('data-tab') === tab);
       });
+      document.querySelectorAll('.tab-pane').forEach(p => p.style.display = 'none');
 
-      const tabMap = {
-        'tkb': [0, 'tabTKB'], 'lichtuan': [1, 'tabLichTuan'], 'lichthang': [2, 'tabLichThang'],
-        'trucdtn': [3, 'tabTrucDTN'], 'thidua': [4, 'tabThiDua'], 'daythay': [5, 'tabDayThay'],
-        'danhba': [6, 'tabDanhBa'], 'codo': [7, 'tabCoDo'], 'khnhatruong': [8, 'tabKhNhaTruong'],
-        'khdoantn': [9, 'tabKhDoanTn'], 'gvcn': [10, 'tabGvcn'], 'thongke': [11, 'tabThongKe']
+      const paneMap = {
+        'tkb': 'tabTKB', 'lichtuan': 'tabLichTuan', 'lichthang': 'tabLichThang',
+        'trucdtn': 'tabTrucDTN', 'thidua': 'tabThiDua', 'daythay': 'tabDayThay',
+        'danhba': 'tabDanhBa', 'codo': 'tabCoDo', 'khnhatruong': 'tabKhNhaTruong',
+        'khdoantn': 'tabKhDoanTn', 'gvcn': 'tabGvcn', 'thongke': 'tabThongKe',
+        'theodoidaythay': 'tabTheoDoiDayThay'
       };
 
-      const target = tabMap[tab];
-      if (!target) return;
-      document.querySelectorAll('.nav-tab-btn')[target[0]].classList.add('active');
-      document.getElementById(target[1]).style.display = 'block';
+      const targetId = paneMap[tab];
+      if (!targetId) return;
+      document.getElementById(targetId).style.display = 'block';
 
       if (tab === 'lichtuan') taiTabLichTuan();
       if (tab === 'lichthang') taiTabLichThang();
@@ -935,13 +1000,18 @@
       if (tab === 'khnhatruong') taiTabKhNhaTruong();
       if (tab === 'khdoantn') taiTabKhDoanTn();
       if (tab === 'gvcn') {
-        document.getElementById("gvcnNgayBaoCao").value = new Date().toISOString().split('T')[0];
+        document.getElementById("gvcnNgayBaoCao").value = getLocalTodayISO();
         taiTabCoDo(false);
       }
       if (tab === 'thongke') {
         const inpNgay = document.getElementById("tkNgayXem");
-        if (!inpNgay.value) inpNgay.value = new Date().toISOString().split('T')[0];
+        if (!inpNgay.value) inpNgay.value = getLocalTodayISO();
         taiTabThongKe();
+      }
+      if (tab === 'theodoidaythay') {
+        const inpNgayDt = document.getElementById("dtNgayXem");
+        if (!inpNgayDt.value) inpNgayDt.value = getLocalTodayISO();
+        taiTabTheoDoiDayThay();
       }
     }
 
@@ -1458,7 +1528,7 @@
     function themBuoiDayThay() {
       buoiCount++;
       const id = buoiCount;
-      const defaultDate = new Date().toISOString().split('T')[0];
+      const defaultDate = getLocalTodayISO();
       const monMacDinh = selectedGvNhoMon || (currentTeacher ? currentTeacher.mon : "");
       const div = document.createElement("div");
       div.className = "buoi-card";
@@ -1861,8 +1931,7 @@
       container.innerHTML = '<div class="placeholder-state">⏳ Đang tổng hợp dữ liệu từ sổ Cờ đỏ & GVCN...</div>';
 
       try {
-        const url = `${GAS_API_URL}?fn=thongkenhanh&ngay=${encodeURIComponent(ngayChon)}&_t=${Date.now()}`;
-        const res = await (await fetch(url)).json();
+        const res = await apiGet("thongkenhanh", { ngay: ngayChon });
         if (!res.success) {
           container.innerHTML = `<div class="placeholder-state">❌ Lỗi tải dữ liệu: ${res.error || ""}</div>`;
           return;
@@ -1940,170 +2009,65 @@
       container.innerHTML = html;
     }
 
-    // ==================== XUẤT ẢNH & IN TKB ====================
-    function xuatAnhTKB() {
-      if (!currentTeacher) return;
-      html2canvas(document.getElementById("tkbExportWrapper"), { scale: 2.5, backgroundColor: "#ffffff" }).then(canvas => {
-        const link = document.createElement("a");
-        link.href = canvas.toDataURL("image/png");
-        link.download = "TKB_" + removeVietnameseTones(currentTeacher.hoTen).replace(/\s+/g, "_") + ".png";
-        link.click();
-      });
+    // ==================== TAB 13: BẢNG THEO DÕI DẠY THAY TRỰC TUYẾN ====================
+    let duLieuDayThayCache = [];
+
+    function doiCheDoXemDayThay() {
+      const cheDo = document.getElementById("dtCheDoXem").value;
+      document.getElementById("dtNgayXem").style.display = (cheDo === "ngay") ? "inline-block" : "none";
+      taiTabTheoDoiDayThay();
     }
 
-    function inTKB() {
-      if (!currentTeacher) return;
-      const win = window.open("", "_blank", "width=850,height=750");
-      win.document.write(`<html><head><title>TKB - ${currentTeacher.hoTen}</title><style>body{font-family:sans-serif;padding:25px;}table{width:100%;border-collapse:collapse;text-align:center;}th{background:#1e3a8a;color:#fff;padding:8px;border:1px solid #333;}td{border:1px solid #666;padding:6px;height:45px;}.stats-month-bar{display:none;}</style></head><body><h3 style="text-align:center;">TRƯỜNG THPT PHẠM NGŨ LÃO</h3>${document.getElementById("tkbExportWrapper").innerHTML}<script>window.onload=function(){window.print();setTimeout(()=>window.close(),500);}<\/script></body></html>`);
-      win.document.close();
-    }
-
-    // ==================== QUẢN TRỊ ADMIN ====================
-    function openAdminModal() {
-      document.getElementById("adminModal").style.display = "flex";
-      document.getElementById("adminUploadPreview").style.display = "none";
-      document.getElementById("btnAdminExecuteUpload").style.display = "none";
-      if (!verifiedAdminPassword) {
-        document.getElementById("adminLoginSection").style.display = "block";
-        document.getElementById("adminPanelSection").style.display = "none";
-      } else {
-        document.getElementById("adminLoginSection").style.display = "none";
-        document.getElementById("adminPanelSection").style.display = "block";
-        document.getElementById("lblCurrentPassCoDo").innerText = serverPayload.passCoDoHienTai || "codo@pnl";
-        document.getElementById("lblCurrentPassBchDoan").innerText = serverPayload.passBchDoanHienTai || "bchdoan@pnl";
-        document.getElementById("lblCurrentPassToTruong").innerText = serverPayload.passToTruongHienTai || "totruong@pnl";
-      }
-    }
-    function closeAdminModal() { document.getElementById("adminModal").style.display = "none"; }
-
-    async function submitAdminLogin() {
-      const pwd = document.getElementById("adminPasswordInput").value;
-      const btn = document.getElementById("btnSubmitAdminLogin");
-      btn.disabled = true; btn.innerText = "⏳...";
-      const res = await apiPost("kiemTraMatKhau", { loai: "admin", matKhau: pwd });
-      btn.disabled = false; btn.innerText = "Đăng nhập";
-      if (res.success) {
-        verifiedAdminPassword = pwd;
-        openAdminModal();
-      } else { alert("❌ Mật khẩu Admin không đúng!"); }
-    }
-
-    async function saveNewPassCoDo() {
-      const newPass = document.getElementById("txtNewPassCoDo").value;
-      const res = await apiPost("doiPassCoDoTuAdmin", { tokenPassword: verifiedAdminPassword, newPass });
-      if (res.success) { alert(`✅ Đã đổi mật khẩu Đội Cờ đỏ thành: ${res.newPass}`); serverPayload.passCoDoHienTai = res.newPass; document.getElementById("lblCurrentPassCoDo").innerText = res.newPass; document.getElementById("txtNewPassCoDo").value = ""; }
-      else alert("❌ " + res.error);
-    }
-
-    async function saveNewPassBchDoan() {
-      const newPass = document.getElementById("txtNewPassBchDoan").value;
-      const res = await apiPost("doiPassBchDoanTuAdmin", { tokenPassword: verifiedAdminPassword, newPass });
-      if (res.success) { alert(`✅ Đã đổi mật khẩu BCH Đoàn & GVCN thành: ${res.newPass}`); serverPayload.passBchDoanHienTai = res.newPass; document.getElementById("lblCurrentPassBchDoan").innerText = res.newPass; document.getElementById("txtNewPassBchDoan").value = ""; }
-      else alert("❌ " + res.error);
-    }
-
-    async function saveNewPassToTruong() {
-      const newPass = document.getElementById("txtNewPassToTruong").value;
-      const res = await apiPost("doiPassToTruongTuAdmin", { tokenPassword: verifiedAdminPassword, newPass });
-      if (res.success) { alert(`✅ Đã đổi mật khẩu Tổ trưởng/Tổ phó thành: ${res.newPass}`); serverPayload.passToTruongHienTai = res.newPass; document.getElementById("lblCurrentPassToTruong").innerText = res.newPass; document.getElementById("txtNewPassToTruong").value = ""; }
-      else alert("❌ " + res.error);
-    }
-
-    async function exportExcelReportGeneric(fnApi, sheetName, filePrefix, colWidths, unitLabel) {
-      const preview = document.getElementById("adminUploadPreview");
-      preview.style.display = "block";
-      preview.innerHTML = "⏳ Đang trích xuất dữ liệu từ hệ thống...";
-      const res = await apiPost(fnApi, { tokenPassword: verifiedAdminPassword });
-      if (!res.success) { preview.style.display = "none"; alert("❌ " + res.error); return; }
-
-      const ws = XLSX.utils.aoa_to_sheet(res.rows);
-      ws['!cols'] = colWidths.map(w => ({ wch: w }));
-      const wb = XLSX.utils.book_new();
-      XLSX.utils.book_append_sheet(wb, ws, sheetName);
-      const fileName = `${filePrefix}_${new Date().toISOString().slice(0, 10)}.xlsx`;
-      XLSX.writeFile(wb, fileName);
-      preview.innerHTML = `✅ Đã xuất thành công: <b>${fileName}</b> (${res.rows.length - 1} ${unitLabel}).`;
-    }
-
-    function exportExcelNghiHop() { exportExcelReportGeneric("layDuLieuXuatExcelNghiHop", "BaoCaoNghiHop", "Bao_Cao_GV_Nghi_Hop", [18, 20, 14, 24, 28, 16, 35, 32], "lượt báo cáo"); }
-    function exportExcelCoDo() { exportExcelReportGeneric("layDuLieuXuatExcelCoDo", "BaoCaoNeNepCoDo", "Bao_Cao_Ne_Nep_Co_Do", [20, 14, 14, 24, 10, 14, 32, 22, 18, 36], "lượt ghi nhận"); }
-    function exportExcelDayThay() { exportExcelReportGeneric("layDuLieuXuatExcelDayThay", "BaoCaoDayThay", "Bao_Cao_Day_Thay", [18, 20, 14, 24, 24, 14, 10, 14, 14, 28, 22, 22, 26], "buổi dạy thay"); }
-
-    function triggerUploadFile(type) { currentUploadType = type; const inp = document.getElementById("generalExcelInput"); inp.value = ""; inp.click(); }
-    function triggerUploadPdf(type) { currentUploadType = type; const inp = document.getElementById("generalPdfInput"); inp.value = ""; inp.click(); }
-
-    function handleGeneralExcel(e) {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = function(evt) {
-        const wb = XLSX.read(new Uint8Array(evt.target.result), { type: 'array' });
-        const ws = wb.Sheets[wb.SheetNames[0]];
-        const rawRows = XLSX.utils.sheet_to_json(ws, { header: 1, defval: "" });
-
-        if (currentUploadType === "tkb") parsedRowsToUpload = rawRows.slice(2).filter(r => r && r[1] && String(r[1]).trim() !== "");
-        else if (currentUploadType === "hocsinh") parsedRowsToUpload = rawRows.slice(1).filter(r => r && (r[1] || r[0]));
-        else if (currentUploadType === "danhba") parsedRowsToUpload = rawRows.slice(1).filter(r => r && r[1] && String(r[1]).trim() !== "");
-        else { parsedRowsToUpload = rawRows.filter(r => r && r.some(cell => String(cell).trim() !== "")); parsedMergesToUpload = ws['!merges'] || []; }
-
-        document.getElementById("adminUploadPreview").innerHTML = `📄 Đã chọn file: <b>${file.name}</b> (${parsedRowsToUpload.length} dòng dữ liệu).`;
-        document.getElementById("adminUploadPreview").style.display = "block";
-        document.getElementById("btnAdminExecuteUpload").style.display = "block";
-      };
-      reader.readAsArrayBuffer(file);
-    }
-
-    function handleGeneralPdf(e) {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = function(evt) {
-        pdfPayloadToUpload = { fileName: file.name, mimeType: "application/pdf", base64: evt.target.result.split(',')[1] };
-        document.getElementById("adminUploadPreview").innerHTML = `📄 Đã chọn PDF: <b>${file.name}</b> (${(file.size / 1024).toFixed(1)} KB).`;
-        document.getElementById("adminUploadPreview").style.display = "block";
-        document.getElementById("btnAdminExecuteUpload").style.display = "block";
-      };
-      reader.readAsDataURL(file);
-    }
-
-    async function executeAdminUpload() {
-      const btn = document.getElementById("btnAdminExecuteUpload");
-      btn.disabled = true; btn.innerHTML = "⏳ Đang tải lên hệ thống...";
-
-      const fnMap = {
-        tkb: ["capNhatTKBTuAdmin", { rows: parsedRowsToUpload }],
-        hocsinh: ["capNhatHocSinhTuAdmin", { rows: parsedRowsToUpload }],
-        danhba: ["capNhatDanhBaTuAdmin", { rows: parsedRowsToUpload }],
-        lichtuan: ["capNhatLichTuanTuAdmin", { rows: parsedRowsToUpload, merges: parsedMergesToUpload }],
-        lichthang: ["capNhatLichThangPdfTuAdmin", { pdfObj: pdfPayloadToUpload }],
-        trucdtn: ["capNhatTrucDTNTuAdmin", { rows: parsedRowsToUpload, merges: parsedMergesToUpload }],
-        thidua: ["capNhatThiDuaPdfTuAdmin", { pdfObj: pdfPayloadToUpload }],
-        khnhatruong: ["capNhatKhNhaTruongPdfTuAdmin", { pdfObj: pdfPayloadToUpload }],
-        khdoantn: ["capNhatKhDoanTnPdfTuAdmin", { pdfObj: pdfPayloadToUpload }]
-      };
-
-      const target = fnMap[currentUploadType];
-      if (!target) return;
+    async function taiTabTheoDoiDayThay() {
+      const cheDo = document.getElementById("dtCheDoXem").value;
+      const ngayChon = document.getElementById("dtNgayXem").value;
+      const container = document.getElementById("dtTableContainer");
+      container.innerHTML = '<div class="placeholder-state">⏳ Đang tải dữ liệu dạy thay từ hệ thống...</div>';
 
       try {
-        const res = await apiPost(target[0], Object.assign({ tokenPassword: verifiedAdminPassword }, target[1]));
-        btn.disabled = false; btn.innerHTML = "⚡ Cập nhật dữ liệu ngay";
-        if (res.success) {
-          alert(`✅ ${res.message}`);
-          if (res.danhSach) { db = res.danhSach; localStorage.removeItem("PNL_INIT_CACHE"); }
-          if (res.danhBa) dbDanhBa = res.danhBa;
-          if (res.danhSachHS) dbHocSinh = res.danhSachHS;
-          if (res.lichTuan) lichTuanData = res.lichTuan;
-          if (res.lichThangFiles) lichThangFiles = res.lichThangFiles;
-          if (res.trucDTN) trucDTNData = res.trucDTN;
-          if (res.thiDuaFiles) thiDuaFiles = res.thiDuaFiles;
-          if (res.khNhaTruongFiles) khNhaTruongFiles = res.khNhaTruongFiles;
-          if (res.khDoanTnFiles) khDoanTnFiles = res.khDoanTnFiles;
-          closeAdminModal();
-          if (['lichtuan', 'lichthang', 'trucdtn', 'thidua', 'khnhatruong', 'khdoantn'].includes(currentUploadType)) switchTab(currentUploadType);
-        } else { alert("❌ Lỗi: " + res.error); }
-      } catch (err) { btn.disabled = false; btn.innerHTML = "⚡ Cập nhật dữ liệu ngay"; alert("Lỗi kết nối: " + err.message); }
+        const res = await apiGet("theodoidaythay", { cheDo: cheDo, ngay: ngayChon });
+        if (!res.success) {
+          container.innerHTML = `<div class="placeholder-state">❌ Lỗi tải dữ liệu: ${res.error || ""}</div>`;
+          return;
+        }
+
+        const tk = res.thongKe || {};
+        document.getElementById("kpiDtDaDuyet").innerText = `${tk.tietDaDuyet || 0} tiết (${tk.buoiDaDuyet || 0} buổi)`;
+        document.getElementById("kpiDtChoDuyet").innerText = `${tk.tietChoDuyet || 0} tiết (${tk.buoiChoDuyet || 0} buổi)`;
+        document.getElementById("kpiDtTuChoi").innerText = `${tk.tietTuChoi || 0} tiết (${tk.buoiTuChoi || 0} buổi)`;
+
+        duLieuDayThayCache = res.danhSach || [];
+        renderBangTheoDoiDayThay();
+      } catch (err) {
+        container.innerHTML = `<div class="placeholder-state">❌ Lỗi kết nối: ${err.message}</div>`;
+      }
     }
-  </script>
-</body>
-</html>
+
+    function renderBangTheoDoiDayThay() {
+      const container = document.getElementById("dtTableContainer");
+      const ttVal = document.getElementById("dtFilterTrangThai").value;
+      const gvVal = removeVietnameseTones(document.getElementById("dtFilterGv").value);
+      const lopMonVal = removeVietnameseTones(document.getElementById("dtFilterLopMon").value);
+
+      const filtered = duLieuDayThayCache.filter(item => {
+        if (ttVal !== "ALL" && item.loaiTrangThai !== ttVal) return false;
+        if (gvVal && !removeVietnameseTones(item.gvNho + " " + item.gvThay).includes(gvVal)) return false;
+        if (lopMonVal && !removeVietnameseTones(item.lop + " " + item.mon).includes(lopMonVal)) return false;
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = '<div class="placeholder-state">📭 Không có buổi dạy thay nào khớp với bộ lọc.</div>';
+        return;
+      }
+
+      let html = `
+        <div class="week-table-scroll">
+          <table class="week-table" style="min-width:560px;">
+            <thead>
+              <tr>
+                <th style="width:92px;">Ngày / Tiết</th>
+                <th style="width:125px;">GV nhờ dạy (Nghỉ)</th>
+                <th style="width:125px;">GV dạy thay</th>
+                <th>Lý do</th>
+                <th style
