@@ -16,7 +16,7 @@
       min-height: 100vh;
     }
     .container { width: 100%; max-width: 660px; margin: 0 auto; }
-
+    
     /* === HEADER HOÀNG GIA (NAVY - GOLD) NỔI KHỐI + LOGO 3D === */
     .header-card {
       position: relative;
@@ -67,10 +67,10 @@
     .header-sub-top { font-size: 10.5px; text-transform: uppercase; color: #fcd34d; font-weight: 700; letter-spacing: 0.8px; margin-bottom: 2px; }
     .header-title { font-size: 16px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.4px; text-shadow: 0 2px 4px rgba(0,0,0,0.3); }
     .header-year { font-size: 13px; font-weight: 700; color: #bfdbfe; margin-top: 2px; }
-
+    
     /* === THANH ĐIỀU HƯỚNG 13 TAB NỔI 3D === */
     .nav-tabs {
-      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+      display: grid; grid-template-columns: repeat(2, 1fr);
       background: #cbd5e1;
       border-radius: 12px;
       padding: 6px;
@@ -79,8 +79,6 @@
       box-shadow: inset 0 2px 5px rgba(15, 23, 42, 0.14);
     }
     .nav-tab-btn {
-      width: 100%;
-      min-width: 0;
       padding: 10px 6px;
       background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
       border: 1px solid #cbd5e1;
@@ -110,14 +108,14 @@
     .autocomplete-item:hover { background-color: #eff6ff; }
     .item-name { font-weight: 700; color: #1e3a8a; }
     .item-badge { font-size: 11.5px; background: #e0f2fe; color: #0369a1; font-weight: 600; padding: 2px 7px; border-radius: 6px; }
-
+    
     #tkbExportWrapper { background: #ffffff; border-radius: 10px; padding: 8px; border: 1px solid #cbd5e1; box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06); }
     .teacher-badge { background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%); border-left: 4px solid #2563eb; border-radius: 8px; padding: 8px 10px; margin-bottom: 8px; border: 1px solid #e2e8f0; border-left-width: 4px; }
     .badge-top { display: flex; justify-content: space-between; align-items: center; }
     .teacher-badge .name { font-size: 15.5px; font-weight: 800; color: #1e3a8a; }
     .teacher-badge .sub { font-size: 12px; color: #475569; margin-top: 2px; }
     .tiet-counter { background: linear-gradient(180deg, #dbeafe 0%, #bfdbfe 100%); color: #1e40af; border: 1px solid #93c5fd; padding: 3px 9px; border-radius: 12px; font-size: 11.5px; font-weight: 800; }
-
+    
     .stats-month-bar { margin-top: 6px; border-top: 1px dashed #cbd5e1; display: flex; justify-content: space-between; align-items: center; font-size: 11.5px; background: #f1f5f9; border-radius: 6px; padding: 5px 8px; flex-wrap: wrap; gap: 4px; }
     .stats-badge-thay { color: #065f46; font-weight: 700; background: #d1fae5; border: 1px solid #a7f3d0; padding: 2px 6px; border-radius: 5px; }
     .stats-badge-chenhlech-pos { color: #1e3a8a; font-weight: 700; background: #dbeafe; border: 1px solid #bfdbfe; padding: 2px 6px; border-radius: 5px; }
@@ -136,16 +134,16 @@
     .cell-normal { color: #0f172a; background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%); padding: 5px 1px; border: 1px solid #cbd5e1; border-bottom: 2px solid #94a3b8; }
     .cell-hdtn { color: #b91c1c; background: #fef2f2; border: 1px solid #fecaca; border-bottom: 2px solid #f87171; font-size: 9.5px; padding: 3px 1px; }
     .cell-lsdp { color: #0369a1; background: #f0f9ff; border: 1px solid #bae6fd; border-bottom: 2px solid #38bdf8; font-size: 9.5px; padding: 3px 1px; }
-
+    
     .action-group { display: flex; gap: 8px; margin-top: 10px; justify-content: center; flex-wrap: wrap; }
     .btn-action { flex: 1; min-width: 105px; padding: 10px 8px; border-radius: 9px; font-size: 12.5px; font-weight: 800; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 5px; text-decoration: none; box-shadow: 0 4px 8px rgba(15, 23, 42, 0.16); transition: all 0.12s ease; }
     .btn-action:active { transform: translateY(2.5px); box-shadow: 0 1px 3px rgba(15, 23, 42, 0.16); }
     .btn-export-img { background: linear-gradient(180deg, #0ea5e9 0%, #0284c7 100%); border-bottom: 3.5px solid #0369a1; color: #fff; }
     .btn-print { background: linear-gradient(180deg, #1e3a8a 0%, #172554 100%); border-bottom: 3.5px solid #0f172a; color: #fff; }
     .btn-report { background: linear-gradient(180deg, #10b981 0%, #059669 100%); border-bottom: 3.5px solid #047857; color: #fff; }
-
+    
     .placeholder-state { text-align: center; padding: 35px 12px; color: #475569; font-size: 13px; background: #ffffff; border-radius: 10px; border: 1.5px dashed #cbd5e1; }
-
+    
     .schedule-card { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 10px; box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06); }
     .schedule-header-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; flex-wrap: wrap; gap: 6px; padding-bottom: 6px; border-bottom: 1.5px solid #e2e8f0; }
     .schedule-title { font-size: 14px; font-weight: 800; color: #1e3a8a; text-transform: uppercase; }
@@ -154,14 +152,8 @@
     .week-table { width: 100%; min-width: 480px; table-layout: auto; border-collapse: collapse; text-align: left; }
     .week-table th { background: #1e3a8a; color: #fff; padding: 7px 6px; font-size: 12px; text-align: center; border: 1px solid #1e40af; }
     .week-table td { border: 1px solid #cbd5e1; padding: 6px 7px; font-size: 12.5px; height: auto; vertical-align: middle; line-height: 1.35; }
-    .week-table.excel-table tr:first-child td { background: #eff6ff; font-weight: 800; color: #1e3a8a; text-align: center; }
-    .week-table.data-table tbody tr:hover td { background: #eff6ff; }
+    .week-table tr:first-child td { background: #eff6ff; font-weight: 800; color: #1e3a8a; text-align: center; }
     .pdf-viewer-frame { width: 100%; height: 74vh; min-height: 480px; border: 1px solid #cbd5e1; border-radius: 8px; background: #f1f5f9; }
-
-    .kpi-card { border-radius: 8px; padding: 8px 10px; cursor: pointer; transition: transform 0.1s ease, box-shadow 0.12s ease; }
-    .kpi-card:hover { transform: translateY(-1px); box-shadow: 0 3px 8px rgba(15, 23, 42, 0.1); }
-    .kpi-card:active { transform: translateY(1px); }
-    .filter-summary-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; font-size: 11.5px; color: #334155; background: #f1f5f9; border: 1px solid #e2e8f0; border-radius: 7px; padding: 5px 9px; margin-bottom: 8px; }
 
     .modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(15,23,42,0.7); backdrop-filter: blur(2px); z-index: 2000; display: none; align-items: center; justify-content: center; padding: 12px; }
     .modal-content { background: #fff; width: 100%; max-width: 480px; border-radius: 14px; padding: 16px; max-height: 92vh; overflow-y: auto; border: 1px solid #cbd5e1; box-shadow: 0 20px 35px rgba(0,0,0,0.3); }
@@ -171,7 +163,7 @@
     .form-control { width: 100%; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 13.5px; outline: none; background: #f8fafc; }
     .form-control:focus { border-color: #2563eb; background: #fff; box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12); }
     .form-control:read-only { background: #f1f5f9; color: #334155; font-weight: 700; cursor: not-allowed; }
-
+    
     .modal-actions { display: flex; gap: 8px; margin-top: 15px; }
     .btn-submit { flex: 2; padding: 11px; background: linear-gradient(180deg, #10b981 0%, #059669 100%); border: none; border-bottom: 3.5px solid #047857; color: #fff; border-radius: 9px; font-weight: 800; cursor: pointer; box-shadow: 0 4px 10px rgba(5, 150, 105, 0.28); transition: all 0.12s ease; }
     .btn-submit:active { transform: translateY(2.5px); border-bottom-width: 1px; }
@@ -426,7 +418,7 @@
       </div>
 
       <!-- KHU VỰC BGH DUYỆT DẠY THAY -->
-      <div id="bghApproveBox" class="bgh-approve-box">
+      <div class="bgh-approve-box">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
           <div style="font-size:13px; font-weight:800; color:#1e3a8a;">🛡️ BGH & BÍ THƯ ĐOÀN DUYỆT DẠY THAY</div>
           <button type="button" onclick="taiTabDayThay(true)" style="padding:4px 8px; font-size:11px; border-radius:6px; border:1px solid #cbd5e1; background:#f8fafc; cursor:pointer;">🔄 Làm mới</button>
@@ -663,28 +655,28 @@
           </div>
         </div>
 
-        <!-- 4 THẺ THỐNG KÊ NHANH (BẤM ĐỂ LỌC) -->
+        <!-- 4 THẺ THỐNG KÊ NHANH -->
         <div style="display:grid; grid-template-columns:repeat(2, 1fr); gap:7px; margin-bottom:10px;">
-          <div class="kpi-card" onclick="locNhanhThongKe('nghi_khong_phep')" style="background:#fef2f2; border:1px solid #fecaca; border-left:4px solid #dc2626;">
+          <div style="background:#fef2f2; border:1px solid #fecaca; border-left:4px solid #dc2626; border-radius:8px; padding:8px 10px;">
             <div style="font-size:11px; font-weight:700; color:#991b1b;">🔴 NGHỈ KHÔNG PHÉP</div>
             <div id="kpiNghiKhongPhep" style="font-size:20px; font-weight:800; color:#dc2626;">0</div>
           </div>
-          <div class="kpi-card" onclick="locNhanhThongKe('nghi_co_phep')" style="background:#f0fdf4; border:1px solid #bbf7d0; border-left:4px solid #16a34a;">
+          <div style="background:#f0fdf4; border:1px solid #bbf7d0; border-left:4px solid #16a34a; border-radius:8px; padding:8px 10px;">
             <div style="font-size:11px; font-weight:700; color:#166534;">🟢 NGHỈ CÓ PHÉP</div>
             <div id="kpiNghiCoPhep" style="font-size:20px; font-weight:800; color:#16a34a;">0</div>
           </div>
-          <div class="kpi-card" onclick="locNhanhThongKe('muon_khong_phep')" style="background:#fff7ed; border:1px solid #fed7aa; border-left:4px solid #ea580c;">
+          <div style="background:#fff7ed; border:1px solid #fed7aa; border-left:4px solid #ea580c; border-radius:8px; padding:8px 10px;">
             <div style="font-size:11px; font-weight:700; color:#9a3412;">🟠 ĐI MUỘN (CHƯA PHÉP)</div>
             <div id="kpiMuonKhongPhep" style="font-size:20px; font-weight:800; color:#ea580c;">0</div>
           </div>
-          <div class="kpi-card" onclick="locNhanhThongKe('muon_co_phep')" style="background:#fefce8; border:1px solid #fde047; border-left:4px solid #ca8a04;">
+          <div style="background:#fefce8; border:1px solid #fde047; border-left:4px solid #ca8a04; border-radius:8px; padding:8px 10px;">
             <div style="font-size:11px; font-weight:700; color:#854d0e;">🟡 ĐI MUỘN CÓ PHÉP</div>
             <div id="kpiMuonCoPhep" style="font-size:20px; font-weight:800; color:#ca8a04;">0</div>
           </div>
         </div>
 
         <!-- BỘ LỌC NHANH -->
-        <div style="display:flex; gap:6px; margin-bottom:8px; flex-wrap:wrap;">
+        <div style="display:flex; gap:6px; margin-bottom:10px; flex-wrap:wrap;">
           <select id="tkFilterKhoi" class="form-control" style="flex:1; min-width:105px; font-size:12px; padding:6px;" onchange="renderBangThongKeNgay()">
             <option value="ALL">🏫 Tất cả các khối</option>
             <option value="10">Khối 10</option>
@@ -701,8 +693,6 @@
           </select>
           <input type="text" id="tkFilterLop" class="form-control" style="flex:1; min-width:95px; font-size:12px; padding:6px;" placeholder="Lọc lớp (vd: 10C1)..." oninput="renderBangThongKeNgay()">
         </div>
-
-        <div id="tkFilterSummary" class="filter-summary-bar" style="display:none;"></div>
 
         <!-- BẢNG DỮ LIỆU CHI TIẾT -->
         <div id="tkTableContainer">
@@ -727,24 +717,24 @@
           </div>
         </div>
 
-        <!-- 3 THẺ THỐNG KÊ NHANH (BẤM ĐỂ LỌC) -->
+        <!-- 3 THẺ THỐNG KÊ NHANH -->
         <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:6px; margin-bottom:10px;">
-          <div class="kpi-card" onclick="locNhanhDayThay('da_duyet')" style="background:#f0fdf4; border:1px solid #bbf7d0; border-left:4px solid #16a34a; padding:7px 8px;">
+          <div style="background:#f0fdf4; border:1px solid #bbf7d0; border-left:4px solid #16a34a; border-radius:8px; padding:7px 8px;">
             <div style="font-size:10.5px; font-weight:700; color:#166534;">🟢 ĐÃ DUYỆT</div>
-            <div id="kpiDtDaDuyet" style="font-size:14.5px; font-weight:800; color:#16a34a; margin-top:2px;">0 tiết</div>
+            <div id="kpiDtDaDuyet" style="font-size:16px; font-weight:800; color:#16a34a; margin-top:2px;">0 tiết</div>
           </div>
-          <div class="kpi-card" onclick="locNhanhDayThay('cho_duyet')" style="background:#fefce8; border:1px solid #fde047; border-left:4px solid #ca8a04; padding:7px 8px;">
+          <div style="background:#fefce8; border:1px solid #fde047; border-left:4px solid #ca8a04; border-radius:8px; padding:7px 8px;">
             <div style="font-size:10.5px; font-weight:700; color:#854d0e;">🟡 CHỜ DUYỆT</div>
-            <div id="kpiDtChoDuyet" style="font-size:14.5px; font-weight:800; color:#ca8a04; margin-top:2px;">0 tiết</div>
+            <div id="kpiDtChoDuyet" style="font-size:16px; font-weight:800; color:#ca8a04; margin-top:2px;">0 tiết</div>
           </div>
-          <div class="kpi-card" onclick="locNhanhDayThay('tu_choi')" style="background:#fef2f2; border:1px solid #fecaca; border-left:4px solid #dc2626; padding:7px 8px;">
+          <div style="background:#fef2f2; border:1px solid #fecaca; border-left:4px solid #dc2626; border-radius:8px; padding:7px 8px;">
             <div style="font-size:10.5px; font-weight:700; color:#991b1b;">🔴 TỪ CHỐI</div>
-            <div id="kpiDtTuChoi" style="font-size:14.5px; font-weight:800; color:#dc2626; margin-top:2px;">0 tiết</div>
+            <div id="kpiDtTuChoi" style="font-size:16px; font-weight:800; color:#dc2626; margin-top:2px;">0 tiết</div>
           </div>
         </div>
 
         <!-- BỘ LỌC 3 CHIỀU -->
-        <div style="display:flex; gap:6px; margin-bottom:8px; flex-wrap:wrap;">
+        <div style="display:flex; gap:6px; margin-bottom:10px; flex-wrap:wrap;">
           <select id="dtFilterTrangThai" class="form-control" style="flex:1; min-width:125px; font-size:12px; padding:6px;" onchange="renderBangTheoDoiDayThay()">
             <option value="ALL">📋 Tất cả trạng thái</option>
             <option value="da_duyet">✅ Đã duyệt</option>
@@ -754,8 +744,6 @@
           <input type="text" id="dtFilterGv" class="form-control" style="flex:1.3; min-width:130px; font-size:12px; padding:6px;" placeholder="Tìm tên GV nhờ/thay..." oninput="renderBangTheoDoiDayThay()">
           <input type="text" id="dtFilterLopMon" class="form-control" style="flex:0.9; min-width:95px; font-size:12px; padding:6px;" placeholder="Lớp / Môn..." oninput="renderBangTheoDoiDayThay()">
         </div>
-
-        <div id="dtFilterSummary" class="filter-summary-bar" style="display:none;"></div>
 
         <!-- BẢNG DỮ LIỆU CHI TIẾT -->
         <div id="dtTableContainer">
@@ -769,11 +757,11 @@
   <div id="adminModal" class="modal-overlay">
     <div class="modal-content">
       <div class="modal-title">Quản Trị Hệ Thống</div>
-
+      
       <div id="adminLoginSection">
         <div class="form-group">
           <label>Mật khẩu quản trị (Admin):</label>
-          <input type="password" id="adminPasswordInput" class="form-control" placeholder="Nhập mật khẩu..." autocomplete="current-password" onkeyup="if(event.key==='Enter') submitAdminLogin()">
+          <input type="password" id="adminPasswordInput" class="form-control" placeholder="Nhập mật khẩu..." autocomplete="current-password">
         </div>
         <div class="modal-actions">
           <button type="button" id="btnSubmitAdminLogin" class="btn-submit" onclick="submitAdminLogin()">Đăng nhập</button>
@@ -891,7 +879,7 @@
     let buoiCount = 0;
     let verifiedAdminPassword = "";
     let isBchDoanUnlocked = false;
-
+    
     let currentUploadType = "";
     let parsedRowsToUpload = [];
     let parsedMergesToUpload = [];
@@ -911,22 +899,6 @@
       return new Date(now.getTime() - offsetMs).toISOString().split('T')[0];
     }
 
-    function formatDateVNClient(isoDateStr) {
-      if (!isoDateStr) return "";
-      const m = String(isoDateStr).match(/^(\d{4})-(\d{2})-(\d{2})/);
-      return m ? `${m[3]}/${m[2]}/${m[1]}` : String(isoDateStr);
-    }
-
-    function escapeHtml(str) {
-      if (str === null || str === undefined) return "";
-      return String(str)
-        .replace(/&/g, "&")
-        .replace(/</g, "<")
-        .replace(/>/g, ">")
-        .replace(/"/g, """)
-        .replace(/'/g, "'");
-    }
-
     function removeVietnameseTones(str) {
       if (!str) return "";
       return str.toString().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[đĐ]/g, "d").toLowerCase().trim().replace(/\s+/g, " ");
@@ -941,7 +913,6 @@
         });
       }
       const res = await fetch(url);
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
       return await res.json();
     }
 
@@ -952,7 +923,6 @@
         headers: { "Content-Type": "text/plain;charset=utf-8" },
         body: JSON.stringify(payload)
       });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
       return await res.json();
     }
 
@@ -976,7 +946,7 @@
       document.getElementById("tkNgayXem").value = todayStr;
       document.getElementById("dtNgayXem").value = todayStr;
 
-      // 1. Nạp ngay dữ liệu từ bộ nhớ đệm trình duyệt (nếu có)
+      // 1. Nạp ngay dữ liệu từ bộ nhớ đệm trình duyệt (nếu có) để App hiện lên dưới 0.1 giây
       try {
         const cachedInit = localStorage.getItem("PNL_INIT_CACHE");
         if (cachedInit) {
@@ -993,11 +963,9 @@
           localStorage.setItem("PNL_INIT_CACHE", JSON.stringify(freshData));
           document.getElementById("syncStatusPill").innerText = "✅ Đã đồng bộ";
           setTimeout(() => { document.getElementById("syncStatusPill").style.display = "none"; }, 2500);
-        } else {
-          document.getElementById("syncStatusPill").innerText = "⚠️ Chưa có dữ liệu";
         }
       } catch (err) {
-        document.getElementById("syncStatusPill").innerText = "⚠️ Lỗi kết nối API";
+        document.getElementById("syncStatusPill").innerText = "⚠️ Chế độ Offline";
       }
     };
 
@@ -1047,89 +1015,54 @@
       }
     }
 
-    // ==================== CÁC HÀM TẢI DỮ LIỆU TỪNG TAB (CÓ BỌC LỖI MẠNG) ====================
+    // ==================== CÁC HÀM TẢI DỮ LIỆU TỪNG TAB ====================
     async function taiTabLichTuan() {
       if (lichTuanData) { renderExcelTable(lichTuanData, "lichTuanContentArea", "lblLichTuanUpdated", "Chưa có dữ liệu Lịch Tuần."); return; }
-      const area = document.getElementById("lichTuanContentArea");
-      area.innerHTML = '<div class="placeholder-state">⏳ Đang tải Lịch Công Tác Tuần...</div>';
-      try {
-        lichTuanData = (await apiGet("lichtuan")) || { rows: [], merges: [], updatedAt: "" };
-        renderExcelTable(lichTuanData, "lichTuanContentArea", "lblLichTuanUpdated", "Chưa có dữ liệu Lịch Tuần.");
-      } catch (err) {
-        area.innerHTML = `<div class="placeholder-state">❌ Lỗi kết nối: ${escapeHtml(err.message)}<br><button type="button" onclick="taiTabLichTuan()" style="margin-top:8px; padding:5px 12px; border-radius:6px; border:1px solid #cbd5e1; cursor:pointer;">🔄 Thử lại</button></div>`;
-      }
+      document.getElementById("lichTuanContentArea").innerHTML = '<div class="placeholder-state">⏳ Đang tải Lịch Công Tác Tuần...</div>';
+      lichTuanData = (await apiGet("lichtuan")) || { rows: [], merges: [], updatedAt: "" };
+      renderExcelTable(lichTuanData, "lichTuanContentArea", "lblLichTuanUpdated", "Chưa có dữ liệu Lịch Tuần.");
     }
 
     async function taiTabLichThang() {
       if (lichThangFiles) { renderPdfSection('lichthang'); return; }
-      const area = document.getElementById("lichThangContentArea");
-      area.innerHTML = '<div class="placeholder-state">⏳ Đang tải danh sách Lịch Tháng...</div>';
-      try {
-        lichThangFiles = (await apiGet("lichthang")) || [];
-        renderPdfSection('lichthang');
-      } catch (err) {
-        area.innerHTML = `<div class="placeholder-state">❌ Lỗi kết nối: ${escapeHtml(err.message)}<br><button type="button" onclick="taiTabLichThang()" style="margin-top:8px; padding:5px 12px; border-radius:6px; border:1px solid #cbd5e1; cursor:pointer;">🔄 Thử lại</button></div>`;
-      }
+      document.getElementById("lichThangContentArea").innerHTML = '<div class="placeholder-state">⏳ Đang tải danh sách Lịch Tháng...</div>';
+      lichThangFiles = (await apiGet("lichthang")) || [];
+      renderPdfSection('lichthang');
     }
 
     async function taiTabTrucDTN() {
       if (trucDTNData) { renderExcelTable(trucDTNData, "trucDTNContentArea", "lblTrucDTNUpdated", "Chưa có dữ liệu Lịch Trực ĐTN."); return; }
-      const area = document.getElementById("trucDTNContentArea");
-      area.innerHTML = '<div class="placeholder-state">⏳ Đang tải Lịch Trực ĐTN...</div>';
-      try {
-        trucDTNData = (await apiGet("trucdtn")) || { rows: [], merges: [], updatedAt: "" };
-        renderExcelTable(trucDTNData, "trucDTNContentArea", "lblTrucDTNUpdated", "Chưa có dữ liệu Lịch Trực ĐTN.");
-      } catch (err) {
-        area.innerHTML = `<div class="placeholder-state">❌ Lỗi kết nối: ${escapeHtml(err.message)}<br><button type="button" onclick="taiTabTrucDTN()" style="margin-top:8px; padding:5px 12px; border-radius:6px; border:1px solid #cbd5e1; cursor:pointer;">🔄 Thử lại</button></div>`;
-      }
+      document.getElementById("trucDTNContentArea").innerHTML = '<div class="placeholder-state">⏳ Đang tải Lịch Trực ĐTN...</div>';
+      trucDTNData = (await apiGet("trucdtn")) || { rows: [], merges: [], updatedAt: "" };
+      renderExcelTable(trucDTNData, "trucDTNContentArea", "lblTrucDTNUpdated", "Chưa có dữ liệu Lịch Trực ĐTN.");
     }
 
     async function taiTabThiDua() {
       if (thiDuaFiles) { renderPdfSection('thidua'); return; }
-      const area = document.getElementById("thiDuaContentArea");
-      area.innerHTML = '<div class="placeholder-state">⏳ Đang tải Điểm Thi Đua Chi Đoàn...</div>';
-      try {
-        thiDuaFiles = (await apiGet("thidua")) || [];
-        renderPdfSection('thidua');
-      } catch (err) {
-        area.innerHTML = `<div class="placeholder-state">❌ Lỗi kết nối: ${escapeHtml(err.message)}<br><button type="button" onclick="taiTabThiDua()" style="margin-top:8px; padding:5px 12px; border-radius:6px; border:1px solid #cbd5e1; cursor:pointer;">🔄 Thử lại</button></div>`;
-      }
+      document.getElementById("thiDuaContentArea").innerHTML = '<div class="placeholder-state">⏳ Đang tải Điểm Thi Đua Chi Đoàn...</div>';
+      thiDuaFiles = (await apiGet("thidua")) || [];
+      renderPdfSection('thidua');
     }
 
     async function taiTabKhNhaTruong() {
       if (khNhaTruongFiles) { renderPdfSection('khnhatruong'); return; }
-      const area = document.getElementById("khNhaTruongContentArea");
-      area.innerHTML = '<div class="placeholder-state">⏳ Đang tải Kế Hoạch Nhà Trường...</div>';
-      try {
-        khNhaTruongFiles = (await apiGet("khnhatruong")) || [];
-        renderPdfSection('khnhatruong');
-      } catch (err) {
-        area.innerHTML = `<div class="placeholder-state">❌ Lỗi kết nối: ${escapeHtml(err.message)}<br><button type="button" onclick="taiTabKhNhaTruong()" style="margin-top:8px; padding:5px 12px; border-radius:6px; border:1px solid #cbd5e1; cursor:pointer;">🔄 Thử lại</button></div>`;
-      }
+      document.getElementById("khNhaTruongContentArea").innerHTML = '<div class="placeholder-state">⏳ Đang tải Kế Hoạch Nhà Trường...</div>';
+      khNhaTruongFiles = (await apiGet("khnhatruong")) || [];
+      renderPdfSection('khnhatruong');
     }
 
     async function taiTabKhDoanTn() {
       if (khDoanTnFiles) { renderPdfSection('khdoantn'); return; }
-      const area = document.getElementById("khDoanTnContentArea");
-      area.innerHTML = '<div class="placeholder-state">⏳ Đang tải Kế Hoạch Đoàn Thanh Niên...</div>';
-      try {
-        khDoanTnFiles = (await apiGet("khdoantn")) || [];
-        renderPdfSection('khdoantn');
-      } catch (err) {
-        area.innerHTML = `<div class="placeholder-state">❌ Lỗi kết nối: ${escapeHtml(err.message)}<br><button type="button" onclick="taiTabKhDoanTn()" style="margin-top:8px; padding:5px 12px; border-radius:6px; border:1px solid #cbd5e1; cursor:pointer;">🔄 Thử lại</button></div>`;
-      }
+      document.getElementById("khDoanTnContentArea").innerHTML = '<div class="placeholder-state">⏳ Đang tải Kế Hoạch Đoàn Thanh Niên...</div>';
+      khDoanTnFiles = (await apiGet("khdoantn")) || [];
+      renderPdfSection('khdoantn');
     }
 
     async function taiTabDanhBa() {
       if (dbDanhBa) { renderDanhBa(dbDanhBa); return; }
-      const area = document.getElementById("danhBaListArea");
-      area.innerHTML = '<div class="placeholder-state">⏳ Đang tải Danh bạ giáo viên...</div>';
-      try {
-        dbDanhBa = (await apiGet("danhba")) || [];
-        renderDanhBa(dbDanhBa);
-      } catch (err) {
-        area.innerHTML = `<div class="placeholder-state">❌ Lỗi kết nối: ${escapeHtml(err.message)}<br><button type="button" onclick="taiTabDanhBa()" style="margin-top:8px; padding:5px 12px; border-radius:6px; border:1px solid #cbd5e1; cursor:pointer;">🔄 Thử lại</button></div>`;
-      }
+      document.getElementById("danhBaListArea").innerHTML = '<div class="placeholder-state">⏳ Đang tải Danh bạ giáo viên...</div>';
+      dbDanhBa = (await apiGet("danhba")) || [];
+      renderDanhBa(dbDanhBa);
     }
 
     async function taiTabCoDo(forceReload) {
@@ -1138,29 +1071,20 @@
         return;
       }
       if (isBchDoanUnlocked) document.getElementById("danhSachNutZaloGVCN").innerHTML = '<div style="font-size:12px; color:#0284c7;">⏳ Đang tải dữ liệu học sinh...</div>';
-      try {
-        const res = await apiGet("codo");
-        dbHocSinh = res.danhSachHS || [];
-        dbDanhBa = res.danhBa || [];
-        viPhamHomNay = res.viPhamHomNay || [];
-        if (isBchDoanUnlocked) renderZaloBaoCaoGVCN();
-      } catch (err) {
-        if (isBchDoanUnlocked) document.getElementById("danhSachNutZaloGVCN").innerHTML = `<div style="font-size:12px; color:#dc2626;">❌ Lỗi tải dữ liệu: ${escapeHtml(err.message)}</div>`;
-      }
+      const res = await apiGet("codo");
+      dbHocSinh = res.danhSachHS || [];
+      dbDanhBa = res.danhBa || [];
+      viPhamHomNay = res.viPhamHomNay || [];
+      if (isBchDoanUnlocked) renderZaloBaoCaoGVCN();
     }
 
     async function taiTabDayThay(forceReload) {
       if (!forceReload && dsDonChoDuyet && dbDanhBa) { renderDanhSachDonChoDuyet(); return; }
-      const area = document.getElementById("dsDonChoDuyetArea");
-      area.innerHTML = '<div style="font-size:12px; color:#0284c7; text-align:center;">⏳ Đang tải danh sách đơn chờ duyệt...</div>';
-      try {
-        const res = await apiGet("daythay");
-        dsDonChoDuyet = res.donChoDuyet || [];
-        dbDanhBa = res.danhBa || [];
-        renderDanhSachDonChoDuyet();
-      } catch (err) {
-        area.innerHTML = `<div style="font-size:12px; color:#dc2626; text-align:center;">❌ Lỗi kết nối: ${escapeHtml(err.message)}</div>`;
-      }
+      document.getElementById("dsDonChoDuyetArea").innerHTML = '<div style="font-size:12px; color:#0284c7; text-align:center;">⏳ Đang tải danh sách đơn chờ duyệt...</div>';
+      const res = await apiGet("daythay");
+      dsDonChoDuyet = res.donChoDuyet || [];
+      dbDanhBa = res.danhBa || [];
+      renderDanhSachDonChoDuyet();
     }
 
     // ==================== HIỂN THỊ BẢNG EXCEL & PDF ====================
@@ -1182,7 +1106,7 @@
         }
       });
 
-      let html = `<div class="week-table-scroll"><table class="week-table excel-table"><tbody>`;
+      let html = `<div class="week-table-scroll"><table class="week-table"><tbody>`;
       rows.forEach((row, rIdx) => {
         html += `<tr>`;
         row.forEach((cellVal, cIdx) => {
@@ -1190,7 +1114,7 @@
           const sp = spanMap[`${rIdx}_${cIdx}`];
           const rsAttr = sp && sp.rowspan > 1 ? ` rowspan="${sp.rowspan}"` : "";
           const csAttr = sp && sp.colspan > 1 ? ` colspan="${sp.colspan}"` : "";
-          html += `<td${rsAttr}${csAttr}>${escapeHtml(cellVal || "").replace(/\n/g, "<br>")}</td>`;
+          html += `<td${rsAttr}${csAttr}>${String(cellVal || "").replace(/\n/g, "<br>")}</td>`;
         });
         html += `</tr>`;
       });
@@ -1215,7 +1139,7 @@
         return;
       }
       sel.style.display = "inline-block";
-      sel.innerHTML = cfg.files.map((f, idx) => `<option value="${escapeHtml(f.id)}">${idx === 0 ? "🆕 " : ""}${escapeHtml(f.name)} (${escapeHtml(f.date)})</option>`).join("");
+      sel.innerHTML = cfg.files.map((f, idx) => `<option value="${f.id}">${idx === 0 ? "🆕 " : ""}${f.name} (${f.date})</option>`).join("");
       doiFilePdf(section, cfg.files[0].id);
     }
 
@@ -1224,8 +1148,8 @@
       const fileObj = cfg.files.find(f => f.id === fileId) || cfg.files[0];
       if (!fileObj) return;
       document.getElementById(cfg.areaId).innerHTML = `
-        <iframe class="pdf-viewer-frame" src="https://drive.google.com/file/d/${encodeURIComponent(fileObj.id)}/preview" allow="autoplay"></iframe>
-        <div class="action-group"><a href="https://drive.google.com/file/d/${encodeURIComponent(fileObj.id)}/view" target="_blank" class="btn-action btn-print">🔍 Mở toàn màn hình / Tải PDF</a></div>
+        <iframe class="pdf-viewer-frame" src="https://drive.google.com/file/d/${fileObj.id}/preview" allow="autoplay"></iframe>
+        <div class="action-group"><a href="https://drive.google.com/file/d/${fileObj.id}/view" target="_blank" class="btn-action btn-print">🔍 Mở toàn màn hình / Tải PDF</a></div>
       `;
     }
 
@@ -1245,9 +1169,9 @@
         html += `
           <div class="danh-ba-item ${vipMatch ? "vip-card-3d" : ""}">
             <div style="flex:1; padding-right:8px;">
-              <div class="db-name">${escapeHtml(gv.hoTen)}${vipMatch ? `<span class="vip-badge">${vipMatch.role}</span>` : ""}</div>
-              <div class="db-sub">Môn: <b>${escapeHtml(gv.mon)}</b> ${gv.ngaySinh ? `• NS: ${escapeHtml(gv.ngaySinh)}` : ''}</div>
-              ${gv.chucVu ? `<div><span class="badge-chucvu">🏷️ ${escapeHtml(gv.chucVu)}</span></div>` : ''}
+              <div class="db-name">${gv.hoTen}${vipMatch ? `<span class="vip-badge">${vipMatch.role}</span>` : ""}</div>
+              <div class="db-sub">Môn: <b>${gv.mon}</b> ${gv.ngaySinh ? `• NS: ${gv.ngaySinh}` : ''}</div>
+              ${gv.chucVu ? `<div><span class="badge-chucvu">🏷️ ${gv.chucVu}</span></div>` : ''}
             </div>
             <div>${actionButtons}</div>
           </div>
@@ -1279,7 +1203,7 @@
       filtered.forEach(hs => {
         const item = document.createElement("div");
         item.className = "autocomplete-item";
-        item.innerHTML = `<div><span class="item-hs-name">${escapeHtml(hs.hoTen)}</span><span style="font-size:12px; font-weight:700; color:#1e3a8a; margin-left:6px;">Lớp ${escapeHtml(hs.lop)}</span><div class="item-hs-sub">NS: ${escapeHtml(hs.ngaySinh || "—")} • Mã: ${escapeHtml(hs.maHs || "—")}</div></div>`;
+        item.innerHTML = `<div><span class="item-hs-name">${hs.hoTen}</span><span style="font-size:12px; font-weight:700; color:#1e3a8a; margin-left:6px;">Lớp ${hs.lop}</span><div class="item-hs-sub">NS: ${hs.ngaySinh || "—"} • Mã: ${hs.maHs || "—"}</div></div>`;
         item.onpointerdown = function(e) { e.preventDefault(); chonHocSinh(hs); };
         hsListDiv.appendChild(item);
       });
@@ -1296,7 +1220,7 @@
 
       const daBi = (viPhamHomNay || []).find(v => removeVietnameseTones(v.hoTen) === removeVietnameseTones(hs.hoTen) && removeVietnameseTones(v.lop) === removeVietnameseTones(hs.lop));
       if (daBi) {
-        warnBox.innerHTML = `⚠️ <b>CHÚ Ý:</b> Học sinh <b>${escapeHtml(hs.hoTen)}</b> (${escapeHtml(hs.lop)}) hôm nay đã bị ghi nhận: <i>"${escapeHtml(daBi.noiDung)}"</i>!`;
+        warnBox.innerHTML = `⚠️ <b>CHÚ Ý:</b> Học sinh <b>${hs.hoTen}</b> (${hs.lop}) hôm nay đã bị ghi nhận: <i>"${daBi.noiDung}"</i>!`;
         warnBox.style.display = "block";
       }
     }
@@ -1370,8 +1294,6 @@
               viPhamHomNay.push({ gio: r2.gio || "", maHs: payload.maHs, hoTen: payload.tenHocSinh, lop: payload.lop, noiDung: payload.noiDungViPham, doiChieu: r2.doiChieuGvcn || "" });
               if (isBchDoanUnlocked) renderZaloBaoCaoGVCN();
               xoaTrangHocSinh();
-            } else {
-              alert("❌ Lỗi: " + (r2.error || "Không thể ghi nhận"));
             }
           }
         } else {
@@ -1448,8 +1370,8 @@
         const encodedMsg = encodeURIComponent(msg);
 
         html += item.sdt
-          ? `<button type="button" id="btn-zalo-lop-${escapeHtml(item.lop)}" class="btn-zalo-lop" onclick="moZaloBaoCaoGVCN('${escapeHtml(item.lop)}', '${escapeHtml(item.sdt)}', '${encodedMsg}')"><span>Lớp <b>${escapeHtml(item.lop)}</b> (${item.ds.length} HS) - GV: ${escapeHtml(item.gvcn)}</span><span style="background:rgba(255,255,255,0.22); padding:3px 8px; border-radius:5px; font-size:11.5px;">Mở Zalo ➤</span></button>`
-          : `<div style="padding:8px 10px; background:#fee2e2; color:#991b1b; border-radius:8px; font-size:12px; border:1px solid #fca5a5;">⚠️ Lớp <b>${escapeHtml(item.lop)}</b> (${item.ds.length} HS) - Chưa gắn GVCN-${escapeHtml(item.lop)} hoặc SĐT trong Danh Bạ GV</div>`;
+          ? `<button type="button" id="btn-zalo-lop-${item.lop}" class="btn-zalo-lop" onclick="moZaloBaoCaoGVCN('${item.lop}', '${item.sdt}', '${encodedMsg}')"><span>Lớp <b>${item.lop}</b> (${item.ds.length} HS) - GV: ${item.gvcn}</span><span style="background:rgba(255,255,255,0.22); padding:3px 8px; border-radius:5px; font-size:11.5px;">Mở Zalo ➤</span></button>`
+          : `<div style="padding:8px 10px; background:#fee2e2; color:#991b1b; border-radius:8px; font-size:12px; border:1px solid #fca5a5;">⚠️ Lớp <b>${item.lop}</b> (${item.ds.length} HS) - Chưa gắn GVCN-${item.lop} hoặc SĐT trong Danh Bạ GV</div>`;
       });
       container.innerHTML = html;
     }
@@ -1461,10 +1383,10 @@
           const btn = document.getElementById("btn-zalo-lop-" + lop);
           if (btn) {
             btn.style.background = "linear-gradient(180deg, #10b981 0%, #059669 100%)";
-            btn.innerHTML = `<span>✅ Đã copy báo cáo lớp ${escapeHtml(lop)}</span><span style="font-size:11.5px;">Dán vào Zalo</span>`;
+            btn.innerHTML = `<span>✅ Đã copy báo cáo lớp ${lop}</span><span style="font-size:11.5px;">Dán vào Zalo</span>`;
           }
           window.open(`https://zalo.me/${sdt}`, "_blank");
-        }).catch(() => window.open(`https://zalo.me/${sdt}`, "_blank"));
+        });
       } else {
         window.open(`https://zalo.me/${sdt}`, "_blank");
       }
@@ -1487,7 +1409,7 @@
       filtered.forEach(item => {
         const row = document.createElement("div");
         row.className = "autocomplete-item";
-        row.innerHTML = `<span class="item-name">${escapeHtml(item.hoTen)}</span><span class="item-badge">${escapeHtml(item.mon)}</span>`;
+        row.innerHTML = `<span class="item-name">${item.hoTen}</span><span class="item-badge">${item.mon}</span>`;
         row.onpointerdown = function() { input.value = item.hoTen; listDiv.style.display = "none"; hienThiTKB(item); };
         listDiv.appendChild(row);
       });
@@ -1505,9 +1427,9 @@
 
     function formatCellText(val) {
       if (!val) return '<span class="empty-cell">—</span>';
-      if (val.includes("HĐTN")) { const p = val.split("-"); return `<span class="cell-box cell-hdtn">${escapeHtml(p[0] || "HĐTN")}<br><b>${escapeHtml(p[1] || "")}</b></span>`; }
-      if (val.includes("LSDP") || val.includes("GDĐP") || val.includes("LSĐP")) { const p = val.split("-"); return `<span class="cell-box cell-lsdp">${escapeHtml(p[0] || "LSĐP")}<br><b>${escapeHtml(p[1] || "")}</b></span>`; }
-      return `<span class="cell-box cell-normal">${escapeHtml(val)}</span>`;
+      if (val.includes("HĐTN")) { const p = val.split("-"); return `<span class="cell-box cell-hdtn">${p[0] || "HĐTN"}<br><b>${p[1] || ""}</b></span>`; }
+      if (val.includes("LSDP") || val.includes("GDĐP")) { const p = val.split("-"); return `<span class="cell-box cell-lsdp">${p[0] || "LSDP"}<br><b>${p[1] || ""}</b></span>`; }
+      return `<span class="cell-box cell-normal">${val}</span>`;
     }
 
     function hienThiTKB(item) {
@@ -1519,11 +1441,11 @@
         <div id="tkbExportWrapper">
           <div class="teacher-badge">
             <div class="badge-top">
-              <div><div class="name">${escapeHtml(item.hoTen)}</div><div class="sub">Môn: <b>${escapeHtml(item.mon)}</b> • STT: <b>${escapeHtml(item.stt)}</b></div></div>
+              <div><div class="name">${item.hoTen}</div><div class="sub">Môn: <b>${item.mon}</b> • STT: <b>${item.stt}</b></div></div>
               <div class="tiet-counter">${item.tongTietTuan} tiết/tuần</div>
             </div>
             <div class="stats-month-bar">
-              <div>📅 <b>${escapeHtml(thangHienTai)}</b>:</div>
+              <div>📅 <b>${thangHienTai}</b>:</div>
               <div>Đã dạy thay: <span class="stats-badge-thay">+${item.tietThayThang || 0} tiết</span></div>
               <div>Chênh lệch: <span class="${badgeClClass}">${chenhLech > 0 ? "+" : ""}${chenhLech} tiết</span></div>
             </div>
@@ -1557,7 +1479,7 @@
       filtered.forEach(item => {
         const row = document.createElement("div");
         row.className = "autocomplete-item";
-        row.innerHTML = `<span class="item-name">${escapeHtml(item.hoTen)}</span><span class="item-badge">${escapeHtml(item.mon)}</span>`;
+        row.innerHTML = `<span class="item-name">${item.hoTen}</span><span class="item-badge">${item.mon}</span>`;
         row.onpointerdown = function(e) {
           e.preventDefault();
           gvNhoInput.value = item.hoTen;
@@ -1586,7 +1508,7 @@
       filtered.forEach(item => {
         const row = document.createElement("div");
         row.className = "autocomplete-item";
-        row.innerHTML = `<span class="item-name">${escapeHtml(item.hoTen)}</span><span class="item-badge">${escapeHtml(item.mon || item.chucVu || "GV")}</span>`;
+        row.innerHTML = `<span class="item-name">${item.hoTen}</span><span class="item-badge">${item.mon || item.chucVu || "GV"}</span>`;
         row.onpointerdown = function(e) {
           e.preventDefault();
           gvThayInput.value = item.hoTen;
@@ -1607,7 +1529,7 @@
       buoiCount++;
       const id = buoiCount;
       const defaultDate = getLocalTodayISO();
-      const monMacDinh = escapeHtml(selectedGvNhoMon || (currentTeacher ? currentTeacher.mon : ""));
+      const monMacDinh = selectedGvNhoMon || (currentTeacher ? currentTeacher.mon : "");
       const div = document.createElement("div");
       div.className = "buoi-card";
       div.id = `buoi_${id}`;
@@ -1638,14 +1560,6 @@
         themBuoiDayThay();
       }
       window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function chuyenDenKhuVucDuyet() {
-      switchTab('daythay');
-      setTimeout(() => {
-        const box = document.getElementById("bghApproveBox");
-        if (box) box.scrollIntoView({ behavior: "smooth", block: "start" });
-      }, 150);
     }
 
     async function submitDayThay(e) {
@@ -1688,7 +1602,7 @@
       const box = document.getElementById("zaloDayThaySuccessBox");
       const btnWrap = document.getElementById("zaloDayThayButtons");
       let msg = `[BÁO CÁO DẠY THAY - THPT PHẠM NGŨ LÃO]\n- GV nhờ dạy: ${payload.gvNho}\n- GV dạy thay: ${payload.gvThay}\n- Tổng số tiết: ${tongTietDon} tiết (${payload.danhSachBuoi.length} buổi)\n`;
-      payload.danhSachBuoi.forEach((b, i) => { msg += `  + Buổi ${i + 1}: ${formatDateVNClient(b.ngayDay)} (${b.tiet}) - Lớp ${b.lop} (${b.mon})\n`; });
+      payload.danhSachBuoi.forEach((b, i) => { msg += `  + Buổi ${i + 1}: ${b.ngayDay} (${b.tiet}) - Lớp ${b.lop} (${b.mon})\n`; });
       msg += `- Lý do: ${payload.lyDo}\n👉 Duyệt trực tiếp tại App: ${webAppUrl}`;
       const encodedMsg = encodeURIComponent(msg);
 
@@ -1696,7 +1610,7 @@
       VIP_TEACHERS.forEach(vip => {
         const foundGV = (dbDanhBa || []).find(g => removeVietnameseTones(g.hoTen).includes(vip.key));
         if (foundGV && foundGV.sdt) {
-          html += `<button type="button" onclick="moZaloBGH('${escapeHtml(foundGV.sdt)}', '${encodedMsg}')" style="padding:8px 6px; background:#0068ff; color:#fff; border:none; border-bottom:2.5px solid #1e3a8a; border-radius:7px; font-size:11.5px; font-weight:700; cursor:pointer;">💬 ${vip.label}</button>`;
+          html += `<button type="button" onclick="moZaloBGH('${foundGV.sdt}', '${encodedMsg}')" style="padding:8px 6px; background:#0068ff; color:#fff; border:none; border-bottom:2.5px solid #1e3a8a; border-radius:7px; font-size:11.5px; font-weight:700; cursor:pointer;">💬 ${vip.label}</button>`;
         }
       });
       if (!html) html = `<button type="button" onclick="copyTinNhanZalo('${encodedMsg}')" style="grid-column:span 2; padding:8px; background:#059669; color:#fff; border:none; border-radius:7px; font-size:12px; font-weight:700; cursor:pointer;">📋 Copy nội dung để dán vào nhóm Zalo BGH</button>`;
@@ -1719,15 +1633,15 @@
       if (!dsDonChoDuyet || dsDonChoDuyet.length === 0) { area.innerHTML = '<div style="font-size:12px; color:#15803d; text-align:center; padding:8px;">✅ Hiện không có đơn dạy thay nào đang chờ duyệt.</div>'; return; }
       let html = "";
       dsDonChoDuyet.forEach(don => {
-        const buoiLines = don.chiTietBuoi.map(b => `${escapeHtml(b.ngayDay)} (${escapeHtml(b.tiet)} - Lớp ${escapeHtml(b.lop)} - ${escapeHtml(b.mon)})`).join("; ");
+        const buoiLines = don.chiTietBuoi.map(b => `${b.ngayDay} (${b.tiet} - Lớp ${b.lop} - ${b.mon})`).join("; ");
         html += `
           <div class="don-cho-item">
-            <div style="font-weight:800; color:#1e3a8a;">${escapeHtml(don.gvThay)} <span style="font-weight:400; color:#475569;">dạy thay</span> ${escapeHtml(don.gvNho)}</div>
+            <div style="font-weight:800; color:#1e3a8a;">${don.gvThay} <span style="font-weight:400; color:#475569;">dạy thay</span> ${don.gvNho}</div>
             <div style="font-size:11.5px; color:#334155; margin:3px 0;">📚 <b>${don.tongTiet} tiết</b>: ${buoiLines}</div>
-            <div style="font-size:11.5px; color:#64748b; margin-bottom:6px;">📝 Lý do: <i>${escapeHtml(don.lyDo)}</i></div>
+            <div style="font-size:11.5px; color:#64748b; margin-bottom:6px;">📝 Lý do: <i>${don.lyDo}</i></div>
             <div style="display:flex; gap:6px;">
-              <button type="button" onclick="xuLyDuyetTrenApp('${escapeHtml(don.maDonGoc)}', 'approve')" style="flex:1; padding:6px; background:#059669; color:#fff; border:none; border-bottom:2.5px solid #047857; border-radius:6px; font-weight:700; font-size:12px; cursor:pointer;">✅ Duyệt đơn</button>
-              <button type="button" onclick="xuLyDuyetTrenApp('${escapeHtml(don.maDonGoc)}', 'reject')" style="flex:1; padding:6px; background:#dc2626; color:#fff; border:none; border-bottom:2.5px solid #991b1b; border-radius:6px; font-weight:700; font-size:12px; cursor:pointer;">❌ Từ chối</button>
+              <button type="button" onclick="xuLyDuyetTrenApp('${don.maDonGoc}', 'approve')" style="flex:1; padding:6px; background:#059669; color:#fff; border:none; border-bottom:2.5px solid #047857; border-radius:6px; font-weight:700; font-size:12px; cursor:pointer;">✅ Duyệt đơn</button>
+              <button type="button" onclick="xuLyDuyetTrenApp('${don.maDonGoc}', 'reject')" style="flex:1; padding:6px; background:#dc2626; color:#fff; border:none; border-bottom:2.5px solid #991b1b; border-radius:6px; font-weight:700; font-size:12px; cursor:pointer;">❌ Từ chối</button>
             </div>
           </div>`;
       });
@@ -1741,16 +1655,11 @@
       if (!confirm(`Xác nhận ${hanhDong === "approve" ? "DUYỆT" : "TỪ CHỐI"} đơn dạy thay này với tư cách ${nguoiDuyet}?`)) return;
 
       document.getElementById("dsDonChoDuyetArea").innerHTML = '<div style="font-size:12px; color:#0284c7; text-align:center;">⏳ Đang cập nhật trạng thái...</div>';
-      try {
-        const res = await apiPost("duyetDayThayTrenApp", { maDonGoc, hanhDong, nguoiDuyet, passDuyet });
-        if (res.success) {
-          alert(res.message);
-          dsDonChoDuyet = res.updatedTabData ? res.updatedTabData.donChoDuyet : [];
-          if (hanhDong === "approve") localStorage.removeItem("PNL_INIT_CACHE");
-        } else { alert("❌ " + res.error); }
-      } catch (err) {
-        alert("Lỗi kết nối: " + err.message);
-      }
+      const res = await apiPost("duyetDayThayTrenApp", { maDonGoc, hanhDong, nguoiDuyet, passDuyet });
+      if (res.success) {
+        alert(res.message);
+        dsDonChoDuyet = res.updatedTabData ? res.updatedTabData.donChoDuyet : [];
+      } else { alert("❌ " + res.error); }
       renderDanhSachDonChoDuyet();
     }
 
@@ -1780,7 +1689,7 @@
       filtered.forEach(item => {
         const row = document.createElement("div");
         row.className = "autocomplete-item";
-        row.innerHTML = `<span class="item-name">${escapeHtml(item.hoTen)}</span><span class="item-badge">${escapeHtml(item.mon || item.chucVu || "GV/NV")}</span>`;
+        row.innerHTML = `<span class="item-name">${item.hoTen}</span><span class="item-badge">${item.mon || item.chucVu || "GV/NV"}</span>`;
         row.onpointerdown = function(e) {
           e.preventDefault();
           nhGvInput.value = item.hoTen;
@@ -1859,7 +1768,7 @@
       filtered.forEach(item => {
         const row = document.createElement("div");
         row.className = "autocomplete-item";
-        row.innerHTML = `<span class="item-name">${escapeHtml(item.hoTen)}</span><span class="item-badge">${escapeHtml(item.chucVu || item.mon || "GV")}</span>`;
+        row.innerHTML = `<span class="item-name">${item.hoTen}</span><span class="item-badge">${item.chucVu || item.mon || "GV"}</span>`;
         row.onpointerdown = function(e) {
           e.preventDefault();
           gvcnGvInput.value = item.hoTen;
@@ -1887,7 +1796,7 @@
       filtered.forEach(hs => {
         const item = document.createElement("div");
         item.className = "autocomplete-item";
-        item.innerHTML = `<div><span class="item-hs-name" style="color:#1e3a8a;">${escapeHtml(hs.hoTen)}</span><span style="font-size:12px; font-weight:700; color:#059669; margin-left:6px;">Lớp ${escapeHtml(hs.lop)}</span><div class="item-hs-sub">NS: ${escapeHtml(hs.ngaySinh || "—")} • Mã: ${escapeHtml(hs.maHs || "—")}</div></div>`;
+        item.innerHTML = `<div><span class="item-hs-name" style="color:#1e3a8a;">${hs.hoTen}</span><span style="font-size:12px; font-weight:700; color:#059669; margin-left:6px;">Lớp ${hs.lop}</span><div class="item-hs-sub">NS: ${hs.ngaySinh || "—"} • Mã: ${hs.maHs || "—"}</div></div>`;
         item.onpointerdown = function(e) {
           e.preventDefault();
           themHsVaoDanhSachGvcn(hs);
@@ -1959,7 +1868,7 @@
           <div style="background:#fff; border:1px solid #bfdbfe; border-left:4px solid #2563eb; border-radius:8px; padding:8px 10px; box-shadow:0 2px 4px rgba(0,0,0,0.04);">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
               <div style="font-size:13px; font-weight:800; color:#1e3a8a;">
-                ${idx + 1}. ${escapeHtml(hs.tenHocSinh)} <span style="background:#dbeafe; color:#1e40af; padding:1px 6px; border-radius:5px; font-size:11.5px;">${escapeHtml(hs.lop)}</span>
+                ${idx + 1}. ${hs.tenHocSinh} <span style="background:#dbeafe; color:#1e40af; padding:1px 6px; border-radius:5px; font-size:11.5px;">${hs.lop}</span>
               </div>
               <button type="button" onclick="xoaMotHsGvcn(${idx})" style="background:none; border:none; color:#dc2626; font-size:12px; font-weight:700; cursor:pointer;">✕ Xóa</button>
             </div>
@@ -1969,7 +1878,7 @@
                 <option value="Nghỉ học không phép" ${hs.loaiBaoCao === 'Nghỉ học không phép' ? 'selected' : ''}>🔴 Nghỉ học không phép</option>
                 <option value="Đi học muộn có phép" ${hs.loaiBaoCao === 'Đi học muộn có phép' ? 'selected' : ''}>🟡 Đi học muộn có phép</option>
               </select>
-              <input type="text" class="form-control" style="flex:1; min-width:130px; font-size:12px; padding:6px; background:#fff;" placeholder="Lý do (nếu có)..." value="${escapeHtml(hs.lyDo)}" oninput="capNhatMucHsGvcn(${idx}, 'lyDo', this.value)">
+              <input type="text" class="form-control" style="flex:1; min-width:130px; font-size:12px; padding:6px; background:#fff;" placeholder="Lý do (nếu có)..." value="${hs.lyDo}" oninput="capNhatMucHsGvcn(${idx}, 'lyDo', this.value)">
             </div>
           </div>
         `;
@@ -2016,23 +1925,15 @@
     // ==================== TAB 12: BẢNG THEO DÕI SĨ SỐ & NỀ NẾP TRONG NGÀY ====================
     let duLieuThongKeNgayCache = [];
 
-    function locNhanhThongKe(loai) {
-      const sel = document.getElementById("tkFilterLoai");
-      sel.value = (sel.value === loai) ? "ALL" : loai;
-      renderBangThongKeNgay();
-    }
-
     async function taiTabThongKe() {
       const ngayChon = document.getElementById("tkNgayXem").value;
       const container = document.getElementById("tkTableContainer");
-      const summary = document.getElementById("tkFilterSummary");
-      summary.style.display = "none";
       container.innerHTML = '<div class="placeholder-state">⏳ Đang tổng hợp dữ liệu từ sổ Cờ đỏ & GVCN...</div>';
 
       try {
         const res = await apiGet("thongkenhanh", { ngay: ngayChon });
         if (!res.success) {
-          container.innerHTML = `<div class="placeholder-state">❌ Lỗi tải dữ liệu: ${escapeHtml(res.error || "")}</div>`;
+          container.innerHTML = `<div class="placeholder-state">❌ Lỗi tải dữ liệu: ${res.error || ""}</div>`;
           return;
         }
 
@@ -2045,13 +1946,12 @@
         duLieuThongKeNgayCache = res.danhSach || [];
         renderBangThongKeNgay();
       } catch (err) {
-        container.innerHTML = `<div class="placeholder-state">❌ Lỗi kết nối: ${escapeHtml(err.message)}</div>`;
+        container.innerHTML = `<div class="placeholder-state">❌ Lỗi kết nối: ${err.message}</div>`;
       }
     }
 
     function renderBangThongKeNgay() {
       const container = document.getElementById("tkTableContainer");
-      const summary = document.getElementById("tkFilterSummary");
       const khoiVal = document.getElementById("tkFilterKhoi").value;
       const loaiVal = document.getElementById("tkFilterLoai").value;
       const lopVal = removeVietnameseTones(document.getElementById("tkFilterLop").value);
@@ -2063,9 +1963,6 @@
         return true;
       });
 
-      summary.style.display = "flex";
-      summary.innerHTML = `<span>📌 Hiển thị: <b>${filtered.length}</b> / ${duLieuThongKeNgayCache.length} lượt ghi nhận</span>${(khoiVal !== "ALL" || loaiVal !== "ALL" || lopVal) ? `<button type="button" onclick="document.getElementById('tkFilterKhoi').value='ALL'; document.getElementById('tkFilterLoai').value='ALL'; document.getElementById('tkFilterLop').value=''; renderBangThongKeNgay();" style="background:#fff; border:1px solid #cbd5e1; color:#1d4ed8; font-size:11px; font-weight:700; padding:2px 7px; border-radius:5px; cursor:pointer;">✕ Bỏ lọc</button>` : ""}`;
-
       if (filtered.length === 0) {
         container.innerHTML = '<div class="placeholder-state">✅ Không có trường hợp nào khớp với bộ lọc trong ngày này.</div>';
         return;
@@ -2073,7 +1970,7 @@
 
       let html = `
         <div class="week-table-scroll">
-          <table class="week-table data-table" style="min-width:540px;">
+          <table class="week-table" style="min-width:540px;">
             <thead>
               <tr>
                 <th style="width:36px;">STT</th>
@@ -2094,16 +1991,16 @@
         else if (row.phanLoai === "muon_khong_phep") badgeStyle = "background:#ffedd5; color:#c2410c; font-weight:700;";
 
         const doiChieuHtml = row.doiChieu
-          ? `<div style="margin-top:3px; background:#fef08a; color:#854d0e; padding:2px 5px; border-radius:4px; font-size:10.5px; font-weight:700;">⭐ ${escapeHtml(row.doiChieu)}</div>`
+          ? `<div style="margin-top:3px; background:#fef08a; color:#854d0e; padding:2px 5px; border-radius:4px; font-size:10.5px; font-weight:700;">⭐ ${row.doiChieu}</div>`
           : "";
 
         html += `
           <tr>
             <td style="text-align:center; font-weight:700;">${idx + 1}</td>
-            <td style="text-align:center; font-weight:800; color:#1e3a8a;">${escapeHtml(row.lop)}</td>
-            <td style="font-weight:700; color:#0f172a;">${escapeHtml(row.hoTen)}${row.gio ? `<div style="font-size:10.5px; color:#64748b; font-weight:400;">🕒 ${escapeHtml(row.gio)}</div>` : ""}</td>
-            <td><span style="display:inline-block; padding:3px 6px; border-radius:5px; font-size:11.5px; ${badgeStyle}">${escapeHtml(row.noiDung)}</span>${doiChieuHtml}</td>
-            <td style="font-size:11px; color:#475569;"><b>${escapeHtml(row.nguon)}</b><br><span style="color:#64748b;">(${escapeHtml(row.nguoiGhi)})</span></td>
+            <td style="text-align:center; font-weight:800; color:#1e3a8a;">${row.lop}</td>
+            <td style="font-weight:700; color:#0f172a;">${row.hoTen}${row.gio ? `<div style="font-size:10.5px; color:#64748b; font-weight:400;">🕒 ${row.gio}</div>` : ""}</td>
+            <td><span style="display:inline-block; padding:3px 6px; border-radius:5px; font-size:11.5px; ${badgeStyle}">${row.noiDung}</span>${doiChieuHtml}</td>
+            <td style="font-size:11px; color:#475569;"><b>${row.nguon}</b><br><span style="color:#64748b;">(${row.nguoiGhi})</span></td>
           </tr>
         `;
       });
@@ -2114,7 +2011,6 @@
 
     // ==================== TAB 13: BẢNG THEO DÕI DẠY THAY TRỰC TUYẾN ====================
     let duLieuDayThayCache = [];
-    let tongBuoiChoDuyetHienTai = 0;
 
     function doiCheDoXemDayThay() {
       const cheDo = document.getElementById("dtCheDoXem").value;
@@ -2122,29 +2018,20 @@
       taiTabTheoDoiDayThay();
     }
 
-    function locNhanhDayThay(trangThai) {
-      const sel = document.getElementById("dtFilterTrangThai");
-      sel.value = (sel.value === trangThai) ? "ALL" : trangThai;
-      renderBangTheoDoiDayThay();
-    }
-
     async function taiTabTheoDoiDayThay() {
       const cheDo = document.getElementById("dtCheDoXem").value;
       const ngayChon = document.getElementById("dtNgayXem").value;
       const container = document.getElementById("dtTableContainer");
-      const summary = document.getElementById("dtFilterSummary");
-      summary.style.display = "none";
       container.innerHTML = '<div class="placeholder-state">⏳ Đang tải dữ liệu dạy thay từ hệ thống...</div>';
 
       try {
         const res = await apiGet("theodoidaythay", { cheDo: cheDo, ngay: ngayChon });
         if (!res.success) {
-          container.innerHTML = `<div class="placeholder-state">❌ Lỗi tải dữ liệu: ${escapeHtml(res.error || "")}</div>`;
+          container.innerHTML = `<div class="placeholder-state">❌ Lỗi tải dữ liệu: ${res.error || ""}</div>`;
           return;
         }
 
         const tk = res.thongKe || {};
-        tongBuoiChoDuyetHienTai = tk.buoiChoDuyet || 0;
         document.getElementById("kpiDtDaDuyet").innerText = `${tk.tietDaDuyet || 0} tiết (${tk.buoiDaDuyet || 0} buổi)`;
         document.getElementById("kpiDtChoDuyet").innerText = `${tk.tietChoDuyet || 0} tiết (${tk.buoiChoDuyet || 0} buổi)`;
         document.getElementById("kpiDtTuChoi").innerText = `${tk.tietTuChoi || 0} tiết (${tk.buoiTuChoi || 0} buổi)`;
@@ -2152,13 +2039,12 @@
         duLieuDayThayCache = res.danhSach || [];
         renderBangTheoDoiDayThay();
       } catch (err) {
-        container.innerHTML = `<div class="placeholder-state">❌ Lỗi kết nối: ${escapeHtml(err.message)}</div>`;
+        container.innerHTML = `<div class="placeholder-state">❌ Lỗi kết nối: ${err.message}</div>`;
       }
     }
 
     function renderBangTheoDoiDayThay() {
       const container = document.getElementById("dtTableContainer");
-      const summary = document.getElementById("dtFilterSummary");
       const ttVal = document.getElementById("dtFilterTrangThai").value;
       const gvVal = removeVietnameseTones(document.getElementById("dtFilterGv").value);
       const lopMonVal = removeVietnameseTones(document.getElementById("dtFilterLopMon").value);
@@ -2170,18 +2056,6 @@
         return true;
       });
 
-      const tongTietLoc = filtered.reduce((acc, r) => acc + (Number(r.soTiet) || 0), 0);
-      let extraActions = "";
-      if (ttVal !== "ALL" || gvVal || lopMonVal) {
-        extraActions += `<button type="button" onclick="document.getElementById('dtFilterTrangThai').value='ALL'; document.getElementById('dtFilterGv').value=''; document.getElementById('dtFilterLopMon').value=''; renderBangTheoDoiDayThay();" style="background:#fff; border:1px solid #cbd5e1; color:#1d4ed8; font-size:11px; font-weight:700; padding:2px 7px; border-radius:5px; cursor:pointer;">✕ Bỏ lọc</button>`;
-      }
-      if (tongBuoiChoDuyetHienTai > 0) {
-        extraActions += `<button type="button" onclick="chuyenDenKhuVucDuyet()" style="background:#fef3c7; border:1px solid #f59e0b; color:#92400e; font-size:11px; font-weight:700; padding:2px 7px; border-radius:5px; cursor:pointer;">🛡️ Duyệt đơn chờ</button>`;
-      }
-
-      summary.style.display = "flex";
-      summary.innerHTML = `<span>📌 Hiển thị: <b>${filtered.length}</b> buổi • Tổng <b>${tongTietLoc} tiết</b></span><div style="display:flex; gap:5px;">${extraActions}</div>`;
-
       if (filtered.length === 0) {
         container.innerHTML = '<div class="placeholder-state">📭 Không có buổi dạy thay nào khớp với bộ lọc.</div>';
         return;
@@ -2189,14 +2063,14 @@
 
       let html = `
         <div class="week-table-scroll">
-          <table class="week-table data-table" style="min-width:560px;">
+          <table class="week-table" style="min-width:560px;">
             <thead>
               <tr>
                 <th style="width:92px;">Ngày / Tiết</th>
                 <th style="width:125px;">GV nhờ dạy (Nghỉ)</th>
                 <th style="width:125px;">GV dạy thay</th>
                 <th>Lý do</th>
-                <th style="width:118px;">Trạng thái</th>
+                <th style="width:115px;">Trạng thái</th>
               </tr>
             </thead>
             <tbody>
@@ -2209,18 +2083,18 @@
 
         html += `
           <tr>
-            <td style="font-size:11.5px; line-height:1.35;">
-              <b style="color:#1e3a8a;">${escapeHtml(row.ngayDay)}</b><br>
-              <span style="background:#e0f2fe; color:#0369a1; padding:1px 5px; border-radius:4px; font-weight:700;">Lớp ${escapeHtml(row.lop)}</span><br>
-              <span style="color:#475569;">${escapeHtml(row.tietDay)} (${row.soTiet}t)</span>
+            <td style="font-size:11.5px; line-height:1.3;">
+              <b style="color:#1e3a8a;">${row.ngayDay}</b><br>
+              <span style="background:#e0f2fe; color:#0369a1; padding:1px 5px; border-radius:4px; font-weight:700;">Lớp ${row.lop}</span><br>
+              <span style="color:#475569;">${row.tietDay} (${row.soTiet}t)</span>
             </td>
             <td style="font-size:12px;">
-              <b>${escapeHtml(row.gvNho)}</b><br>
-              <span style="font-size:11px; color:#64748b;">Môn: ${escapeHtml(row.mon)}</span>
+              <b>${row.gvNho}</b><br>
+              <span style="font-size:11px; color:#64748b;">Môn: ${row.mon}</span>
             </td>
-            <td style="font-size:12px; font-weight:800; color:#047857;">${escapeHtml(row.gvThay)}</td>
-            <td style="font-size:11.5px; color:#334155;">${escapeHtml(row.lyDo)}</td>
-            <td><span style="display:inline-block; padding:3px 6px; border-radius:5px; font-size:11px; ${badgeStyle}">${escapeHtml(row.trangThai)}</span></td>
+            <td style="font-size:12px; font-weight:800; color:#047857;">${row.gvThay}</td>
+            <td style="font-size:11.5px; color:#334155;">${row.lyDo}</td>
+            <td><span style="display:inline-block; padding:3px 6px; border-radius:5px; font-size:11px; ${badgeStyle}">${row.trangThai}</span></td>
           </tr>
         `;
       });
@@ -2243,7 +2117,7 @@
     function inTKB() {
       if (!currentTeacher) return;
       const win = window.open("", "_blank", "width=850,height=750");
-      win.document.write(`<html><head><title>TKB - ${escapeHtml(currentTeacher.hoTen)}</title><style>body{font-family:sans-serif;padding:25px;}table{width:100%;border-collapse:collapse;text-align:center;}th{background:#1e3a8a;color:#fff;padding:8px;border:1px solid #333;}td{border:1px solid #666;padding:6px;height:45px;}.stats-month-bar{display:none;}</style></head><body><h3 style="text-align:center;">TRƯỜNG THPT PHẠM NGŨ LÃO</h3>${document.getElementById("tkbExportWrapper").innerHTML}<script>window.onload=function(){window.print();setTimeout(()=>window.close(),500);}<\/script></body></html>`);
+      win.document.write(`<html><head><title>TKB - ${currentTeacher.hoTen}</title><style>body{font-family:sans-serif;padding:25px;}table{width:100%;border-collapse:collapse;text-align:center;}th{background:#1e3a8a;color:#fff;padding:8px;border:1px solid #333;}td{border:1px solid #666;padding:6px;height:45px;}.stats-month-bar{display:none;}</style></head><body><h3 style="text-align:center;">TRƯỜNG THPT PHẠM NGŨ LÃO</h3>${document.getElementById("tkbExportWrapper").innerHTML}<script>window.onload=function(){window.print();setTimeout(()=>window.close(),500);}<\/script></body></html>`);
       win.document.close();
     }
 
@@ -2255,7 +2129,6 @@
       if (!verifiedAdminPassword) {
         document.getElementById("adminLoginSection").style.display = "block";
         document.getElementById("adminPanelSection").style.display = "none";
-        setTimeout(() => document.getElementById("adminPasswordInput").focus(), 100);
       } else {
         document.getElementById("adminLoginSection").style.display = "none";
         document.getElementById("adminPanelSection").style.display = "block";
@@ -2270,65 +2143,49 @@
       const pwd = document.getElementById("adminPasswordInput").value;
       const btn = document.getElementById("btnSubmitAdminLogin");
       btn.disabled = true; btn.innerText = "⏳...";
-      try {
-        const res = await apiPost("kiemTraMatKhau", { loai: "admin", matKhau: pwd });
-        btn.disabled = false; btn.innerText = "Đăng nhập";
-        if (res.success) {
-          verifiedAdminPassword = pwd;
-          openAdminModal();
-        } else { alert("❌ Mật khẩu Admin không đúng!"); }
-      } catch (err) {
-        btn.disabled = false; btn.innerText = "Đăng nhập";
-        alert("Lỗi kết nối: " + err.message);
-      }
+      const res = await apiPost("kiemTraMatKhau", { loai: "admin", matKhau: pwd });
+      btn.disabled = false; btn.innerText = "Đăng nhập";
+      if (res.success) {
+        verifiedAdminPassword = pwd;
+        openAdminModal();
+      } else { alert("❌ Mật khẩu Admin không đúng!"); }
     }
 
     async function saveNewPassCoDo() {
       const newPass = document.getElementById("txtNewPassCoDo").value;
-      try {
-        const res = await apiPost("doiPassCoDoTuAdmin", { tokenPassword: verifiedAdminPassword, newPass });
-        if (res.success) { alert(`✅ Đã đổi mật khẩu Đội Cờ đỏ thành: ${res.newPass}`); serverPayload.passCoDoHienTai = res.newPass; document.getElementById("lblCurrentPassCoDo").innerText = res.newPass; document.getElementById("txtNewPassCoDo").value = ""; }
-        else alert("❌ " + res.error);
-      } catch (err) { alert("Lỗi kết nối: " + err.message); }
+      const res = await apiPost("doiPassCoDoTuAdmin", { tokenPassword: verifiedAdminPassword, newPass });
+      if (res.success) { alert(`✅ Đã đổi mật khẩu Đội Cờ đỏ thành: ${res.newPass}`); serverPayload.passCoDoHienTai = res.newPass; document.getElementById("lblCurrentPassCoDo").innerText = res.newPass; document.getElementById("txtNewPassCoDo").value = ""; }
+      else alert("❌ " + res.error);
     }
 
     async function saveNewPassBchDoan() {
       const newPass = document.getElementById("txtNewPassBchDoan").value;
-      try {
-        const res = await apiPost("doiPassBchDoanTuAdmin", { tokenPassword: verifiedAdminPassword, newPass });
-        if (res.success) { alert(`✅ Đã đổi mật khẩu BCH Đoàn & GVCN thành: ${res.newPass}`); serverPayload.passBchDoanHienTai = res.newPass; document.getElementById("lblCurrentPassBchDoan").innerText = res.newPass; document.getElementById("txtNewPassBchDoan").value = ""; }
-        else alert("❌ " + res.error);
-      } catch (err) { alert("Lỗi kết nối: " + err.message); }
+      const res = await apiPost("doiPassBchDoanTuAdmin", { tokenPassword: verifiedAdminPassword, newPass });
+      if (res.success) { alert(`✅ Đã đổi mật khẩu BCH Đoàn & GVCN thành: ${res.newPass}`); serverPayload.passBchDoanHienTai = res.newPass; document.getElementById("lblCurrentPassBchDoan").innerText = res.newPass; document.getElementById("txtNewPassBchDoan").value = ""; }
+      else alert("❌ " + res.error);
     }
 
     async function saveNewPassToTruong() {
       const newPass = document.getElementById("txtNewPassToTruong").value;
-      try {
-        const res = await apiPost("doiPassToTruongTuAdmin", { tokenPassword: verifiedAdminPassword, newPass });
-        if (res.success) { alert(`✅ Đã đổi mật khẩu Tổ trưởng/Tổ phó thành: ${res.newPass}`); serverPayload.passToTruongHienTai = res.newPass; document.getElementById("lblCurrentPassToTruong").innerText = res.newPass; document.getElementById("txtNewPassToTruong").value = ""; }
-        else alert("❌ " + res.error);
-      } catch (err) { alert("Lỗi kết nối: " + err.message); }
+      const res = await apiPost("doiPassToTruongTuAdmin", { tokenPassword: verifiedAdminPassword, newPass });
+      if (res.success) { alert(`✅ Đã đổi mật khẩu Tổ trưởng/Tổ phó thành: ${res.newPass}`); serverPayload.passToTruongHienTai = res.newPass; document.getElementById("lblCurrentPassToTruong").innerText = res.newPass; document.getElementById("txtNewPassToTruong").value = ""; }
+      else alert("❌ " + res.error);
     }
 
     async function exportExcelReportGeneric(fnApi, sheetName, filePrefix, colWidths, unitLabel) {
       const preview = document.getElementById("adminUploadPreview");
       preview.style.display = "block";
       preview.innerHTML = "⏳ Đang trích xuất dữ liệu từ hệ thống...";
-      try {
-        const res = await apiPost(fnApi, { tokenPassword: verifiedAdminPassword });
-        if (!res.success) { preview.style.display = "none"; alert("❌ " + res.error); return; }
+      const res = await apiPost(fnApi, { tokenPassword: verifiedAdminPassword });
+      if (!res.success) { preview.style.display = "none"; alert("❌ " + res.error); return; }
 
-        const ws = XLSX.utils.aoa_to_sheet(res.rows);
-        ws['!cols'] = colWidths.map(w => ({ wch: w }));
-        const wb = XLSX.utils.book_new();
-        XLSX.utils.book_append_sheet(wb, ws, sheetName);
-        const fileName = `${filePrefix}_${getLocalTodayISO()}.xlsx`;
-        XLSX.writeFile(wb, fileName);
-        preview.innerHTML = `✅ Đã xuất thành công: <b>${escapeHtml(fileName)}</b> (${res.rows.length - 1} ${unitLabel}).`;
-      } catch (err) {
-        preview.style.display = "none";
-        alert("Lỗi kết nối: " + err.message);
-      }
+      const ws = XLSX.utils.aoa_to_sheet(res.rows);
+      ws['!cols'] = colWidths.map(w => ({ wch: w }));
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, ws, sheetName);
+      const fileName = `${filePrefix}_${getLocalTodayISO()}.xlsx`;
+      XLSX.writeFile(wb, fileName);
+      preview.innerHTML = `✅ Đã xuất thành công: <b>${fileName}</b> (${res.rows.length - 1} ${unitLabel}).`;
     }
 
     function exportExcelNghiHop() { exportExcelReportGeneric("layDuLieuXuatExcelNghiHop", "BaoCaoNghiHop", "Bao_Cao_GV_Nghi_Hop", [18, 20, 14, 24, 28, 16, 35, 32], "lượt báo cáo"); }
@@ -2352,7 +2209,7 @@
         else if (currentUploadType === "danhba") parsedRowsToUpload = rawRows.slice(1).filter(r => r && r[1] && String(r[1]).trim() !== "");
         else { parsedRowsToUpload = rawRows.filter(r => r && r.some(cell => String(cell).trim() !== "")); parsedMergesToUpload = ws['!merges'] || []; }
 
-        document.getElementById("adminUploadPreview").innerHTML = `📄 Đã chọn file: <b>${escapeHtml(file.name)}</b> (${parsedRowsToUpload.length} dòng dữ liệu).`;
+        document.getElementById("adminUploadPreview").innerHTML = `📄 Đã chọn file: <b>${file.name}</b> (${parsedRowsToUpload.length} dòng dữ liệu).`;
         document.getElementById("adminUploadPreview").style.display = "block";
         document.getElementById("btnAdminExecuteUpload").style.display = "block";
       };
@@ -2365,7 +2222,7 @@
       const reader = new FileReader();
       reader.onload = function(evt) {
         pdfPayloadToUpload = { fileName: file.name, mimeType: "application/pdf", base64: evt.target.result.split(',')[1] };
-        document.getElementById("adminUploadPreview").innerHTML = `📄 Đã chọn PDF: <b>${escapeHtml(file.name)}</b> (${(file.size / 1024).toFixed(1)} KB).`;
+        document.getElementById("adminUploadPreview").innerHTML = `📄 Đã chọn PDF: <b>${file.name}</b> (${(file.size / 1024).toFixed(1)} KB).`;
         document.getElementById("adminUploadPreview").style.display = "block";
         document.getElementById("btnAdminExecuteUpload").style.display = "block";
       };
@@ -2389,7 +2246,7 @@
       };
 
       const target = fnMap[currentUploadType];
-      if (!target) { btn.disabled = false; btn.innerHTML = "⚡ Cập nhật dữ liệu ngay"; return; }
+      if (!target) return;
 
       try {
         const res = await apiPost(target[0], Object.assign({ tokenPassword: verifiedAdminPassword }, target[1]));
