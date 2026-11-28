@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Hệ Thống Quản Lý - THPT Phạm Ngũ Lão</title>
-  <script src="https://script.google.com/macros/s/AKfycbz1CqJCMTzE12FypQyzrwWImfVThxNS6kGmUyTWrR8--0Ldv9xYttqCPPd3S6yCd9B6Rg/exec"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -68,7 +68,7 @@
     .header-title { font-size: 16px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.4px; text-shadow: 0 2px 4px rgba(0,0,0,0.3); }
     .header-year { font-size: 13px; font-weight: 700; color: #bfdbfe; margin-top: 2px; }
     
-    /* === THANH ĐIỀU HƯỚNG 13 TAB NỔI 3D === */
+    /* === THANH ĐIỀU HƯỚNG 10 TAB NỔI 3D === */
     .nav-tabs {
       display: grid; grid-template-columns: repeat(2, 1fr);
       background: #cbd5e1;
@@ -90,7 +90,7 @@
     }
     .nav-tab-btn:hover { background: linear-gradient(180deg, #ffffff 0%, #e0f2fe 100%); border-color: #93c5fd; border-bottom-color: #60a5fa; color: #1d4ed8; }
     .nav-tab-btn:active { transform: translateY(2.5px); border-bottom-width: 1px; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.12); }
-    .nav-tab-btn.active { background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%) !important; color: #ffffff !important; border: 1px solid #3b82f6 !important; border-bottom: 3.5px solid #1e3a8a !important; box-shadow: 0 4px 10px rgba(29, 78, 216, 0.35); }
+    .nav-tab-btn.active { background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%); color: #ffffff; border: 1px solid #3b82f6; border-bottom: 3.5px solid #1e3a8a; box-shadow: 0 4px 10px rgba(29, 78, 216, 0.35); }
 
     /* === KHUNG TÌM KIẾM & CARD === */
     .search-card {
@@ -286,8 +286,7 @@
         <div id="trucDTNContentArea"></div>
       </div>
     </div>
-
-    <!-- TAB 5: THI ĐUA CHI ĐOÀN -->
+   <!-- TAB 5: THI ĐUA CHI ĐOÀN -->
     <div id="tabThiDua" class="tab-pane" style="display:none;">
       <div class="schedule-card">
         <div class="schedule-header-bar">
@@ -325,13 +324,10 @@
             <div id="gvNhoAutocompleteList" class="autocomplete-list"></div>
           </div>
 
-          <div class="form-group" style="position:relative;">
+          <div class="form-group">
             <label>Giáo viên nhận dạy thay (*):</label>
-            <div style="display:flex; gap:4px;">
-              <input type="text" id="mGvThay" class="form-control" style="background:#fff; border:1.5px solid #2563eb;" placeholder="Gõ tên GV dạy thay (không dấu cũng được)..." autocomplete="off" required>
-              <button type="button" onclick="xoaGvThay()" style="border:1px solid #cbd5e1; background:#f1f5f9; padding:0 10px; border-radius:8px; cursor:pointer;">✕</button>
-            </div>
-            <div id="gvThayAutocompleteList" class="autocomplete-list"></div>
+            <input type="text" id="mGvThay" class="form-control" style="background:#fff;" placeholder="Gõ tên giáo viên dạy thay..." list="gvListThay" required>
+            <datalist id="gvListThay"></datalist>
           </div>
 
           <label style="font-size:12px; font-weight:700; color:#1e3a8a; margin-bottom:4px; display:block;">Danh sách các buổi dạy thay trong tuần:</label>
@@ -440,7 +436,7 @@
       </div>
     </div>
 
-    <!-- TAB 7: DANH BẠ GIÁO VIÊN -->
+   <!-- TAB 7: DANH BẠ GIÁO VIÊN -->
     <div id="tabDanhBa" class="tab-pane" style="display:none;">
       <div class="search-card">
         <span class="search-icon">🔍</span>
@@ -529,7 +525,7 @@
             <input type="text" id="cdNguoiTruc" class="form-control" placeholder="Ghi tên bạn cờ đỏ trực..." required>
           </div>
 
-          <button type="submit" id="btnSubmitCD" class="btn-submit" style="width:100%; background:linear-gradient(180deg, #dc2626 0%, #b91c1c 100%); border-bottom-color:#7f1d1d;">Ghi Vào Sổ Nề Nếp</button>
+         <button type="submit" id="btnSubmitCD" class="btn-submit" style="width:100%; background:linear-gradient(180deg, #dc2626 0%, #b91c1c 100%); border-bottom-color:#7f1d1d;">Ghi Vào Sổ Nề Nếp</button>
         </form>
 
         <div class="zalo-gvcn-panel">
@@ -584,121 +580,14 @@
       </div>
     </div>
 
-    <!-- TAB 11: GVCN BÁO CÁO NGHỈ HỌC / ĐI MUỘN CÓ PHÉP (NHIỀU HỌC SINH) -->
+    <!-- TAB 11: GVCN BÁO CÁO NGHỈ HỌC / ĐI MUỘN CÓ PHÉP -->
     <div id="tabGvcn" class="tab-pane" style="display:none;">
-      <div class="card-daythay" style="border-color:#93c5fd; background:#f8fafc;">
-        <div style="font-size:14px; font-weight:800; color:#1e3a8a; margin-bottom:4px; text-transform:uppercase; text-align:center;">
-          👩‍🏫 GVCN Báo Cáo Sĩ Số & Xin Phép Học Sinh
-        </div>
-        <div style="font-size:11.5px; color:#475569; text-align:center; margin-bottom:12px;">
-          Có thể chọn nhiều học sinh cùng lúc • Tự động đối chiếu sổ trực Cờ đỏ
-        </div>
-
-        <form id="gvcnBaoCaoForm" onsubmit="submitGvcnBaoCao(event)">
-          <div style="display:flex; gap:6px;">
-            <div class="form-group" style="flex:1;">
-              <label>Mật khẩu xác nhận (*):</label>
-              <input type="password" id="gvcnPass" class="form-control" style="background:#fff;" placeholder="Nhập mật khẩu..." required>
-            </div>
-            <div class="form-group" style="flex:1;">
-              <label>Ngày áp dụng (*):</label>
-              <input type="date" id="gvcnNgayBaoCao" class="form-control" style="background:#fff;" required>
-            </div>
-          </div>
-
-          <div class="form-group" style="position:relative;">
-            <label>🔍 Tìm & thêm học sinh vào danh sách (Gõ tên hoặc lớp, vd: <i>an 10c1...</i>):</label>
-            <div style="display:flex; gap:4px;">
-              <input type="text" id="gvcnSearchHsInput" class="form-control" style="background:#fff; border:1.5px solid #059669;" placeholder="Gõ tên HS để thêm vào danh sách bên dưới..." autocomplete="off">
-              <button type="button" onclick="document.getElementById('gvcnSearchHsInput').value=''; document.getElementById('gvcnHsAutocompleteList').style.display='none';" style="border:1px solid #cbd5e1; background:#f1f5f9; padding:0 10px; border-radius:8px; cursor:pointer;">✕</button>
-            </div>
-            <div id="gvcnHsAutocompleteList" class="autocomplete-list"></div>
-          </div>
-
-          <!-- DANH SÁCH CÁC HỌC SINH ĐÃ CHỌN -->
-          <div class="form-group">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
-              <label style="margin:0; color:#1e3a8a;">Danh sách học sinh báo cáo (<span id="lblCountHsGvcn">0</span> HS):</label>
-              <button type="button" id="btnClearAllHsGvcn" onclick="xoaTatCaHsGvcn()" style="display:none; background:none; border:none; color:#dc2626; font-size:11px; font-weight:700; cursor:pointer;">🗑️ Xóa hết</button>
-            </div>
-            <div id="gvcnSelectedHsContainer" style="display:flex; flex-direction:column; gap:8px;">
-              <div style="text-align:center; padding:14px; background:#fff; border:1px dashed #cbd5e1; border-radius:8px; font-size:12px; color:#64748b;">
-                Chưa chọn học sinh nào. Hãy gõ tên học sinh ở ô phía trên để thêm.
-              </div>
-            </div>
-          </div>
-
-          <div class="form-group" style="position:relative;">
-            <label>GVCN báo cáo (Tự động điền theo lớp hoặc gõ tên) (*):</label>
-            <div style="display:flex; gap:4px;">
-              <input type="text" id="gvcnTenGv" class="form-control" style="background:#fff; border:1.5px solid #2563eb;" placeholder="Tự điền theo lớp hoặc gõ tìm GV..." autocomplete="off" required>
-              <button type="button" onclick="xoaGvcnTenGv()" style="border:1px solid #cbd5e1; background:#f1f5f9; padding:0 10px; border-radius:8px; cursor:pointer;">✕</button>
-            </div>
-            <div id="gvcnGvAutocompleteList" class="autocomplete-list"></div>
-          </div>
-
-          <button type="submit" id="btnSubmitGvcn" class="btn-submit" style="width:100%; font-size:13.5px; background:linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%); border-bottom-color:#1e3a8a;">
-            📤 Gửi Báo Cáo Danh Sách Học Sinh
-          </button>
-        </form>
-      </div>
+      <div id="gvcnContentArea"></div>
     </div>
 
-    <!-- TAB 12: BẢNG THEO DÕI SĨ SỐ & NỀ NẾP TRỰC TUYẾN TRONG NGÀY -->
+    <!-- TAB 12: THEO DÕI SĨ SỐ & NỀ NẾP -->
     <div id="tabThongKe" class="tab-pane" style="display:none;">
-      <div class="schedule-card">
-        <div class="schedule-header-bar">
-          <div class="schedule-title">📊 Sĩ Số & Nề Nếp Trực Tuyến</div>
-          <div style="display:flex; gap:5px; align-items:center;">
-            <input type="date" id="tkNgayXem" class="form-control" style="padding:4px 8px; font-size:12px; width:auto;" onchange="taiTabThongKe()">
-            <button type="button" onclick="taiTabThongKe()" style="padding:5px 9px; border-radius:7px; border:1px solid #cbd5e1; background:#eff6ff; color:#1d4ed8; font-weight:700; font-size:12px; cursor:pointer;">🔄 Tải lại</button>
-          </div>
-        </div>
-
-        <!-- 4 THẺ THỐNG KÊ NHANH -->
-        <div style="display:grid; grid-template-columns:repeat(2, 1fr); gap:7px; margin-bottom:10px;">
-          <div style="background:#fef2f2; border:1px solid #fecaca; border-left:4px solid #dc2626; border-radius:8px; padding:8px 10px;">
-            <div style="font-size:11px; font-weight:700; color:#991b1b;">🔴 NGHỈ KHÔNG PHÉP</div>
-            <div id="kpiNghiKhongPhep" style="font-size:20px; font-weight:800; color:#dc2626;">0</div>
-          </div>
-          <div style="background:#f0fdf4; border:1px solid #bbf7d0; border-left:4px solid #16a34a; border-radius:8px; padding:8px 10px;">
-            <div style="font-size:11px; font-weight:700; color:#166534;">🟢 NGHỈ CÓ PHÉP</div>
-            <div id="kpiNghiCoPhep" style="font-size:20px; font-weight:800; color:#16a34a;">0</div>
-          </div>
-          <div style="background:#fff7ed; border:1px solid #fed7aa; border-left:4px solid #ea580c; border-radius:8px; padding:8px 10px;">
-            <div style="font-size:11px; font-weight:700; color:#9a3412;">🟠 ĐI MUỘN (CHƯA PHÉP)</div>
-            <div id="kpiMuonKhongPhep" style="font-size:20px; font-weight:800; color:#ea580c;">0</div>
-          </div>
-          <div style="background:#fefce8; border:1px solid #fde047; border-left:4px solid #ca8a04; border-radius:8px; padding:8px 10px;">
-            <div style="font-size:11px; font-weight:700; color:#854d0e;">🟡 ĐI MUỘN CÓ PHÉP</div>
-            <div id="kpiMuonCoPhep" style="font-size:20px; font-weight:800; color:#ca8a04;">0</div>
-          </div>
-        </div>
-
-        <!-- BỘ LỌC NHANH -->
-        <div style="display:flex; gap:6px; margin-bottom:10px; flex-wrap:wrap;">
-          <select id="tkFilterKhoi" class="form-control" style="flex:1; min-width:105px; font-size:12px; padding:6px;" onchange="renderBangThongKeNgay()">
-            <option value="ALL">🏫 Tất cả các khối</option>
-            <option value="10">Khối 10</option>
-            <option value="11">Khối 11</option>
-            <option value="12">Khối 12</option>
-          </select>
-          <select id="tkFilterLoai" class="form-control" style="flex:1.3; min-width:140px; font-size:12px; padding:6px;" onchange="renderBangThongKeNgay()">
-            <option value="ALL">📋 Tất cả trạng thái</option>
-            <option value="nghi_khong_phep">🔴 Nghỉ không phép</option>
-            <option value="nghi_co_phep">🟢 Nghỉ có phép</option>
-            <option value="muon_khong_phep">🟠 Đi muộn (chưa phép)</option>
-            <option value="muon_co_phep">🟡 Đi muộn có phép</option>
-            <option value="vi_pham_khac">⚠️ Vi phạm nề nếp khác</option>
-          </select>
-          <input type="text" id="tkFilterLop" class="form-control" style="flex:1; min-width:95px; font-size:12px; padding:6px;" placeholder="Lọc lớp (vd: 10C1)..." oninput="renderBangThongKeNgay()">
-        </div>
-
-        <!-- BẢNG DỮ LIỆU CHI TIẾT -->
-        <div id="tkTableContainer">
-          <div class="placeholder-state">Đang tải dữ liệu sĩ số & nề nếp...</div>
-        </div>
-      </div>
+      <div id="thongKeContentArea"></div>
     </div>
 
     <!-- TAB 13: BẢNG THEO DÕI DẠY THAY TRỰC TUYẾN -->
@@ -707,48 +596,43 @@
         <div class="schedule-header-bar">
           <div class="schedule-title">📑 Bảng Theo Dõi Dạy Thay</div>
           <div style="display:flex; gap:5px; align-items:center; flex-wrap:wrap;">
-            <select id="dtCheDoXem" class="form-control" style="padding:4px 8px; font-size:12px; width:auto; font-weight:700;" onchange="doiCheDoXemDayThay()">
-              <option value="thang" selected>📅 Trong tháng này</option>
-              <option value="ngay">📆 Theo ngày chọn</option>
-              <option value="tatca">🗂️ Toàn bộ năm học</option>
+            <select id="dtCheDoXem" class="form-control" style="width:auto; font-size:12px; padding:4px 8px;" onchange="doiCheDoXemDayThay()">
+              <option value="ngay">Xem theo ngày</option>
+              <option value="thang">Xem theo tháng</option>
+              <option value="tatca">Tất cả</option>
             </select>
-            <input type="date" id="dtNgayXem" class="form-control" style="padding:4px 8px; font-size:12px; width:auto; display:none;" onchange="taiTabTheoDoiDayThay()">
-            <button type="button" onclick="taiTabTheoDoiDayThay()" style="padding:5px 9px; border-radius:7px; border:1px solid #cbd5e1; background:#ecfdf5; color:#047857; font-weight:700; font-size:12px; cursor:pointer;">🔄 Tải lại</button>
+            <input type="date" id="dtNgayXem" class="form-control" style="width:auto; font-size:12px; padding:3px 6px;" onchange="taiTabTheoDoiDayThay()">
+            <button type="button" onclick="taiTabTheoDoiDayThay()" style="padding:4px 8px; font-size:11.5px; border-radius:6px; border:1px solid #cbd5e1; background:#f8fafc; cursor:pointer; font-weight:700;">🔄</button>
           </div>
         </div>
 
-        <!-- 3 THẺ THỐNG KÊ NHANH -->
-        <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:6px; margin-bottom:10px;">
-          <div style="background:#f0fdf4; border:1px solid #bbf7d0; border-left:4px solid #16a34a; border-radius:8px; padding:7px 8px;">
-            <div style="font-size:10.5px; font-weight:700; color:#166534;">🟢 ĐÃ DUYỆT</div>
-            <div id="kpiDtDaDuyet" style="font-size:16px; font-weight:800; color:#16a34a; margin-top:2px;">0 tiết</div>
+        <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:6px; margin-bottom:10px; text-align:center;">
+          <div style="background:#dcfce7; border:1px solid #86efac; border-radius:8px; padding:6px 4px;">
+            <div style="font-size:10.5px; color:#166534; font-weight:700;">✅ Đã duyệt</div>
+            <div id="kpiDtDaDuyet" style="font-size:12px; color:#15803d; font-weight:800; margin-top:2px;">0 tiết (0 buổi)</div>
           </div>
-          <div style="background:#fefce8; border:1px solid #fde047; border-left:4px solid #ca8a04; border-radius:8px; padding:7px 8px;">
-            <div style="font-size:10.5px; font-weight:700; color:#854d0e;">🟡 CHỜ DUYỆT</div>
-            <div id="kpiDtChoDuyet" style="font-size:16px; font-weight:800; color:#ca8a04; margin-top:2px;">0 tiết</div>
+          <div style="background:#fef9c3; border:1px solid #fde047; border-radius:8px; padding:6px 4px;">
+            <div style="font-size:10.5px; color:#854d0e; font-weight:700;">⏳ Chờ duyệt</div>
+            <div id="kpiDtChoDuyet" style="font-size:12px; color:#a16207; font-weight:800; margin-top:2px;">0 tiết (0 buổi)</div>
           </div>
-          <div style="background:#fef2f2; border:1px solid #fecaca; border-left:4px solid #dc2626; border-radius:8px; padding:7px 8px;">
-            <div style="font-size:10.5px; font-weight:700; color:#991b1b;">🔴 TỪ CHỐI</div>
-            <div id="kpiDtTuChoi" style="font-size:16px; font-weight:800; color:#dc2626; margin-top:2px;">0 tiết</div>
+          <div style="background:#fee2e2; border:1px solid #fca5a5; border-radius:8px; padding:6px 4px;">
+            <div style="font-size:10.5px; color:#991b1b; font-weight:700;">❌ Từ chối</div>
+            <div id="kpiDtTuChoi" style="font-size:12px; color:#b91c1c; font-weight:800; margin-top:2px;">0 tiết (0 buổi)</div>
           </div>
         </div>
 
-        <!-- BỘ LỌC 3 CHIỀU -->
-        <div style="display:flex; gap:6px; margin-bottom:10px; flex-wrap:wrap;">
-          <select id="dtFilterTrangThai" class="form-control" style="flex:1; min-width:125px; font-size:12px; padding:6px;" onchange="renderBangTheoDoiDayThay()">
-            <option value="ALL">📋 Tất cả trạng thái</option>
+        <div style="display:flex; gap:6px; margin-bottom:8px; flex-wrap:wrap;">
+          <select id="dtFilterTrangThai" class="form-control" style="flex:1; min-width:110px; font-size:12px; padding:6px;" onchange="renderBangTheoDoiDayThay()">
+            <option value="ALL">Tất cả trạng thái</option>
             <option value="da_duyet">✅ Đã duyệt</option>
             <option value="cho_duyet">⏳ Chờ duyệt</option>
             <option value="tu_choi">❌ Từ chối</option>
           </select>
-          <input type="text" id="dtFilterGv" class="form-control" style="flex:1.3; min-width:130px; font-size:12px; padding:6px;" placeholder="Tìm tên GV nhờ/thay..." oninput="renderBangTheoDoiDayThay()">
-          <input type="text" id="dtFilterLopMon" class="form-control" style="flex:0.9; min-width:95px; font-size:12px; padding:6px;" placeholder="Lớp / Môn..." oninput="renderBangTheoDoiDayThay()">
+          <input type="text" id="dtFilterGv" class="form-control" style="flex:1.2; min-width:120px; font-size:12px; padding:6px;" placeholder="Lọc tên GV..." oninput="renderBangTheoDoiDayThay()">
+          <input type="text" id="dtFilterLopMon" class="form-control" style="flex:1; min-width:100px; font-size:12px; padding:6px;" placeholder="Lọc lớp / môn..." oninput="renderBangTheoDoiDayThay()">
         </div>
 
-        <!-- BẢNG DỮ LIỆU CHI TIẾT -->
-        <div id="dtTableContainer">
-          <div class="placeholder-state">Đang tải danh sách dạy thay...</div>
-        </div>
+        <div id="dtTableContainer"></div>
       </div>
     </div>
   </div>
@@ -807,7 +691,7 @@
             <div style="font-weight:800; font-size:13px; color:#854d0e;">📥 10. Xuất Excel Báo Cáo Nghỉ Họp (.xlsx)</div>
           </div>
           <div class="upload-card-box" style="background:linear-gradient(180deg, #ffffff 0%, #fef2f2 100%); border-color:#fca5a5; border-bottom-color:#dc2626 !important;" onclick="exportExcelCoDo()">
-            <div style="font-weight:800; font-size:13px; color:#991b1b;">📥 11. Xuất Excel Báo Cáo Nề Nếp / Cờ Đỏ / GVCN (.xlsx)</div>
+            <div style="font-weight:800; font-size:13px; color:#991b1b;">📥 11. Xuất Excel Báo Cáo Nề Nếp / Cờ Đỏ (.xlsx)</div>
           </div>
           <div class="upload-card-box" style="background:linear-gradient(180deg, #ffffff 0%, #ecfdf5 100%); border-color:#6ee7b7; border-bottom-color:#059669 !important;" onclick="exportExcelDayThay()">
             <div style="font-weight:800; font-size:13px; color:#065f46;">📥 12. Xuất Excel Báo Cáo Dạy Thay (.xlsx)</div>
@@ -830,7 +714,7 @@
         </div>
 
         <div class="pass-change-box" style="background:#eff6ff; border-color:#bfdbfe; margin-top:10px;">
-          <div style="font-size:13px; font-weight:800; color:#1e3a8a; margin-bottom:6px;">🎖️ ĐỔI MẬT KHẨU BCH ĐOÀN & GVCN</div>
+          <div style="font-size:13px; font-weight:800; color:#1e3a8a; margin-bottom:6px;">🎖️ ĐỔI MẬT KHẨU BCH ĐOÀN</div>
           <div style="font-size:11.5px; color:#1e40af; margin-bottom:6px;">Mật khẩu hiện tại: <b id="lblCurrentPassBchDoan">...</b></div>
           <div style="display:flex; gap:6px;">
             <input type="text" id="txtNewPassBchDoan" class="form-control" style="background:#fff;" placeholder="Nhập pass mới...">
@@ -847,7 +731,7 @@
           </div>
         </div>
 
-        <div class="modal-actions" style="margin-top:15px;">
+       <div class="modal-actions" style="margin-top:15px;">
           <button type="button" class="btn-cancel" style="width:100%;" onclick="closeAdminModal()">Đóng cửa sổ</button>
         </div>
       </div>
@@ -892,27 +776,15 @@
       { key: "doan thanh tung", label: "Thầy Đoàn Thanh Tùng (BT Đoàn)", role: "⭐ BÍ THƯ ĐOÀN" }
     ];
 
-    // ==================== HÀM TIỆN ÍCH CHUẨN MÚI GIỜ VIỆT NAM ====================
-    function getLocalTodayISO() {
-      const now = new Date();
-      const offsetMs = now.getTimezoneOffset() * 60000;
-      return new Date(now.getTime() - offsetMs).toISOString().split('T')[0];
-    }
-
-    function removeVietnameseTones(str) {
-      if (!str) return "";
-      return str.toString().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[đĐ]/g, "d").toLowerCase().trim().replace(/\s+/g, " ");
-    }
-
     // ==================== HÀM GỌI API CHUẨN (GET & POST) ====================
-    async function apiGet(fnName, queryParams) {
-      let url = `${GAS_API_URL}?fn=${encodeURIComponent(fnName)}&_t=${Date.now()}`;
-      if (queryParams) {
-        Object.keys(queryParams).forEach(k => {
-          url += `&${encodeURIComponent(k)}=${encodeURIComponent(queryParams[k])}`;
-        });
+    async function apiGet(fnName, paramsObj = {}) {
+      let queryStr = `fn=${encodeURIComponent(fnName)}&_t=${Date.now()}`;
+      for (const [k, v] of Object.entries(paramsObj)) {
+        if (v !== undefined && v !== null && v !== "") {
+          queryStr += `&${encodeURIComponent(k)}=${encodeURIComponent(v)}`;
+        }
       }
-      const res = await fetch(url);
+      const res = await fetch(`${GAS_API_URL}?${queryStr}`);
       return await res.json();
     }
 
@@ -926,6 +798,12 @@
       return await res.json();
     }
 
+    function getLocalTodayISO() {
+      const now = new Date();
+      const offset = now.getTimezoneOffset() * 60000;
+      return new Date(now.getTime() - offset).toISOString().split('T')[0];
+    }
+
     function applyInitialData(data) {
       if (!data) return;
       serverPayload = data;
@@ -936,15 +814,16 @@
         document.getElementById("schoolLogoImg").src = data.logoBase64;
         document.getElementById("logoContainer").style.display = "flex";
       }
+      renderDatalistGv();
     }
 
     window.onload = async function() {
       themBuoiDayThay();
-      const todayStr = getLocalTodayISO();
-      document.getElementById("nhNgayHop").value = todayStr;
-      document.getElementById("gvcnNgayBaoCao").value = todayStr;
-      document.getElementById("tkNgayXem").value = todayStr;
-      document.getElementById("dtNgayXem").value = todayStr;
+      const todayISO = getLocalTodayISO();
+      document.getElementById("nhNgayHop").value = todayISO;
+      if (document.getElementById("dtNgayXem")) {
+        document.getElementById("dtNgayXem").value = todayISO;
+      }
 
       // 1. Nạp ngay dữ liệu từ bộ nhớ đệm trình duyệt (nếu có) để App hiện lên dưới 0.1 giây
       try {
@@ -969,23 +848,36 @@
       }
     };
 
-    function switchTab(tab) {
-      document.querySelectorAll('.nav-tab-btn').forEach(b => {
-        b.classList.toggle('active', b.getAttribute('data-tab') === tab);
-      });
-      document.querySelectorAll('.tab-pane').forEach(p => p.style.display = 'none');
+    function removeVietnameseTones(str) {
+      if (!str) return "";
+      return str.toString().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[đĐ]/g, "d").toLowerCase().trim().replace(/\s+/g, " ");
+    }
 
-      const paneMap = {
-        'tkb': 'tabTKB', 'lichtuan': 'tabLichTuan', 'lichthang': 'tabLichThang',
-        'trucdtn': 'tabTrucDTN', 'thidua': 'tabThiDua', 'daythay': 'tabDayThay',
-        'danhba': 'tabDanhBa', 'codo': 'tabCoDo', 'khnhatruong': 'tabKhNhaTruong',
-        'khdoantn': 'tabKhDoanTn', 'gvcn': 'tabGvcn', 'thongke': 'tabThongKe',
-        'theodoidaythay': 'tabTheoDoiDayThay'
+    function switchTab(tab) {
+      document.querySelectorAll('.nav-tab-btn').forEach(b => b.classList.remove('active'));
+      [
+        'tabTKB', 'tabLichTuan', 'tabLichThang', 'tabTrucDTN', 'tabThiDua',
+        'tabDayThay', 'tabDanhBa', 'tabCoDo', 'tabKhNhaTruong', 'tabKhDoanTn',
+        'tabGvcn', 'tabThongKe', 'tabTheoDoiDayThay'
+      ].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.style.display = 'none';
+      });
+
+      const tabMap = {
+        'tkb': [0, 'tabTKB'], 'lichtuan': [1, 'tabLichTuan'], 'lichthang': [2, 'tabLichThang'],
+        'trucdtn': [3, 'tabTrucDTN'], 'thidua': [4, 'tabThiDua'], 'daythay': [5, 'tabDayThay'],
+        'danhba': [6, 'tabDanhBa'], 'codo': [7, 'tabCoDo'], 'khnhatruong': [8, 'tabKhNhaTruong'],
+        'khdoantn': [9, 'tabKhDoanTn'], 'gvcn': [10, 'tabGvcn'], 'thongke': [11, 'tabThongKe'],
+        'theodoidaythay': [12, 'tabTheoDoiDayThay']
       };
 
-      const targetId = paneMap[tab];
-      if (!targetId) return;
-      document.getElementById(targetId).style.display = 'block';
+      const target = tabMap[tab];
+      if (!target) return;
+      const btn = document.querySelectorAll('.nav-tab-btn')[target[0]];
+      if (btn) btn.classList.add('active');
+      const pane = document.getElementById(target[1]);
+      if (pane) pane.style.display = 'block';
 
       if (tab === 'lichtuan') taiTabLichTuan();
       if (tab === 'lichthang') taiTabLichThang();
@@ -999,20 +891,9 @@
       if (tab === 'codo') taiTabCoDo(false);
       if (tab === 'khnhatruong') taiTabKhNhaTruong();
       if (tab === 'khdoantn') taiTabKhDoanTn();
-      if (tab === 'gvcn') {
-        document.getElementById("gvcnNgayBaoCao").value = getLocalTodayISO();
-        taiTabCoDo(false);
-      }
-      if (tab === 'thongke') {
-        const inpNgay = document.getElementById("tkNgayXem");
-        if (!inpNgay.value) inpNgay.value = getLocalTodayISO();
-        taiTabThongKe();
-      }
-      if (tab === 'theodoidaythay') {
-        const inpNgayDt = document.getElementById("dtNgayXem");
-        if (!inpNgayDt.value) inpNgayDt.value = getLocalTodayISO();
-        taiTabTheoDoiDayThay();
-      }
+      if (tab === 'gvcn' && typeof taiTabGvcn === 'function') taiTabGvcn();
+      if (tab === 'thongke' && typeof taiTabThongKe === 'function') taiTabThongKe();
+      if (tab === 'theodoidaythay' && typeof taiTabTheoDoiDayThay === 'function') taiTabTheoDoiDayThay();
     }
 
     // ==================== CÁC HÀM TẢI DỮ LIỆU TỪNG TAB ====================
@@ -1239,10 +1120,7 @@
       if (!e.target.closest("#cdSearchHsInput")) hsListDiv.style.display = "none";
       if (!e.target.closest("#teacherInput")) listDiv.style.display = "none";
       if (!e.target.closest("#mGvNho")) gvNhoListDiv.style.display = "none";
-      if (!e.target.closest("#mGvThay")) gvThayListDiv.style.display = "none";
       if (!e.target.closest("#nhGvNghi")) nhGvListDiv.style.display = "none";
-      if (!e.target.closest("#gvcnTenGv")) gvcnGvListDiv.style.display = "none";
-      if (!e.target.closest("#gvcnSearchHsInput")) gvcnHsListDiv.style.display = "none";
     });
 
     async function submitCoDo(e) {
@@ -1274,11 +1152,9 @@
         btn.disabled = false;
         btn.innerText = "Ghi Vào Sổ Nề Nếp";
         if (res.success) {
-          let okMsg = "✅ Đã ghi nhận học sinh vi phạm vào sổ Cờ đỏ thành công!";
-          if (res.doiChieuGvcn) okMsg += `\nℹ️ Lưu ý: ${res.doiChieuGvcn}`;
-          alert(okMsg);
+          alert("✅ Đã ghi nhận học sinh vi phạm vào sổ Cờ đỏ thành công!");
           if (!viPhamHomNay) viPhamHomNay = [];
-          viPhamHomNay.push({ gio: res.gio || "", maHs: payload.maHs, hoTen: payload.tenHocSinh, lop: payload.lop, noiDung: payload.noiDungViPham, doiChieu: res.doiChieuGvcn || "" });
+          viPhamHomNay.push({ gio: res.gio || "", maHs: payload.maHs, hoTen: payload.tenHocSinh, lop: payload.lop, noiDung: payload.noiDungViPham });
           if (isBchDoanUnlocked) renderZaloBaoCaoGVCN();
           xoaTrangHocSinh();
         } else if (res.isDuplicate) {
@@ -1291,7 +1167,7 @@
             btn.innerText = "Ghi Vào Sổ Nề Nếp";
             if (r2.success) {
               alert("✅ Đã ghi nhận bổ sung thành công!");
-              viPhamHomNay.push({ gio: r2.gio || "", maHs: payload.maHs, hoTen: payload.tenHocSinh, lop: payload.lop, noiDung: payload.noiDungViPham, doiChieu: r2.doiChieuGvcn || "" });
+              viPhamHomNay.push({ gio: r2.gio || "", maHs: payload.maHs, hoTen: payload.tenHocSinh, lop: payload.lop, noiDung: payload.noiDungViPham });
               if (isBchDoanUnlocked) renderZaloBaoCaoGVCN();
               xoaTrangHocSinh();
             }
@@ -1361,11 +1237,8 @@
 
       let html = "";
       Object.values(nhomLop).sort((a, b) => a.lop.localeCompare(b.lop)).forEach(item => {
-        let msg = `[ĐOÀN TRƯỜNG THPT PHẠM NGŨ LÃO]\nBáo cáo nề nếp ngày ${ngayHomNay} - Chi đoàn ${item.lop} có ${item.ds.length} HS:\n`;
-        item.ds.forEach((hs, idx) => {
-          const notePhep = hs.doiChieu ? ` [${hs.doiChieu}]` : "";
-          msg += `${idx + 1}. ${hs.hoTen} (${hs.noiDung}${hs.gio ? ` - ${hs.gio}` : ""})${notePhep}\n`;
-        });
+        let msg = `[ĐOÀN TRƯỜNG THPT PHẠM NGŨ LÃO]\nBáo cáo nề nếp ngày ${ngayHomNay} - Chi đoàn ${item.lop} có ${item.ds.length} HS vi phạm:\n`;
+        item.ds.forEach((hs, idx) => { msg += `${idx + 1}. ${hs.hoTen} (${hs.noiDung}${hs.gio ? ` - ${hs.gio}` : ""})\n`; });
         msg += `Kính gửi Thầy/Cô GVCN nắm thông tin phối hợp nhắc nhở!`;
         const encodedMsg = encodeURIComponent(msg);
 
@@ -1396,6 +1269,16 @@
     const input = document.getElementById("teacherInput");
     const clearBtn = document.getElementById("clearBtn");
     const listDiv = document.getElementById("autocompleteList");
+
+    function renderDatalistGv() {
+      const dl = document.getElementById("gvListThay");
+      dl.innerHTML = "";
+      db.forEach(t => {
+        const opt = document.createElement("option");
+        opt.value = t.hoTen;
+        dl.appendChild(opt);
+      });
+    }
 
     input.addEventListener("input", function() {
       const raw = this.value;
@@ -1494,41 +1377,10 @@
 
     function xoaGvNho() { gvNhoInput.value = ""; selectedGvNhoMon = ""; gvNhoListDiv.style.display = "none"; gvNhoInput.focus(); }
 
-    const gvThayInput = document.getElementById("mGvThay");
-    const gvThayListDiv = document.getElementById("gvThayAutocompleteList");
-
-    gvThayInput.addEventListener("input", function() {
-      const q = removeVietnameseTones(this.value);
-      gvThayListDiv.innerHTML = "";
-      if (!q) { gvThayListDiv.style.display = "none"; return; }
-      const nguonGv = (dbDanhBa && dbDanhBa.length > 0) ? dbDanhBa : db;
-      const filtered = nguonGv.filter(item => item.searchKey.includes(q));
-      if (filtered.length === 0) { gvThayListDiv.style.display = "none"; return; }
-
-      filtered.forEach(item => {
-        const row = document.createElement("div");
-        row.className = "autocomplete-item";
-        row.innerHTML = `<span class="item-name">${item.hoTen}</span><span class="item-badge">${item.mon || item.chucVu || "GV"}</span>`;
-        row.onpointerdown = function(e) {
-          e.preventDefault();
-          gvThayInput.value = item.hoTen;
-          gvThayListDiv.style.display = "none";
-        };
-        gvThayListDiv.appendChild(row);
-      });
-      gvThayListDiv.style.display = "block";
-    });
-
-    function xoaGvThay() {
-      gvThayInput.value = "";
-      gvThayListDiv.style.display = "none";
-      gvThayInput.focus();
-    }
-
     function themBuoiDayThay() {
       buoiCount++;
       const id = buoiCount;
-      const defaultDate = getLocalTodayISO();
+      const defaultDate = new Date().toISOString().split('T')[0];
       const monMacDinh = selectedGvNhoMon || (currentTeacher ? currentTeacher.mon : "");
       const div = document.createElement("div");
       div.className = "buoi-card";
@@ -1737,372 +1589,6 @@
       } catch (err) { btn.disabled = false; btn.innerText = "📩 Gửi Báo Cáo Nghỉ Họp"; alert("Lỗi kết nối: " + err.message); }
     }
 
-    // ==================== TAB 11: GVCN BÁO CÁO NHIỀU HỌC SINH ====================
-    const gvcnGvInput = document.getElementById("gvcnTenGv");
-    const gvcnGvListDiv = document.getElementById("gvcnGvAutocompleteList");
-    const gvcnHsInput = document.getElementById("gvcnSearchHsInput");
-    const gvcnHsListDiv = document.getElementById("gvcnHsAutocompleteList");
-    let dsHsGvcnDaChon = [];
-
-    function timGvcnTheoLop(lopStr) {
-      if (!lopStr || !dbDanhBa || dbDanhBa.length === 0) return "";
-      const lopClean = String(lopStr).trim().toUpperCase();
-      const found = dbDanhBa.find(gv => {
-        const cv = String(gv.chucVu || "").toUpperCase();
-        if (!cv.includes("GVCN")) return false;
-        const matchLop = cv.match(/1[012][A-Z]\d+/);
-        const lopCN = matchLop ? matchLop[0] : cv.replace(/GVCN[-:\s]*/g, "").trim();
-        return lopCN === lopClean;
-      });
-      return found ? found.hoTen : "";
-    }
-
-    gvcnGvInput.addEventListener("input", function() {
-      const q = removeVietnameseTones(this.value);
-      gvcnGvListDiv.innerHTML = "";
-      if (!q) { gvcnGvListDiv.style.display = "none"; return; }
-      const nguonGv = (dbDanhBa && dbDanhBa.length > 0) ? dbDanhBa : db;
-      const filtered = nguonGv.filter(item => item.searchKey.includes(q)).slice(0, 12);
-      if (filtered.length === 0) { gvcnGvListDiv.style.display = "none"; return; }
-
-      filtered.forEach(item => {
-        const row = document.createElement("div");
-        row.className = "autocomplete-item";
-        row.innerHTML = `<span class="item-name">${item.hoTen}</span><span class="item-badge">${item.chucVu || item.mon || "GV"}</span>`;
-        row.onpointerdown = function(e) {
-          e.preventDefault();
-          gvcnGvInput.value = item.hoTen;
-          gvcnGvListDiv.style.display = "none";
-        };
-        gvcnGvListDiv.appendChild(row);
-      });
-      gvcnGvListDiv.style.display = "block";
-    });
-
-    function xoaGvcnTenGv() {
-      gvcnGvInput.value = "";
-      gvcnGvListDiv.style.display = "none";
-      gvcnGvInput.focus();
-    }
-
-    gvcnHsInput.addEventListener("input", function() {
-      const q = removeVietnameseTones(this.value);
-      gvcnHsListDiv.innerHTML = "";
-      if (!q || q.length < 2 || !dbHocSinh) { gvcnHsListDiv.style.display = "none"; return; }
-      const words = q.split(" ").filter(w => w.length > 0);
-      const filtered = dbHocSinh.filter(hs => words.every(w => hs.searchKey.includes(w))).slice(0, 15);
-      if (filtered.length === 0) { gvcnHsListDiv.style.display = "none"; return; }
-
-      filtered.forEach(hs => {
-        const item = document.createElement("div");
-        item.className = "autocomplete-item";
-        item.innerHTML = `<div><span class="item-hs-name" style="color:#1e3a8a;">${hs.hoTen}</span><span style="font-size:12px; font-weight:700; color:#059669; margin-left:6px;">Lớp ${hs.lop}</span><div class="item-hs-sub">NS: ${hs.ngaySinh || "—"} • Mã: ${hs.maHs || "—"}</div></div>`;
-        item.onpointerdown = function(e) {
-          e.preventDefault();
-          themHsVaoDanhSachGvcn(hs);
-          gvcnHsInput.value = "";
-          gvcnHsListDiv.style.display = "none";
-          gvcnHsInput.focus();
-        };
-        gvcnHsListDiv.appendChild(item);
-      });
-      gvcnHsListDiv.style.display = "block";
-    });
-
-    function themHsVaoDanhSachGvcn(hs) {
-      const existed = dsHsGvcnDaChon.some(x => x.tenHocSinh === hs.hoTen && x.lop === hs.lop);
-      if (existed) {
-        alert(`⚠️ Học sinh ${hs.hoTen} (${hs.lop}) đã có trong danh sách bên dưới rồi!`);
-        return;
-      }
-
-      dsHsGvcnDaChon.push({
-        maHs: hs.maHs || "",
-        tenHocSinh: hs.hoTen,
-        lop: hs.lop,
-        ngaySinh: hs.ngaySinh || "",
-        loaiBaoCao: "Nghỉ học có phép",
-        lyDo: ""
-      });
-
-      if (!gvcnGvInput.value.trim()) {
-        const tenGvcn = timGvcnTheoLop(hs.lop);
-        if (tenGvcn) gvcnGvInput.value = tenGvcn;
-      }
-
-      renderDanhSachHsGvcn();
-    }
-
-    function capNhatMucHsGvcn(idx, field, val) {
-      if (dsHsGvcnDaChon[idx]) {
-        dsHsGvcnDaChon[idx][field] = val;
-      }
-    }
-
-    function xoaMotHsGvcn(idx) {
-      dsHsGvcnDaChon.splice(idx, 1);
-      renderDanhSachHsGvcn();
-    }
-
-    function xoaTatCaHsGvcn() {
-      dsHsGvcnDaChon = [];
-      renderDanhSachHsGvcn();
-    }
-
-    function renderDanhSachHsGvcn() {
-      const container = document.getElementById("gvcnSelectedHsContainer");
-      const lblCount = document.getElementById("lblCountHsGvcn");
-      const btnClearAll = document.getElementById("btnClearAllHsGvcn");
-
-      lblCount.innerText = dsHsGvcnDaChon.length;
-      btnClearAll.style.display = dsHsGvcnDaChon.length > 0 ? "inline-block" : "none";
-
-      if (dsHsGvcnDaChon.length === 0) {
-        container.innerHTML = `<div style="text-align:center; padding:14px; background:#fff; border:1px dashed #cbd5e1; border-radius:8px; font-size:12px; color:#64748b;">Chưa chọn học sinh nào. Hãy gõ tên học sinh ở ô phía trên để thêm.</div>`;
-        return;
-      }
-
-      let html = "";
-      dsHsGvcnDaChon.forEach((hs, idx) => {
-        html += `
-          <div style="background:#fff; border:1px solid #bfdbfe; border-left:4px solid #2563eb; border-radius:8px; padding:8px 10px; box-shadow:0 2px 4px rgba(0,0,0,0.04);">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-              <div style="font-size:13px; font-weight:800; color:#1e3a8a;">
-                ${idx + 1}. ${hs.tenHocSinh} <span style="background:#dbeafe; color:#1e40af; padding:1px 6px; border-radius:5px; font-size:11.5px;">${hs.lop}</span>
-              </div>
-              <button type="button" onclick="xoaMotHsGvcn(${idx})" style="background:none; border:none; color:#dc2626; font-size:12px; font-weight:700; cursor:pointer;">✕ Xóa</button>
-            </div>
-            <div style="display:flex; gap:6px; flex-wrap:wrap;">
-              <select class="form-control" style="flex:1.1; min-width:155px; font-size:12px; padding:6px; font-weight:700; background:#f8fafc;" onchange="capNhatMucHsGvcn(${idx}, 'loaiBaoCao', this.value)">
-                <option value="Nghỉ học có phép" ${hs.loaiBaoCao === 'Nghỉ học có phép' ? 'selected' : ''}>🟢 Nghỉ học có phép</option>
-                <option value="Nghỉ học không phép" ${hs.loaiBaoCao === 'Nghỉ học không phép' ? 'selected' : ''}>🔴 Nghỉ học không phép</option>
-                <option value="Đi học muộn có phép" ${hs.loaiBaoCao === 'Đi học muộn có phép' ? 'selected' : ''}>🟡 Đi học muộn có phép</option>
-              </select>
-              <input type="text" class="form-control" style="flex:1; min-width:130px; font-size:12px; padding:6px; background:#fff;" placeholder="Lý do (nếu có)..." value="${hs.lyDo}" oninput="capNhatMucHsGvcn(${idx}, 'lyDo', this.value)">
-            </div>
-          </div>
-        `;
-      });
-      container.innerHTML = html;
-    }
-
-    async function submitGvcnBaoCao(e) {
-      e.preventDefault();
-      if (dsHsGvcnDaChon.length === 0) {
-        alert("⚠️ Vui lòng tìm và chọn ít nhất 1 học sinh vào danh sách!");
-        gvcnHsInput.focus();
-        return;
-      }
-
-      const btn = document.getElementById("btnSubmitGvcn");
-      btn.disabled = true;
-      btn.innerText = `⏳ Đang gửi báo cáo (${dsHsGvcnDaChon.length} HS)...`;
-
-      const payload = {
-        passGvcn: document.getElementById("gvcnPass").value,
-        ngayBaoCao: document.getElementById("gvcnNgayBaoCao").value,
-        tenGvcn: document.getElementById("gvcnTenGv").value,
-        dsHocSinh: dsHsGvcnDaChon
-      };
-
-      try {
-        const res = await apiPost("guiBaoCaoGvcnNhieuHs", { payload });
-        btn.disabled = false;
-        btn.innerText = "📤 Gửi Báo Cáo Danh Sách Học Sinh";
-        if (res.success) {
-          alert(res.message);
-          xoaTatCaHsGvcn();
-        } else {
-          alert("❌ Lỗi: " + res.error);
-        }
-      } catch (err) {
-        btn.disabled = false;
-        btn.innerText = "📤 Gửi Báo Cáo Danh Sách Học Sinh";
-        alert("Lỗi kết nối: " + err.message);
-      }
-    }
-
-    // ==================== TAB 12: BẢNG THEO DÕI SĨ SỐ & NỀ NẾP TRONG NGÀY ====================
-    let duLieuThongKeNgayCache = [];
-
-    async function taiTabThongKe() {
-      const ngayChon = document.getElementById("tkNgayXem").value;
-      const container = document.getElementById("tkTableContainer");
-      container.innerHTML = '<div class="placeholder-state">⏳ Đang tổng hợp dữ liệu từ sổ Cờ đỏ & GVCN...</div>';
-
-      try {
-        const res = await apiGet("thongkenhanh", { ngay: ngayChon });
-        if (!res.success) {
-          container.innerHTML = `<div class="placeholder-state">❌ Lỗi tải dữ liệu: ${res.error || ""}</div>`;
-          return;
-        }
-
-        const tk = res.thongKe || {};
-        document.getElementById("kpiNghiKhongPhep").innerText = tk.nghiKhongPhep || 0;
-        document.getElementById("kpiNghiCoPhep").innerText = tk.nghiCoPhep || 0;
-        document.getElementById("kpiMuonKhongPhep").innerText = tk.muonKhongPhep || 0;
-        document.getElementById("kpiMuonCoPhep").innerText = tk.muonCoPhep || 0;
-
-        duLieuThongKeNgayCache = res.danhSach || [];
-        renderBangThongKeNgay();
-      } catch (err) {
-        container.innerHTML = `<div class="placeholder-state">❌ Lỗi kết nối: ${err.message}</div>`;
-      }
-    }
-
-    function renderBangThongKeNgay() {
-      const container = document.getElementById("tkTableContainer");
-      const khoiVal = document.getElementById("tkFilterKhoi").value;
-      const loaiVal = document.getElementById("tkFilterLoai").value;
-      const lopVal = removeVietnameseTones(document.getElementById("tkFilterLop").value);
-
-      const filtered = duLieuThongKeNgayCache.filter(item => {
-        if (khoiVal !== "ALL" && !String(item.lop).startsWith(khoiVal)) return false;
-        if (loaiVal !== "ALL" && item.phanLoai !== loaiVal) return false;
-        if (lopVal && !removeVietnameseTones(item.lop).includes(lopVal)) return false;
-        return true;
-      });
-
-      if (filtered.length === 0) {
-        container.innerHTML = '<div class="placeholder-state">✅ Không có trường hợp nào khớp với bộ lọc trong ngày này.</div>';
-        return;
-      }
-
-      let html = `
-        <div class="week-table-scroll">
-          <table class="week-table" style="min-width:540px;">
-            <thead>
-              <tr>
-                <th style="width:36px;">STT</th>
-                <th style="width:62px;">Lớp</th>
-                <th style="width:145px;">Họ và tên HS</th>
-                <th>Nội dung / Trạng thái</th>
-                <th style="width:120px;">Nguồn & Đối chiếu</th>
-              </tr>
-            </thead>
-            <tbody>
-      `;
-
-      filtered.forEach((row, idx) => {
-        let badgeStyle = "background:#f1f5f9; color:#334155;";
-        if (row.phanLoai === "nghi_khong_phep") badgeStyle = "background:#fee2e2; color:#b91c1c; font-weight:700;";
-        else if (row.phanLoai === "nghi_co_phep") badgeStyle = "background:#dcfce7; color:#15803d; font-weight:700;";
-        else if (row.phanLoai === "muon_co_phep") badgeStyle = "background:#fef9c3; color:#854d0e; font-weight:700;";
-        else if (row.phanLoai === "muon_khong_phep") badgeStyle = "background:#ffedd5; color:#c2410c; font-weight:700;";
-
-        const doiChieuHtml = row.doiChieu
-          ? `<div style="margin-top:3px; background:#fef08a; color:#854d0e; padding:2px 5px; border-radius:4px; font-size:10.5px; font-weight:700;">⭐ ${row.doiChieu}</div>`
-          : "";
-
-        html += `
-          <tr>
-            <td style="text-align:center; font-weight:700;">${idx + 1}</td>
-            <td style="text-align:center; font-weight:800; color:#1e3a8a;">${row.lop}</td>
-            <td style="font-weight:700; color:#0f172a;">${row.hoTen}${row.gio ? `<div style="font-size:10.5px; color:#64748b; font-weight:400;">🕒 ${row.gio}</div>` : ""}</td>
-            <td><span style="display:inline-block; padding:3px 6px; border-radius:5px; font-size:11.5px; ${badgeStyle}">${row.noiDung}</span>${doiChieuHtml}</td>
-            <td style="font-size:11px; color:#475569;"><b>${row.nguon}</b><br><span style="color:#64748b;">(${row.nguoiGhi})</span></td>
-          </tr>
-        `;
-      });
-
-      html += `</tbody></table></div>`;
-      container.innerHTML = html;
-    }
-
-    // ==================== TAB 13: BẢNG THEO DÕI DẠY THAY TRỰC TUYẾN ====================
-    let duLieuDayThayCache = [];
-
-    function doiCheDoXemDayThay() {
-      const cheDo = document.getElementById("dtCheDoXem").value;
-      document.getElementById("dtNgayXem").style.display = (cheDo === "ngay") ? "inline-block" : "none";
-      taiTabTheoDoiDayThay();
-    }
-
-    async function taiTabTheoDoiDayThay() {
-      const cheDo = document.getElementById("dtCheDoXem").value;
-      const ngayChon = document.getElementById("dtNgayXem").value;
-      const container = document.getElementById("dtTableContainer");
-      container.innerHTML = '<div class="placeholder-state">⏳ Đang tải dữ liệu dạy thay từ hệ thống...</div>';
-
-      try {
-        const res = await apiGet("theodoidaythay", { cheDo: cheDo, ngay: ngayChon });
-        if (!res.success) {
-          container.innerHTML = `<div class="placeholder-state">❌ Lỗi tải dữ liệu: ${res.error || ""}</div>`;
-          return;
-        }
-
-        const tk = res.thongKe || {};
-        document.getElementById("kpiDtDaDuyet").innerText = `${tk.tietDaDuyet || 0} tiết (${tk.buoiDaDuyet || 0} buổi)`;
-        document.getElementById("kpiDtChoDuyet").innerText = `${tk.tietChoDuyet || 0} tiết (${tk.buoiChoDuyet || 0} buổi)`;
-        document.getElementById("kpiDtTuChoi").innerText = `${tk.tietTuChoi || 0} tiết (${tk.buoiTuChoi || 0} buổi)`;
-
-        duLieuDayThayCache = res.danhSach || [];
-        renderBangTheoDoiDayThay();
-      } catch (err) {
-        container.innerHTML = `<div class="placeholder-state">❌ Lỗi kết nối: ${err.message}</div>`;
-      }
-    }
-
-    function renderBangTheoDoiDayThay() {
-      const container = document.getElementById("dtTableContainer");
-      const ttVal = document.getElementById("dtFilterTrangThai").value;
-      const gvVal = removeVietnameseTones(document.getElementById("dtFilterGv").value);
-      const lopMonVal = removeVietnameseTones(document.getElementById("dtFilterLopMon").value);
-
-      const filtered = duLieuDayThayCache.filter(item => {
-        if (ttVal !== "ALL" && item.loaiTrangThai !== ttVal) return false;
-        if (gvVal && !removeVietnameseTones(item.gvNho + " " + item.gvThay).includes(gvVal)) return false;
-        if (lopMonVal && !removeVietnameseTones(item.lop + " " + item.mon).includes(lopMonVal)) return false;
-        return true;
-      });
-
-      if (filtered.length === 0) {
-        container.innerHTML = '<div class="placeholder-state">📭 Không có buổi dạy thay nào khớp với bộ lọc.</div>';
-        return;
-      }
-
-      let html = `
-        <div class="week-table-scroll">
-          <table class="week-table" style="min-width:560px;">
-            <thead>
-              <tr>
-                <th style="width:92px;">Ngày / Tiết</th>
-                <th style="width:125px;">GV nhờ dạy (Nghỉ)</th>
-                <th style="width:125px;">GV dạy thay</th>
-                <th>Lý do</th>
-                <th style="width:115px;">Trạng thái</th>
-              </tr>
-            </thead>
-            <tbody>
-      `;
-
-      filtered.forEach(row => {
-        let badgeStyle = "background:#fef9c3; color:#854d0e; font-weight:700;";
-        if (row.loaiTrangThai === "da_duyet") badgeStyle = "background:#dcfce7; color:#15803d; font-weight:700;";
-        else if (row.loaiTrangThai === "tu_choi") badgeStyle = "background:#fee2e2; color:#b91c1c; font-weight:700;";
-
-        html += `
-          <tr>
-            <td style="font-size:11.5px; line-height:1.3;">
-              <b style="color:#1e3a8a;">${row.ngayDay}</b><br>
-              <span style="background:#e0f2fe; color:#0369a1; padding:1px 5px; border-radius:4px; font-weight:700;">Lớp ${row.lop}</span><br>
-              <span style="color:#475569;">${row.tietDay} (${row.soTiet}t)</span>
-            </td>
-            <td style="font-size:12px;">
-              <b>${row.gvNho}</b><br>
-              <span style="font-size:11px; color:#64748b;">Môn: ${row.mon}</span>
-            </td>
-            <td style="font-size:12px; font-weight:800; color:#047857;">${row.gvThay}</td>
-            <td style="font-size:11.5px; color:#334155;">${row.lyDo}</td>
-            <td><span style="display:inline-block; padding:3px 6px; border-radius:5px; font-size:11px; ${badgeStyle}">${row.trangThai}</span></td>
-          </tr>
-        `;
-      });
-
-      html += `</tbody></table></div>`;
-      container.innerHTML = html;
-    }
-
     // ==================== XUẤT ẢNH & IN TKB ====================
     function xuatAnhTKB() {
       if (!currentTeacher) return;
@@ -2161,7 +1647,7 @@
     async function saveNewPassBchDoan() {
       const newPass = document.getElementById("txtNewPassBchDoan").value;
       const res = await apiPost("doiPassBchDoanTuAdmin", { tokenPassword: verifiedAdminPassword, newPass });
-      if (res.success) { alert(`✅ Đã đổi mật khẩu BCH Đoàn & GVCN thành: ${res.newPass}`); serverPayload.passBchDoanHienTai = res.newPass; document.getElementById("lblCurrentPassBchDoan").innerText = res.newPass; document.getElementById("txtNewPassBchDoan").value = ""; }
+      if (res.success) { alert(`✅ Đã đổi mật khẩu BCH Đoàn thành: ${res.newPass}`); serverPayload.passBchDoanHienTai = res.newPass; document.getElementById("lblCurrentPassBchDoan").innerText = res.newPass; document.getElementById("txtNewPassBchDoan").value = ""; }
       else alert("❌ " + res.error);
     }
 
@@ -2183,13 +1669,13 @@
       ws['!cols'] = colWidths.map(w => ({ wch: w }));
       const wb = XLSX.utils.book_new();
       XLSX.utils.book_append_sheet(wb, ws, sheetName);
-      const fileName = `${filePrefix}_${getLocalTodayISO()}.xlsx`;
+      const fileName = `${filePrefix}_${new Date().toISOString().slice(0, 10)}.xlsx`;
       XLSX.writeFile(wb, fileName);
       preview.innerHTML = `✅ Đã xuất thành công: <b>${fileName}</b> (${res.rows.length - 1} ${unitLabel}).`;
     }
 
     function exportExcelNghiHop() { exportExcelReportGeneric("layDuLieuXuatExcelNghiHop", "BaoCaoNghiHop", "Bao_Cao_GV_Nghi_Hop", [18, 20, 14, 24, 28, 16, 35, 32], "lượt báo cáo"); }
-    function exportExcelCoDo() { exportExcelReportGeneric("layDuLieuXuatExcelCoDo", "BaoCaoNeNepCoDo", "Bao_Cao_Ne_Nep_Co_Do", [20, 14, 14, 24, 10, 14, 32, 22, 18, 36], "lượt ghi nhận"); }
+    function exportExcelCoDo() { exportExcelReportGeneric("layDuLieuXuatExcelCoDo", "BaoCaoNeNepCoDo", "Bao_Cao_Ne_Nep_Co_Do", [20, 14, 14, 24, 10, 14, 32, 22], "lượt vi phạm"); }
     function exportExcelDayThay() { exportExcelReportGeneric("layDuLieuXuatExcelDayThay", "BaoCaoDayThay", "Bao_Cao_Day_Thay", [18, 20, 14, 24, 24, 14, 10, 14, 14, 28, 22, 22, 26], "buổi dạy thay"); }
 
     function triggerUploadFile(type) { currentUploadType = type; const inp = document.getElementById("generalExcelInput"); inp.value = ""; inp.click(); }
@@ -2253,7 +1739,7 @@
         btn.disabled = false; btn.innerHTML = "⚡ Cập nhật dữ liệu ngay";
         if (res.success) {
           alert(`✅ ${res.message}`);
-          if (res.danhSach) { db = res.danhSach; localStorage.removeItem("PNL_INIT_CACHE"); }
+          if (res.danhSach) { db = res.danhSach; renderDatalistGv(); localStorage.removeItem("PNL_INIT_CACHE"); }
           if (res.danhBa) dbDanhBa = res.danhBa;
           if (res.danhSachHS) dbHocSinh = res.danhSachHS;
           if (res.lichTuan) lichTuanData = res.lichTuan;
@@ -2266,6 +1752,310 @@
           if (['lichtuan', 'lichthang', 'trucdtn', 'thidua', 'khnhatruong', 'khdoantn'].includes(currentUploadType)) switchTab(currentUploadType);
         } else { alert("❌ Lỗi: " + res.error); }
       } catch (err) { btn.disabled = false; btn.innerHTML = "⚡ Cập nhật dữ liệu ngay"; alert("Lỗi kết nối: " + err.message); }
+    }// ==================== TAB 11: GVCN BÁO CÁO NGHỈ HỌC / ĐI MUỘN CÓ PHÉP ====================
+    let gvcnSelectedHs = null;
+
+    async function taiTabGvcn() {
+      const area = document.getElementById("gvcnContentArea");
+      if (!area) return;
+
+      if (!area.dataset.rendered) {
+        area.innerHTML = `
+          <div class="schedule-card" style="border-color:#93c5fd;">
+            <div class="schedule-header-bar">
+              <div class="schedule-title" style="color:#1e3a8a;">👩‍🏫 GVCN Báo Cáo Nghỉ Học / Đi Muộn Có Phép</div>
+              <span class="schedule-updated">Ngày ${ngayHomNay || getLocalTodayISO()}</span>
+            </div>
+            <form id="gvcnReportForm" onsubmit="submitGvcnReport(event)">
+              <div class="form-group">
+                <label>Mật khẩu GVCN / BCH Đoàn (*):</label>
+                <input type="password" id="gvcnPass" class="form-control" placeholder="Nhập mật khẩu xác nhận..." required>
+              </div>
+              <div class="form-group" style="position:relative;">
+                <label>🔍 Tìm học sinh (Gõ tên hoặc lớp, vd: <i>an 10c1, minh 11a2...</i>):</label>
+                <div style="display:flex; gap:4px;">
+                  <input type="text" id="gvcnSearchHs" class="form-control" style="background:#fff; border:1.5px solid #2563eb;" placeholder="Gõ tên học sinh..." autocomplete="off">
+                  <button type="button" onclick="xoaGvcnHs()" style="border:1px solid #cbd5e1; background:#f1f5f9; padding:0 10px; border-radius:8px; cursor:pointer;">✕</button>
+                </div>
+                <div id="gvcnHsAutocomplete" class="autocomplete-list"></div>
+              </div>
+              <div style="display:flex; gap:6px;">
+                <div class="form-group" style="flex:2;">
+                  <label>Họ và tên học sinh:</label>
+                  <input type="text" id="gvcnTenHs" class="form-control" readonly required>
+                </div>
+                <div class="form-group" style="flex:1;">
+                  <label>Lớp:</label>
+                  <input type="text" id="gvcnLop" class="form-control" readonly required>
+                </div>
+              </div>
+              <div style="display:flex; gap:6px;">
+                <div class="form-group" style="flex:1;">
+                  <label>Ngày xin phép (*):</label>
+                  <input type="date" id="gvcnNgayPhep" class="form-control" style="background:#fff;" value="${getLocalTodayISO()}" required>
+                </div>
+                <div class="form-group" style="flex:1;">
+                  <label>Hình thức (*):</label>
+                  <select id="gvcnLoaiPhep" class="form-control" style="background:#fff; font-weight:700;">
+                    <option value="Nghỉ học có phép">🟡 Nghỉ học có phép</option>
+                    <option value="Đi muộn có phép">🔵 Đi muộn có phép</option>
+                    <option value="Nghỉ học không phép">🔴 Nghỉ học không phép</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Lý do & Tên GVCN báo cáo (*):</label>
+                <input type="text" id="gvcnLyDo" class="form-control" style="background:#fff;" placeholder="vd: Ốm sốt (PH đã xin phép) - Cô Lan GVCN" required>
+              </div>
+              <button type="submit" id="btnSubmitGvcn" class="btn-submit" style="width:100%; background:linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%); border-bottom-color:#1e3a8a;">
+                📤 Gửi Báo Cáo Sĩ Số Lớp
+              </button>
+            </form>
+          </div>
+        `;
+        area.dataset.rendered = "1";
+        initGvcnAutocomplete();
+      }
+
+      if (!dbHocSinh) {
+        try {
+          const res = await apiGet("codo");
+          dbHocSinh = res.danhSachHS || [];
+          if (!dbDanhBa) dbDanhBa = res.danhBa || [];
+          if (!viPhamHomNay) viPhamHomNay = res.viPhamHomNay || [];
+        } catch (e) {}
+      }
+    }
+
+    function initGvcnAutocomplete() {
+      const inp = document.getElementById("gvcnSearchHs");
+      const list = document.getElementById("gvcnHsAutocomplete");
+      if (!inp || !list) return;
+
+      inp.addEventListener("input", function() {
+        const q = removeVietnameseTones(this.value);
+        list.innerHTML = "";
+        if (!q || q.length < 2 || !dbHocSinh) { list.style.display = "none"; return; }
+        const words = q.split(" ").filter(Boolean);
+        const matches = dbHocSinh.filter(hs => words.every(w => hs.searchKey.includes(w))).slice(0, 15);
+        if (!matches.length) { list.style.display = "none"; return; }
+
+        matches.forEach(hs => {
+          const div = document.createElement("div");
+          div.className = "autocomplete-item";
+          div.innerHTML = `<div><span class="item-hs-name" style="color:#1e3a8a;">${hs.hoTen}</span><span style="font-size:12px; font-weight:700; color:#059669; margin-left:6px;">Lớp ${hs.lop}</span><div class="item-hs-sub">NS: ${hs.ngaySinh || "—"} • Mã: ${hs.maHs || "—"}</div></div>`;
+          div.onpointerdown = e => {
+            e.preventDefault();
+            gvcnSelectedHs = hs;
+            document.getElementById("gvcnTenHs").value = hs.hoTen;
+            document.getElementById("gvcnLop").value = hs.lop;
+            inp.value = `${hs.hoTen} (${hs.lop})`;
+            list.style.display = "none";
+          };
+          list.appendChild(div);
+        });
+        list.style.display = "block";
+      });
+
+      document.addEventListener("click", e => {
+        if (!e.target.closest("#gvcnSearchHs")) list.style.display = "none";
+      });
+    }
+
+    function xoaGvcnHs() {
+      gvcnSelectedHs = null;
+      ["gvcnSearchHs", "gvcnTenHs", "gvcnLop", "gvcnLyDo"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = "";
+      });
+    }
+
+    async function submitGvcnReport(e) {
+      e.preventDefault();
+      const btn = document.getElementById("btnSubmitGvcn");
+      btn.disabled = true;
+      btn.innerText = "⏳ Đang gửi báo cáo...";
+
+      const payload = {
+        passGvcn: document.getElementById("gvcnPass").value,
+        maHs: gvcnSelectedHs ? gvcnSelectedHs.maHs : "",
+        tenHocSinh: document.getElementById("gvcnTenHs").value,
+        lop: document.getElementById("gvcnLop").value,
+        ngayPhep: document.getElementById("gvcnNgayPhep").value,
+        loaiPhep: document.getElementById("gvcnLoaiPhep").value,
+        lyDo: document.getElementById("gvcnLyDo").value
+      };
+
+      try {
+        const res = await apiPost("guiBaoCaoGvcn", { payload });
+        btn.disabled = false;
+        btn.innerText = "📤 Gửi Báo Cáo Sĩ Số Lớp";
+        if (res.success) {
+          alert("✅ " + (res.message || "Đã ghi nhận báo cáo của GVCN!"));
+          xoaGvcnHs();
+        } else {
+          alert("❌ Lỗi: " + res.error);
+        }
+      } catch (err) {
+        btn.disabled = false;
+        btn.innerText = "📤 Gửi Báo Cáo Sĩ Số Lớp";
+        alert("Lỗi kết nối: " + err.message);
+      }
+    }
+
+    // ==================== TAB 12: THEO DÕI SĨ SỐ & NỀ NẾP ====================
+    async function taiTabThongKe() {
+      const area = document.getElementById("thongKeContentArea");
+      if (!area) return;
+      area.innerHTML = '<div class="placeholder-state">⏳ Đang tổng hợp dữ liệu sĩ số & nề nếp hôm nay...</div>';
+
+      try {
+        const res = await apiGet("codo");
+        dbHocSinh = res.danhSachHS || [];
+        dbDanhBa = res.danhBa || [];
+        viPhamHomNay = res.viPhamHomNay || [];
+
+        const ds = viPhamHomNay;
+        const soDiMuon = ds.filter(x => removeVietnameseTones(x.noiDung).includes("muon")).length;
+        const soDongPhuc = ds.filter(x => removeVietnameseTones(x.noiDung).includes("dong phuc") || removeVietnameseTones(x.noiDung).includes("the")).length;
+
+        const byLop = {};
+        ds.forEach(item => {
+          const lop = String(item.lop || "Khác").toUpperCase();
+          if (!byLop[lop]) byLop[lop] = [];
+          byLop[lop].push(item);
+        });
+
+        let rowsHtml = "";
+        Object.keys(byLop).sort().forEach(lop => {
+          const list = byLop[lop];
+          const chiTiet = list.map(x => `<b>${x.hoTen}</b> (${x.noiDung}${x.gio ? ` - ${x.gio}` : ""})`).join("<br>");
+          rowsHtml += `<tr><td style="text-align:center; font-weight:800; color:#1e3a8a;">${lop}</td><td style="text-align:center; font-weight:800; color:#dc2626;">${list.length}</td><td>${chiTiet}</td></tr>`;
+        });
+
+        area.innerHTML = `
+          <div class="schedule-card">
+            <div class="schedule-header-bar">
+              <div class="schedule-title">📊 Theo Dõi Sĩ Số & Nề Nếp Hôm Nay</div>
+              <button type="button" onclick="taiTabThongKe()" style="padding:4px 8px; font-size:11.5px; border-radius:6px; border:1px solid #cbd5e1; background:#f8fafc; cursor:pointer; font-weight:700;">🔄 Làm mới</button>
+            </div>
+            <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:6px; margin-bottom:10px; text-align:center;">
+              <div style="background:#fee2e2; border:1px solid #fca5a5; border-radius:8px; padding:7px 4px;">
+                <div style="font-size:10.5px; color:#991b1b; font-weight:700;">🚨 Tổng lượt ghi nhận</div>
+                <div style="font-size:14px; color:#b91c1c; font-weight:800; margin-top:2px;">${ds.length} lượt</div>
+              </div>
+              <div style="background:#fef9c3; border:1px solid #fde047; border-radius:8px; padding:7px 4px;">
+                <div style="font-size:10.5px; color:#854d0e; font-weight:700;">⏰ Đi học muộn</div>
+                <div style="font-size:14px; color:#a16207; font-weight:800; margin-top:2px;">${soDiMuon} HS</div>
+              </div>
+              <div style="background:#dbeafe; border:1px solid #93c5fd; border-radius:8px; padding:7px 4px;">
+                <div style="font-size:10.5px; color:#1e40af; font-weight:700;">👔 Đồng phục / Thẻ</div>
+                <div style="font-size:14px; color:#1d4ed8; font-weight:800; margin-top:2px;">${soDongPhuc} HS</div>
+              </div>
+            </div>
+            ${rowsHtml
+              ? `<div class="week-table-scroll"><table class="week-table"><thead><tr><th style="width:65px;">Lớp</th><th style="width:55px;">Số HS</th><th>Chi tiết ghi nhận trong ngày (${ngayHomNay || getLocalTodayISO()})</th></tr></thead><tbody>${rowsHtml}</tbody></table></div>`
+              : `<div class="placeholder-state" style="color:#15803d; font-weight:700;">✅ Hôm nay toàn trường chưa ghi nhận trường hợp vi phạm nề nếp nào.</div>`
+            }
+          </div>
+        `;
+      } catch (err) {
+        area.innerHTML = `<div class="placeholder-state" style="color:#dc2626;">❌ Lỗi tải dữ liệu thống kê: ${err.message}</div>`;
+      }
+    }
+
+    // ==================== TAB 13: BẢNG THEO DÕI DẠY THAY TRỰC TUYẾN ====================
+    let dsTheoDoiDayThay = [];
+
+    function doiCheDoXemDayThay() {
+      const cheDo = document.getElementById("dtCheDoXem").value;
+      const inpNgay = document.getElementById("dtNgayXem");
+      if (!inpNgay) return;
+      if (cheDo === "tatca") {
+        inpNgay.style.display = "none";
+      } else {
+        inpNgay.style.display = "inline-block";
+        inpNgay.type = cheDo === "thang" ? "month" : "date";
+        const today = getLocalTodayISO();
+        inpNgay.value = cheDo === "thang" ? today.slice(0, 7) : today;
+      }
+      taiTabTheoDoiDayThay();
+    }
+
+    async function taiTabTheoDoiDayThay() {
+      const container = document.getElementById("dtTableContainer");
+      if (!container) return;
+      container.innerHTML = '<div class="placeholder-state">⏳ Đang tải bảng theo dõi dạy thay...</div>';
+
+      const cheDo = document.getElementById("dtCheDoXem")?.value || "ngay";
+      const ngay = document.getElementById("dtNgayXem")?.value || "";
+
+      try {
+        const res = await apiGet("theoDoiDayThay", { cheDo, ngay });
+        dsTheoDoiDayThay = Array.isArray(res) ? res : (res.danhSach || res.rows || []);
+        renderBangTheoDoiDayThay();
+      } catch (err) {
+        container.innerHTML = `<div class="placeholder-state" style="color:#dc2626;">❌ Không thể tải dữ liệu dạy thay: ${err.message}</div>`;
+      }
+    }
+
+    function renderBangTheoDoiDayThay() {
+      const container = document.getElementById("dtTableContainer");
+      if (!container) return;
+
+      const fTrangThai = document.getElementById("dtFilterTrangThai")?.value || "ALL";
+      const fGv = removeVietnameseTones(document.getElementById("dtFilterGv")?.value || "");
+      const fLopMon = removeVietnameseTones(document.getElementById("dtFilterLopMon")?.value || "");
+
+      let tDaDuyet = 0, bDaDuyet = 0;
+      let tChoDuyet = 0, bChoDuyet = 0;
+      let tTuChoi = 0, bTuChoi = 0;
+
+      const filtered = dsTheoDoiDayThay.filter(item => {
+        const stRaw = removeVietnameseTones(item.trangThai || "");
+        const stCode = stRaw.includes("da duyet") || stRaw === "approved" ? "da_duyet"
+                     : (stRaw.includes("tu choi") || stRaw === "rejected" ? "tu_choi" : "cho_duyet");
+        const soTiet = Number(item.soTiet) || 1;
+
+        if (stCode === "da_duyet") { tDaDuyet += soTiet; bDaDuyet++; }
+        else if (stCode === "tu_choi") { tTuChoi += soTiet; bTuChoi++; }
+        else { tChoDuyet += soTiet; bChoDuyet++; }
+
+        if (fTrangThai !== "ALL" && stCode !== fTrangThai) return false;
+        if (fGv && !removeVietnameseTones(`${item.gvNho || ""} ${item.gvThay || ""}`).includes(fGv)) return false;
+        if (fLopMon && !removeVietnameseTones(`${item.lop || ""} ${item.mon || ""}`).includes(fLopMon)) return false;
+        return true;
+      });
+
+      document.getElementById("kpiDtDaDuyet").innerText = `${tDaDuyet} tiết (${bDaDuyet} buổi)`;
+      document.getElementById("kpiDtChoDuyet").innerText = `${tChoDuyet} tiết (${bChoDuyet} buổi)`;
+      document.getElementById("kpiDtTuChoi").innerText = `${tTuChoi} tiết (${bTuChoi} buổi)`;
+
+      if (filtered.length === 0) {
+        container.innerHTML = '<div class="placeholder-state">Không có dữ liệu dạy thay phù hợp với bộ lọc hiện tại.</div>';
+        return;
+      }
+
+      let html = `<div class="week-table-scroll"><table class="week-table"><thead><tr><th>Ngày / Tiết</th><th>Lớp - Môn</th><th>GV Nhờ ➔ GV Thay</th><th>Trạng thái</th></tr></thead><tbody>`;
+      filtered.forEach(item => {
+        const stRaw = removeVietnameseTones(item.trangThai || "");
+        let badge = `<span style="background:#fef9c3; color:#854d0e; padding:2px 6px; border-radius:6px; font-size:11px; font-weight:700;">⏳ Chờ duyệt</span>`;
+        if (stRaw.includes("da duyet") || stRaw === "approved") {
+          badge = `<span style="background:#dcfce7; color:#166534; padding:2px 6px; border-radius:6px; font-size:11px; font-weight:700;">✅ Đã duyệt</span>`;
+        } else if (stRaw.includes("tu choi") || stRaw === "rejected") {
+          badge = `<span style="background:#fee2e2; color:#991b1b; padding:2px 6px; border-radius:6px; font-size:11px; font-weight:700;">❌ Từ chối</span>`;
+        }
+
+        html += `
+          <tr>
+            <td style="text-align:center;"><b>${item.ngayDay || ""}</b><br><span style="font-size:11px; color:#475569;">${item.tiet || ""} (${item.soTiet || 1}t)</span></td>
+            <td style="text-align:center;"><b>${item.lop || ""}</b><br><span style="font-size:11px; color:#1e40af;">${item.mon || ""}</span></td>
+            <td><span style="color:#64748b;">${item.gvNho || ""}</span><br>➔ <b style="color:#047857;">${item.gvThay || ""}</b></td>
+            <td style="text-align:center;">${badge}${item.nguoiDuyet ? `<div style="font-size:10px; color:#64748b; margin-top:2px;">${item.nguoiDuyet}</div>` : ""}</td>
+          </tr>`;
+      });
+      html += `</tbody></table></div>`;
+      container.innerHTML = html;
     }
   </script>
 </body>
