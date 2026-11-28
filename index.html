@@ -893,8 +893,9 @@
 
     // ==================== HÀM GỌI API CHUẨN (GET & POST CÓ TIMEOUT + RETRY + OFFLINE SYNC) ===================
     const OFFLINE_QUEUE_KEY = "PNL_OFFLINE_QUEUE_V1";
+    let lastSyncErrorReason = "";
 
-    async function fetchJsonWithTimeout(url, options = {}, timeoutMs = 22000) {
+    async function fetchJsonWithTimeout(url, options = {}, timeoutMs = 25000) {
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), timeoutMs);
       try {
@@ -904,11 +905,14 @@
         try {
           return JSON.parse(rawText);
         } catch (parseErr) {
-          throw new Error("Phản hồi API không đúng định dạng JSON (kiểm tra quyền triển khai GAS).");
+          throw new Error("Phản hồi API không đúng định dạng JSON (kiểm tra quyền triển khai GAS / quyền truy cập 'Anyone').");
         }
       } catch (err) {
         if (err && err.name === "AbortError") {
-          throw new Error("Kết nối quá thời gian chờ. Vui lòng thử lại.");
+          throw new Error("Kết nối quá thời gian chờ (GAS phản hồi chậm).");
+        }
+        if (err instanceof TypeError) {
+          throw new Error("Không thể kết nối tới máy chủ (mất mạng, bị chặn hoặc URL/quyền GAS chưa mở).");
         }
         throw err;
       } finally {
@@ -930,7 +934,7 @@
         } catch (err) {
           lastErr = err;
           if (attempt < retries) {
-            await new Promise(r => setTimeout(r, 700 * (attempt + 1)));
+            await new Promise(r => setTimeout(r, 800 * (attempt + 1)));
           }
         }
       }
@@ -950,7 +954,7 @@
         } catch (err) {
           lastErr = err;
           if (attempt < retries) {
-            await new Promise(r => setTimeout(r, 700 * (attempt + 1)));
+            await new Promise(r => setTimeout(r, 800 * (attempt + 1)));
           }
         }
       }
@@ -992,10 +996,14 @@
       const qLen = getOfflineQueue().length;
       const isOnline = navigator.onLine !== false;
       pill.style.display = "block";
+      pill.style.cursor = "pointer";
+      pill.title = lastSyncErrorReason ? `${lastSyncErrorReason} — Bấm để thử đồng bộ lại` : "Bấm để đồng bộ lại";
       if (!isOnline) {
         pill.innerText = qLen > 0 ? `📴 Mất mạng (${qLen} chờ gửi)` : "📴 Mất kết nối mạng";
       } else if (qLen > 0) {
         pill.innerText = `⏳ Còn ${qLen} mục chờ gửi`;
+      } else if (lastSyncErrorReason) {
+        pill.innerText = "⚠️ Lỗi đồng bộ (Bấm thử lại)";
       } else {
         pill.innerText = "✅ Đã đồng bộ";
       }
@@ -1021,7 +1029,6 @@
           if (res && res.success) {
             syncedCount++;
           } else if (res && res.error && String(res.error).toLowerCase().includes("mật khẩu")) {
-            // Lỗi mật khẩu không thể tự gửi lại -> bỏ khỏi hàng đợi và báo
             if (notifyUser) alert(`⚠️ Mục "${item.moTa}" không gửi được: ${res.error}`);
           } else {
             remaining.push(item);
@@ -1062,11 +1069,13 @@
       const pill = document.getElementById("syncStatusPill");
       if (pill) {
         pill.style.display = "block";
+        pill.style.cursor = "pointer";
         pill.innerText = "⚡ Đang đồng bộ...";
       }
       try {
         const freshData = await apiGet("init", {}, 1);
         if (freshData && freshData.danhSach) {
+          lastSyncErrorReason = "";
           applyInitialData(freshData);
           safeSaveInitCache(freshData);
           await flushOfflineQueue(isManual);
@@ -1074,17 +1083,22 @@
             const qLen = getOfflineQueue().length;
             pill.innerText = qLen > 0 ? `⏳ Còn ${qLen} chờ gửi` : "✅ Đã đồng bộ";
             if (qLen === 0) {
-              setTimeout(() => { if (getOfflineQueue().length === 0) pill.style.display = "none"; }, 2500);
+              setTimeout(() => { if (getOfflineQueue().length === 0 && !lastSyncErrorReason) pill.style.display = "none"; }, 2500);
             }
           }
         } else {
+          lastSyncErrorReason = (freshData && freshData.error) ? freshData.error : "Dữ liệu init trống hoặc không hợp lệ";
+          if (isManual) alert("⚠️ Không thể đồng bộ dữ liệu: " + lastSyncErrorReason);
           updateSyncPillStatus();
         }
       } catch (err) {
+        lastSyncErrorReason = (err && err.message) ? err.message : "Lỗi kết nối";
+        if (isManual) alert("⚠️ Lỗi đồng bộ: " + lastSyncErrorReason);
         if (pill) {
           pill.style.display = "block";
           const qLen = getOfflineQueue().length;
           pill.innerText = qLen > 0 ? `⚠️ Ngoại tuyến (${qLen} chờ)` : "⚠️ Kết nối chậm / Ngoại tuyến";
+          pill.title = `${lastSyncErrorReason} — Bấm để thử lại`;
         }
       }
     }
@@ -1097,6 +1111,10 @@
     });
 
     window.onload = async function() {
+      const pill = document.getElementById("syncStatusPill");
+      if (pill) {
+        pill.addEventListener("click", () => syncInitialData(true));
+      }
       themBuoiDayThay();
       const todayISO = getLocalTodayISO();
       document.getElementById("nhNgayHop").value = todayISO;
@@ -1112,7 +1130,7 @@
         const cachedInit = localStorage.getItem("PNL_INIT_CACHE");
         if (cachedInit) {
           applyInitialData(JSON.parse(cachedInit));
-          document.getElementById("syncStatusPill").innerText = "⚡ Đã tải nhanh";
+          if (pill) pill.innerText = "⚡ Đã tải nhanh";
         }
       } catch (e) {}
 
