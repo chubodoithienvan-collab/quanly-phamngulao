@@ -891,8 +891,10 @@
       }
     }
 
-    // ==================== HÀM GỌI API CHUẨN (GET & POST CÓ TIMEOUT) ====================
-    async function fetchJsonWithTimeout(url, options = {}, timeoutMs = 18000) {
+    // ==================== HÀM GỌI API CHUẨN (GET & POST CÓ TIMEOUT + RETRY + OFFLINE SYNC) ===================
+    const OFFLINE_QUEUE_KEY = "PNL_OFFLINE_QUEUE_V1";
+
+    async function fetchJsonWithTimeout(url, options = {}, timeoutMs = 22000) {
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), timeoutMs);
       try {
@@ -914,23 +916,127 @@
       }
     }
 
-    async function apiGet(fnName, paramsObj = {}) {
+    async function apiGet(fnName, paramsObj = {}, retries = 1) {
       const params = new URLSearchParams({ fn: fnName, _t: Date.now() });
       for (const [k, v] of Object.entries(paramsObj)) {
         if (v !== undefined && v !== null && v !== "") {
           params.append(k, String(v));
         }
       }
-      return await fetchJsonWithTimeout(`${GAS_API_URL}?${params.toString()}`);
+      let lastErr;
+      for (let attempt = 0; attempt <= retries; attempt++) {
+        try {
+          return await fetchJsonWithTimeout(`${GAS_API_URL}?${params.toString()}`);
+        } catch (err) {
+          lastErr = err;
+          if (attempt < retries) {
+            await new Promise(r => setTimeout(r, 700 * (attempt + 1)));
+          }
+        }
+      }
+      throw lastErr;
     }
 
-    async function apiPost(fnName, dataObj) {
+    async function apiPost(fnName, dataObj, retries = 1) {
       const payload = Object.assign({ fn: fnName }, dataObj);
-      return await fetchJsonWithTimeout(GAS_API_URL, {
-        method: "POST",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify(payload)
+      let lastErr;
+      for (let attempt = 0; attempt <= retries; attempt++) {
+        try {
+          return await fetchJsonWithTimeout(GAS_API_URL, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(payload)
+          });
+        } catch (err) {
+          lastErr = err;
+          if (attempt < retries) {
+            await new Promise(r => setTimeout(r, 700 * (attempt + 1)));
+          }
+        }
+      }
+      throw lastErr;
+    }
+
+    function getOfflineQueue() {
+      try {
+        const raw = localStorage.getItem(OFFLINE_QUEUE_KEY);
+        const arr = raw ? JSON.parse(raw) : [];
+        return Array.isArray(arr) ? arr : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveOfflineQueue(q) {
+      try {
+        localStorage.setItem(OFFLINE_QUEUE_KEY, JSON.stringify(q || []));
+      } catch (e) {}
+    }
+
+    function enqueueOfflineAction(fnName, dataObj, moTa) {
+      const q = getOfflineQueue();
+      q.push({
+        id: "Q_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7),
+        fnName,
+        dataObj,
+        moTa: moTa || fnName,
+        createdAt: new Date().toISOString()
       });
+      saveOfflineQueue(q);
+      updateSyncPillStatus();
+    }
+
+    function updateSyncPillStatus() {
+      const pill = document.getElementById("syncStatusPill");
+      if (!pill) return;
+      const qLen = getOfflineQueue().length;
+      const isOnline = navigator.onLine !== false;
+      pill.style.display = "block";
+      if (!isOnline) {
+        pill.innerText = qLen > 0 ? `📴 Mất mạng (${qLen} chờ gửi)` : "📴 Mất kết nối mạng";
+      } else if (qLen > 0) {
+        pill.innerText = `⏳ Còn ${qLen} mục chờ gửi`;
+      } else {
+        pill.innerText = "✅ Đã đồng bộ";
+      }
+    }
+
+    let isFlushingQueue = false;
+    async function flushOfflineQueue(notifyUser = false) {
+      if (isFlushingQueue) return;
+      const q = getOfflineQueue();
+      if (!q.length || navigator.onLine === false) {
+        updateSyncPillStatus();
+        return;
+      }
+      isFlushingQueue = true;
+      const pill = document.getElementById("syncStatusPill");
+      if (pill) { pill.style.display = "block"; pill.innerText = `🔄 Đang đồng bộ (${q.length})...`; }
+
+      const remaining = [];
+      let syncedCount = 0;
+      for (const item of q) {
+        try {
+          const res = await apiPost(item.fnName, item.dataObj, 0);
+          if (res && res.success) {
+            syncedCount++;
+          } else if (res && res.error && String(res.error).toLowerCase().includes("mật khẩu")) {
+            // Lỗi mật khẩu không thể tự gửi lại -> bỏ khỏi hàng đợi và báo
+            if (notifyUser) alert(`⚠️ Mục "${item.moTa}" không gửi được: ${res.error}`);
+          } else {
+            remaining.push(item);
+          }
+        } catch (e) {
+          remaining.push(item);
+        }
+      }
+      saveOfflineQueue(remaining);
+      isFlushingQueue = false;
+      updateSyncPillStatus();
+
+      if (syncedCount > 0 && notifyUser) {
+        alert(`✅ Đã đồng bộ thành công ${syncedCount} báo cáo đang chờ lên hệ thống!`);
+      }
     }
 
     function getLocalTodayISO() {
@@ -952,6 +1058,44 @@
       renderDatalistGv();
     }
 
+    async function syncInitialData(isManual = false) {
+      const pill = document.getElementById("syncStatusPill");
+      if (pill) {
+        pill.style.display = "block";
+        pill.innerText = "⚡ Đang đồng bộ...";
+      }
+      try {
+        const freshData = await apiGet("init", {}, 1);
+        if (freshData && freshData.danhSach) {
+          applyInitialData(freshData);
+          safeSaveInitCache(freshData);
+          await flushOfflineQueue(isManual);
+          if (pill) {
+            const qLen = getOfflineQueue().length;
+            pill.innerText = qLen > 0 ? `⏳ Còn ${qLen} chờ gửi` : "✅ Đã đồng bộ";
+            if (qLen === 0) {
+              setTimeout(() => { if (getOfflineQueue().length === 0) pill.style.display = "none"; }, 2500);
+            }
+          }
+        } else {
+          updateSyncPillStatus();
+        }
+      } catch (err) {
+        if (pill) {
+          pill.style.display = "block";
+          const qLen = getOfflineQueue().length;
+          pill.innerText = qLen > 0 ? `⚠️ Ngoại tuyến (${qLen} chờ)` : "⚠️ Kết nối chậm / Ngoại tuyến";
+        }
+      }
+    }
+
+    window.addEventListener("online", () => {
+      syncInitialData(true);
+    });
+    window.addEventListener("offline", () => {
+      updateSyncPillStatus();
+    });
+
     window.onload = async function() {
       themBuoiDayThay();
       const todayISO = getLocalTodayISO();
@@ -972,19 +1116,8 @@
         }
       } catch (e) {}
 
-      // 2. Đồng bộ ngầm dữ liệu mới nhất từ Google Apps Script
-      try {
-        const freshData = await apiGet("init");
-        if (freshData && freshData.danhSach) {
-          applyInitialData(freshData);
-          safeSaveInitCache(freshData);
-          const pill = document.getElementById("syncStatusPill");
-          pill.innerText = "✅ Đã đồng bộ";
-          setTimeout(() => { pill.style.display = "none"; }, 2500);
-        }
-      } catch (err) {
-        document.getElementById("syncStatusPill").innerText = "⚠️ Chế độ Offline";
-      }
+      // 2. Đồng bộ dữ liệu mới nhất từ Google Apps Script & đẩy hàng đợi ngoại tuyến (nếu có)
+      await syncInitialData(false);
     };
 
     function removeVietnameseTones(str) {
@@ -1812,29 +1945,76 @@
       return sel.value.trim();
     }
 
+    function goiYLopTheoTietTuTkb(gvObj, ngayIso, tietNum) {
+      if (!gvObj || !gvObj.tkb || !ngayIso) return "";
+      const parts = String(ngayIso).split("-");
+      if (parts.length !== 3) return "";
+      const dt = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+      const dayIdx = dt.getDay(); // 0=CN, 1=T2..6=T7
+      const dayLabels = ["", "Thứ 2", "Thứ 3", "Thứ 4", "Thứ 5", "Thứ 6", "Thứ 7"];
+      const thuKey = dayLabels[dayIdx];
+      if (!thuKey) return "";
+      const tietMap = gvObj.tkb["Tiết " + tietNum];
+      if (!tietMap) return "";
+      const cell = String(tietMap[thuKey] || "").trim();
+      if (!cell) return "";
+      const matchLop = cell.match(/\b1[012][A-Za-zÀ-ỹ]+\d*\b/);
+      return matchLop ? matchLop[0] : "";
+    }
+
     function dongBoOLopTheoTiet(card) {
       if (!card) return;
       const lopChinh = card.querySelector(".b-lop-chinh");
       const lopChinhVal = lopChinh ? lopChinh.value.trim() : "";
+      const ngayVal = card.querySelector(".b-ngay")?.value || "";
       const checkedBoxes = Array.from(card.querySelectorAll(".b-tiet-cb:checked"));
       const checkedNums = checkedBoxes.map(cb => Number(cb.value)).sort((a, b) => a - b);
 
-      // Bật/tắt 5 ô lớp tương ứng với các tiết (1..5) được tích
+      // Cập nhật nhãn số tiết đã chọn
+      const badgeSoTiet = card.querySelector(".b-sotiet-badge");
+      if (badgeSoTiet) {
+        badgeSoTiet.textContent = checkedNums.length > 0 ? `Đã chọn: ${checkedNums.length} tiết` : "Chưa chọn tiết nào";
+      }
+
+      // Làm sáng & mở khóa đúng các ô lớp tương ứng với các tiết (1..5) được tích
       for (let t = 1; t <= 5; t++) {
         const cb = card.querySelector(`.b-tiet-cb[value="${t}"]`);
+        const cbChip = card.querySelector(`.b-tiet-chip[data-tiet="${t}"]`);
         const wrap = card.querySelector(`.b-lop-tiet-wrap[data-tiet="${t}"]`);
+        const lblTiet = card.querySelector(`.b-lop-tiet-lbl[data-tiet="${t}"]`);
         const inp = card.querySelector(`.b-lop-tiet[data-tiet="${t}"]`);
         const isChecked = cb ? cb.checked : false;
-        if (wrap) {
-          wrap.style.opacity = isChecked ? "1" : "0.55";
+
+        if (cbChip) {
+          cbChip.style.background = isChecked ? "#dcfce7" : "#ffffff";
+          cbChip.style.borderColor = isChecked ? "#059669" : "#cbd5e1";
+          cbChip.style.color = isChecked ? "#065f46" : "#475569";
+          cbChip.style.boxShadow = isChecked ? "0 2px 6px rgba(5,150,105,0.22)" : "none";
         }
+
+        if (wrap) {
+          wrap.style.background = isChecked ? "#ffffff" : "#f1f5f9";
+          wrap.style.borderColor = isChecked ? "#059669" : "#cbd5e1";
+          wrap.style.opacity = isChecked ? "1" : "0.52";
+          wrap.style.boxShadow = isChecked ? "0 0 0 2px rgba(16,185,129,0.22), 0 4px 10px rgba(5,150,105,0.14)" : "none";
+        }
+
+        if (lblTiet) {
+          lblTiet.style.color = isChecked ? "#047857" : "#64748b";
+        }
+
         if (inp) {
           inp.disabled = !isChecked;
           inp.required = isChecked;
+          inp.style.background = isChecked ? "#ecfdf5" : "#f1f5f9";
+          inp.style.borderColor = isChecked ? "#10b981" : "#cbd5e1";
+          inp.style.color = isChecked ? "#064e3b" : "#94a3b8";
+          inp.style.fontWeight = isChecked ? "700" : "400";
           if (!isChecked) {
             inp.value = "";
-          } else if (!inp.value.trim() && lopChinhVal) {
-            inp.value = lopChinhVal;
+          } else if (!inp.value.trim()) {
+            const goiYLop = lopChinhVal || goiYLopTheoTietTuTkb(selectedGvNhoObj || currentTeacher, ngayVal, t);
+            if (goiYLop) inp.value = goiYLop;
           }
         }
       }
@@ -1847,7 +2027,6 @@
         } else if (checkedNums.length === 1) {
           tietDisplay.value = `Tiết ${checkedNums[0]}`;
         } else {
-          // Kiểm tra xem có liên tiếp không
           let isCont = true;
           for (let i = 1; i < checkedNums.length; i++) {
             if (checkedNums[i] !== checkedNums[i - 1] + 1) { isCont = false; break; }
@@ -1873,7 +2052,7 @@
       div.innerHTML = `
         <div class="buoi-title"><span>Buổi dạy ${id}</span>${id > 1 ? `<button type="button" class="btn-del-buoi" onclick="xoaBuoi(${id})">✕ Xóa</button>` : ''}</div>
         <div style="display:flex; gap:6px; margin-bottom:6px;">
-          <div style="flex:1;"><label style="font-size:11px; font-weight:700;">Ngày dạy:</label><input type="date" class="form-control b-ngay" style="background:#fff;" value="${escapeHtml(defaultDate)}" required></div>
+          <div style="flex:1;"><label style="font-size:11px; font-weight:700;">Ngày dạy:</label><input type="date" class="form-control b-ngay" style="background:#fff;" value="${escapeHtml(defaultDate)}" onchange="dongBoOLopTheoTiet(this.closest('.buoi-card'))" required></div>
           <div style="flex:1;">
             <label style="font-size:11px; font-weight:700;">Môn:</label>
             <select class="form-control b-mon-select" style="background:#fff;" onchange="handleChangeMonSelect(this)" required></select>
@@ -1881,11 +2060,14 @@
           </div>
         </div>
         <div style="margin-bottom:6px;">
-          <label style="font-size:11px; font-weight:700; color:#1e3a8a; display:block; margin-bottom:4px;">Tiết dạy (Tích chọn từ Tiết 1 đến Tiết 5) (*):</label>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px; gap:6px;">
+            <label style="font-size:11px; font-weight:700; color:#1e3a8a; margin:0;">Chọn tiết (Tiết 1 → Tiết 5) (*):</label>
+            <span class="b-sotiet-badge" style="font-size:10.5px; font-weight:800; color:#047857; background:#d1fae5; padding:1px 7px; border-radius:10px;">Đã chọn: 1 tiết</span>
+          </div>
           <div style="display:grid; grid-template-columns:repeat(5, 1fr); gap:4px; background:#eff6ff; padding:6px; border:1px solid #bfdbfe; border-radius:8px; text-align:center;">
             ${[1, 2, 3, 4, 5].map(t => `
-              <label style="display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; background:#fff; border:1px solid #cbd5e1; border-radius:6px; padding:4px 2px; cursor:pointer; font-size:11px; font-weight:700; color:#1e3a8a;">
-                <span>T${t}</span>
+              <label class="b-tiet-chip" data-tiet="${t}" style="display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; background:#fff; border:1.5px solid #cbd5e1; border-radius:6px; padding:5px 2px; cursor:pointer; font-size:11px; font-weight:800; color:#475569; transition:all 0.15s ease;">
+                <span>Tiết ${t}</span>
                 <input type="checkbox" class="b-tiet-cb" value="${t}" ${t === 1 ? "checked" : ""} onchange="dongBoOLopTheoTiet(this.closest('.buoi-card'))" style="width:15px; height:15px; accent-color:#059669; cursor:pointer;">
               </label>
             `).join("")}
@@ -1893,14 +2075,14 @@
         </div>
         <div style="margin-bottom:6px;">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px; gap:6px; flex-wrap:wrap;">
-            <label style="font-size:11px; font-weight:700; color:#047857; margin:0;">Lớp dạy thay theo từng tiết (Tiết 1 → Tiết 5):</label>
+            <label style="font-size:11px; font-weight:700; color:#047857; margin:0;">Ô lớp dạy thay (sáng khi tích tiết):</label>
             <input type="text" class="b-lop-chinh" placeholder="Điền nhanh lớp chung (vd: 10C8)..." oninput="apDungLopChungChoCard(this.closest('.buoi-card'), this.value)" style="font-size:11px; padding:3px 7px; border:1px solid #93c5fd; border-radius:6px; background:#fff; width:175px;">
           </div>
           <div style="display:grid; grid-template-columns:repeat(5, 1fr); gap:4px;">
             ${[1, 2, 3, 4, 5].map(t => `
-              <div class="b-lop-tiet-wrap" data-tiet="${t}" style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:6px; padding:4px 3px; text-align:center;">
-                <div style="font-size:10px; font-weight:800; color:#334155; margin-bottom:2px;">Tiết ${t}</div>
-                <input type="text" class="form-control b-lop-tiet" data-tiet="${t}" placeholder="Lớp" style="background:#fff; padding:4px 3px; font-size:11.5px; text-align:center;">
+              <div class="b-lop-tiet-wrap" data-tiet="${t}" style="background:#f1f5f9; border:1.5px solid #cbd5e1; border-radius:6px; padding:4px 3px; text-align:center; transition:all 0.15s ease;">
+                <div class="b-lop-tiet-lbl" data-tiet="${t}" style="font-size:10px; font-weight:800; color:#64748b; margin-bottom:2px;">Lớp T${t}</div>
+                <input type="text" class="form-control b-lop-tiet" data-tiet="${t}" placeholder="Lớp" style="background:#f1f5f9; padding:4px 3px; font-size:11.5px; text-align:center;">
               </div>
             `).join("")}
           </div>
@@ -1971,7 +2153,6 @@
           chiTietTietLop.push({ tiet: t, lop: lopT });
         }
 
-        // Gom các tiết liên tiếp có cùng lớp để hiển thị gọn gàng
         const lopUnique = Array.from(new Set(chiTietTietLop.map(x => x.lop)));
         const lopTongHop = lopUnique.length === 1
           ? lopUnique[0]
@@ -2002,19 +2183,30 @@
         gvThay: document.getElementById("mGvThay").value, lyDo: document.getElementById("mLyDo").value, danhSachBuoi
       };
 
+      const tongTietFallback = danhSachBuoi.reduce((acc, b) => acc + (Number(b.soTiet) || 1), 0);
+
       try {
-        const res = await apiPost("guiBaoCaoDayThay", { payload });
+        const res = await apiPost("guiBaoCaoDayThay", { payload }, 1);
         btn.disabled = false;
         btn.innerText = "📤 Gửi Ban Giám Hiệu Duyệt";
         if (res.success) {
           alert("✅ Đã lưu đơn dạy thay! Bạn có thể bấm nút bên dưới để báo nhanh qua Zalo.");
           if (res.updatedTabData) { dsDonChoDuyet = res.updatedTabData.donChoDuyet || []; dbDanhBa = res.updatedTabData.danhBa || []; renderDanhSachDonChoDuyet(); }
-          hienThiNutZaloBaoBGH(payload, res.tongTietDon, window.location.href);
+          hienThiNutZaloBaoBGH(payload, res.tongTietDon || tongTietFallback, window.location.href);
           document.getElementById("mGvNho").value = ""; document.getElementById("mGvThay").value = ""; document.getElementById("mLyDo").value = "";
           capNhatDanhSachMonCacBuoi(null, "");
           document.getElementById("buoiContainer").innerHTML = ""; buoiCount = 0; themBuoiDayThay();
         } else { alert("❌ Lỗi: " + res.error); }
-      } catch (err) { btn.disabled = false; btn.innerText = "📤 Gửi Ban Giám Hiệu Duyệt"; alert("Lỗi kết nối: " + err.message); }
+      } catch (err) {
+        btn.disabled = false;
+        btn.innerText = "📤 Gửi Ban Giám Hiệu Duyệt";
+        enqueueOfflineAction("guiBaoCaoDayThay", { payload }, `Dạy thay: ${payload.gvThay} thay ${payload.gvNho}`);
+        hienThiNutZaloBaoBGH(payload, tongTietFallback, window.location.href);
+        document.getElementById("mGvNho").value = ""; document.getElementById("mGvThay").value = ""; document.getElementById("mLyDo").value = "";
+        capNhatDanhSachMonCacBuoi(null, "");
+        document.getElementById("buoiContainer").innerHTML = ""; buoiCount = 0; themBuoiDayThay();
+        alert("⚠️ Mất kết nối hoặc máy chủ phản hồi chậm. Đơn dạy thay đã được lưu tạm vào hàng đợi ngoại tuyến và sẽ tự gửi khi có mạng!");
+      }
     }
 
     function hienThiNutZaloBaoBGH(payload, tongTietDon, webAppUrl) {
@@ -2293,34 +2485,58 @@
       } catch (err) { alert("Lỗi kết nối: " + err.message); }
     }
 
+    function sanitizeExcelSheetName(name) {
+      const cleaned = String(name || "BaoCao").replace(/[\\/?*\[\]:]/g, "_").trim();
+      return cleaned.slice(0, 31) || "BaoCao";
+    }
+
     async function exportExcelReportGeneric(fnApi, sheetName, filePrefix, colWidths, unitLabel) {
       resetAdminSessionTimer();
       const preview = document.getElementById("adminUploadPreview");
       preview.style.display = "block";
       preview.innerHTML = "⏳ Đang tải thư viện & trích xuất dữ liệu từ hệ thống...";
       try {
+        const res = await apiPost(fnApi, { tokenPassword: verifiedAdminPassword }, 1);
+        if (!res || !res.success) {
+          preview.style.display = "none";
+          alert("❌ " + ((res && res.error) || "Không thể trích xuất dữ liệu báo cáo."));
+          return;
+        }
+        const rows = Array.isArray(res.rows) && res.rows.length > 0 ? res.rows : [["Thông báo"], ["Không có dữ liệu báo cáo"]];
+        const fileName = `${filePrefix}_${getLocalTodayISO()}.xlsx`;
+
         if (typeof XLSX === "undefined") {
           await loadScriptOnce(XLSX_CDN);
         }
-        const res = await apiPost(fnApi, { tokenPassword: verifiedAdminPassword });
-        if (!res.success) { preview.style.display = "none"; alert("❌ " + res.error); return; }
 
-        const ws = XLSX.utils.aoa_to_sheet(res.rows);
-        ws['!cols'] = colWidths.map(w => ({ wch: w }));
         const wb = XLSX.utils.book_new();
-        XLSX.utils.book_append_sheet(wb, ws, sheetName);
-        const fileName = `${filePrefix}_${getLocalTodayISO()}.xlsx`;
-        XLSX.writeFile(wb, fileName);
-        preview.innerHTML = `✅ Đã xuất thành công: <b>${escapeHtml(fileName)}</b> (${Math.max(0, res.rows.length - 1)} ${escapeHtml(unitLabel)}).`;
+        const ws = XLSX.utils.aoa_to_sheet(rows);
+        if (Array.isArray(colWidths) && colWidths.length > 0) {
+          ws['!cols'] = colWidths.map(w => ({ wch: w }));
+        }
+        XLSX.utils.book_append_sheet(wb, ws, sanitizeExcelSheetName(sheetName));
+
+        if (typeof XLSX.writeFile === "function") {
+          XLSX.writeFile(wb, fileName);
+        } else {
+          const wbout = XLSX.write(wb, { bookType: "xlsx", type: "array" });
+          const blob = new Blob([wbout], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = fileName;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 1500);
+        }
+
+        preview.innerHTML = `✅ Đã xuất thành công: <b>${escapeHtml(fileName)}</b> (${Math.max(0, rows.length - 1)} ${escapeHtml(unitLabel)}).`;
       } catch (err) {
         preview.style.display = "none";
-        alert("❌ Lỗi xuất Excel: " + err.message);
+        alert("❌ Lỗi xuất Excel: " + (err && err.message ? err.message : "Vui lòng kiểm tra kết nối mạng và thử lại."));
       }
     }
-
-    function exportExcelNghiHop() { exportExcelReportGeneric("layDuLieuXuatExcelNghiHop", "BaoCaoNghiHop", "Bao_Cao_GV_Nghi_Hop", [18, 20, 14, 24, 28, 16, 35, 32], "lượt báo cáo"); }
-    function exportExcelCoDo() { exportExcelReportGeneric("layDuLieuXuatExcelCoDo", "BaoCaoNeNepCoDo", "Bao_Cao_Ne_Nep_Co_Do", [20, 14, 14, 24, 10, 14, 32, 22], "lượt vi phạm"); }
-    function exportExcelDayThay() { exportExcelReportGeneric("layDuLieuXuatExcelDayThay", "BaoCaoDayThay", "Bao_Cao_Day_Thay", [18, 20, 14, 24, 24, 14, 10, 14, 14, 28, 22, 22, 26], "buổi dạy thay"); }
 
     function triggerUploadFile(type) { resetAdminSessionTimer(); currentUploadType = type; const inp = document.getElementById("generalExcelInput"); inp.value = ""; inp.click(); }
     function triggerUploadPdf(type) { resetAdminSessionTimer(); currentUploadType = type; const inp = document.getElementById("generalPdfInput"); inp.value = ""; inp.click(); }
