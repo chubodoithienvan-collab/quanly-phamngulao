@@ -68,7 +68,7 @@
     .header-title { font-size: 16px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.4px; text-shadow: 0 2px 4px rgba(0,0,0,0.3); }
     .header-year { font-size: 13px; font-weight: 700; color: #bfdbfe; margin-top: 2px; }
     
-    /* === THANH ĐIỀU HƯỚNG 10 TAB NỔI 3D === */
+    /* === THANH ĐIỀU HƯỚNG 11 TAB NỔI 3D === */
     .nav-tabs {
       display: grid; grid-template-columns: repeat(2, 1fr);
       background: #cbd5e1;
@@ -221,7 +221,7 @@
       <div class="header-year">NĂM HỌC 2026 - 2027</div>
     </div>
 
-    <!-- THANH ĐIỀU HƯỚNG 10 TAB NỔI 3D -->
+    <!-- THANH ĐIỀU HƯỚNG 11 TAB NỔI 3D -->
     <div class="nav-tabs">
       <button class="nav-tab-btn active" onclick="switchTab('tkb')">📅 Tra Cứu TKB</button>
       <button class="nav-tab-btn" onclick="switchTab('lichtuan')">📆 Lịch Tuần</button>
@@ -233,6 +233,7 @@
       <button class="nav-tab-btn" onclick="switchTab('codo')">🚩 Trực Cờ Đỏ</button>
       <button class="nav-tab-btn" onclick="switchTab('khnhatruong')">🏫 Kế Hoạch Nhà Trường</button>
       <button class="nav-tab-btn" onclick="switchTab('khdoantn')">📋 Kế Hoạch Đoàn TN</button>
+      <button class="nav-tab-btn" style="grid-column: span 2; background: linear-gradient(180deg, #eff6ff 0%, #dbeafe 100%); border-color: #93c5fd; border-bottom-color: #2563eb; color: #1e3a8a;" onclick="switchTab('gvcn')">👩‍🏫 GVCN Báo Cáo Nghỉ Học / Đi Muộn Có Phép</button>
     </div>
 
     <!-- TAB 1: TRA CỨU TKB -->
@@ -577,6 +578,66 @@
         <div id="khDoanTnContentArea"></div>
       </div>
     </div>
+
+    <!-- TAB 11: GVCN BÁO CÁO NGHỈ HỌC / ĐI MUỘN CÓ PHÉP (NHIỀU HỌC SINH) -->
+    <div id="tabGvcn" style="display:none;">
+      <div class="card-daythay" style="border-color:#93c5fd; background:#f8fafc;">
+        <div style="font-size:14px; font-weight:800; color:#1e3a8a; margin-bottom:4px; text-transform:uppercase; text-align:center;">
+          👩‍🏫 GVCN Báo Cáo Sĩ Số & Xin Phép Học Sinh
+        </div>
+        <div style="font-size:11.5px; color:#475569; text-align:center; margin-bottom:12px;">
+          Có thể chọn nhiều học sinh cùng lúc • Tự động đối chiếu sổ trực Cờ đỏ
+        </div>
+
+        <form id="gvcnBaoCaoForm" onsubmit="submitGvcnBaoCao(event)">
+          <div style="display:flex; gap:6px;">
+            <div class="form-group" style="flex:1;">
+              <label>Mật khẩu xác nhận (*):</label>
+              <input type="password" id="gvcnPass" class="form-control" style="background:#fff;" placeholder="Nhập mật khẩu..." required>
+            </div>
+            <div class="form-group" style="flex:1;">
+              <label>Ngày áp dụng (*):</label>
+              <input type="date" id="gvcnNgayBaoCao" class="form-control" style="background:#fff;" required>
+            </div>
+          </div>
+
+          <div class="form-group" style="position:relative;">
+            <label>🔍 Tìm & thêm học sinh vào danh sách (Gõ tên hoặc lớp, vd: <i>an 10c1...</i>):</label>
+            <div style="display:flex; gap:4px;">
+              <input type="text" id="gvcnSearchHsInput" class="form-control" style="background:#fff; border:1.5px solid #059669;" placeholder="Gõ tên HS để thêm vào danh sách bên dưới..." autocomplete="off">
+              <button type="button" onclick="document.getElementById('gvcnSearchHsInput').value=''; document.getElementById('gvcnHsAutocompleteList').style.display='none';" style="border:1px solid #cbd5e1; background:#f1f5f9; padding:0 10px; border-radius:8px; cursor:pointer;">✕</button>
+            </div>
+            <div id="gvcnHsAutocompleteList" class="autocomplete-list"></div>
+          </div>
+
+          <!-- DANH SÁCH CÁC HỌC SINH ĐÃ CHỌN -->
+          <div class="form-group">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+              <label style="margin:0; color:#1e3a8a;">Danh sách học sinh báo cáo (<span id="lblCountHsGvcn">0</span> HS):</label>
+              <button type="button" id="btnClearAllHsGvcn" onclick="xoaTatCaHsGvcn()" style="display:none; background:none; border:none; color:#dc2626; font-size:11px; font-weight:700; cursor:pointer;">🗑️ Xóa hết</button>
+            </div>
+            <div id="gvcnSelectedHsContainer" style="display:flex; flex-direction:column; gap:8px;">
+              <div style="text-align:center; padding:14px; background:#fff; border:1px dashed #cbd5e1; border-radius:8px; font-size:12px; color:#64748b;">
+                Chưa chọn học sinh nào. Hãy gõ tên học sinh ở ô phía trên để thêm.
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group" style="position:relative;">
+            <label>GVCN báo cáo (Tự động điền theo lớp hoặc gõ tên) (*):</label>
+            <div style="display:flex; gap:4px;">
+              <input type="text" id="gvcnTenGv" class="form-control" style="background:#fff; border:1.5px solid #2563eb;" placeholder="Tự điền theo lớp hoặc gõ tìm GV..." autocomplete="off" required>
+              <button type="button" onclick="xoaGvcnTenGv()" style="border:1px solid #cbd5e1; background:#f1f5f9; padding:0 10px; border-radius:8px; cursor:pointer;">✕</button>
+            </div>
+            <div id="gvcnGvAutocompleteList" class="autocomplete-list"></div>
+          </div>
+
+          <button type="submit" id="btnSubmitGvcn" class="btn-submit" style="width:100%; font-size:13.5px; background:linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%); border-bottom-color:#1e3a8a;">
+            📤 Gửi Báo Cáo Danh Sách Học Sinh
+          </button>
+        </form>
+      </div>
+    </div>
   </div>
 
   <!-- MODAL ADMIN -->
@@ -633,7 +694,7 @@
             <div style="font-weight:800; font-size:13px; color:#854d0e;">📥 10. Xuất Excel Báo Cáo Nghỉ Họp (.xlsx)</div>
           </div>
           <div class="upload-card-box" style="background:linear-gradient(180deg, #ffffff 0%, #fef2f2 100%); border-color:#fca5a5; border-bottom-color:#dc2626 !important;" onclick="exportExcelCoDo()">
-            <div style="font-weight:800; font-size:13px; color:#991b1b;">📥 11. Xuất Excel Báo Cáo Nề Nếp / Cờ Đỏ (.xlsx)</div>
+            <div style="font-weight:800; font-size:13px; color:#991b1b;">📥 11. Xuất Excel Báo Cáo Nề Nếp / Cờ Đỏ / GVCN (.xlsx)</div>
           </div>
           <div class="upload-card-box" style="background:linear-gradient(180deg, #ffffff 0%, #ecfdf5 100%); border-color:#6ee7b7; border-bottom-color:#059669 !important;" onclick="exportExcelDayThay()">
             <div style="font-weight:800; font-size:13px; color:#065f46;">📥 12. Xuất Excel Báo Cáo Dạy Thay (.xlsx)</div>
@@ -656,7 +717,7 @@
         </div>
 
         <div class="pass-change-box" style="background:#eff6ff; border-color:#bfdbfe; margin-top:10px;">
-          <div style="font-size:13px; font-weight:800; color:#1e3a8a; margin-bottom:6px;">🎖️ ĐỔI MẬT KHẨU BCH ĐOÀN</div>
+          <div style="font-size:13px; font-weight:800; color:#1e3a8a; margin-bottom:6px;">🎖️ ĐỔI MẬT KHẨU BCH ĐOÀN & GVCN</div>
           <div style="font-size:11.5px; color:#1e40af; margin-bottom:6px;">Mật khẩu hiện tại: <b id="lblCurrentPassBchDoan">...</b></div>
           <div style="display:flex; gap:6px;">
             <input type="text" id="txtNewPassBchDoan" class="form-control" style="background:#fff;" placeholder="Nhập pass mới...">
@@ -682,7 +743,6 @@
 
   <script>
     // ==================== CẤU HÌNH KẾT NỐI API GOOGLE APPS SCRIPT ====================
-    // Dán đường link Web App (.../exec) sau khi triển khai Code.gs vào đây:
     const GAS_API_URL = "https://script.google.com/macros/s/AKfycbx5pisxE0ckNwuHgunrqdKHH38bhueqvqK-6GvDtdp_WndmjU7sDLVA_v3zrPvcA4qE2Q/exec";
 
     let serverPayload = {};
@@ -751,7 +811,9 @@
 
     window.onload = async function() {
       themBuoiDayThay();
-      document.getElementById("nhNgayHop").value = new Date().toISOString().split('T')[0];
+      const todayStr = new Date().toISOString().split('T')[0];
+      document.getElementById("nhNgayHop").value = todayStr;
+      document.getElementById("gvcnNgayBaoCao").value = todayStr;
 
       // 1. Nạp ngay dữ liệu từ bộ nhớ đệm trình duyệt (nếu có) để App hiện lên dưới 0.1 giây
       try {
@@ -783,14 +845,15 @@
 
     function switchTab(tab) {
       document.querySelectorAll('.nav-tab-btn').forEach(b => b.classList.remove('active'));
-      ['tabTKB', 'tabLichTuan', 'tabLichThang', 'tabTrucDTN', 'tabThiDua', 'tabDayThay', 'tabDanhBa', 'tabCoDo', 'tabKhNhaTruong', 'tabKhDoanTn'].forEach(id => {
+      ['tabTKB', 'tabLichTuan', 'tabLichThang', 'tabTrucDTN', 'tabThiDua', 'tabDayThay', 'tabDanhBa', 'tabCoDo', 'tabKhNhaTruong', 'tabKhDoanTn', 'tabGvcn'].forEach(id => {
         document.getElementById(id).style.display = 'none';
       });
 
       const tabMap = {
         'tkb': [0, 'tabTKB'], 'lichtuan': [1, 'tabLichTuan'], 'lichthang': [2, 'tabLichThang'],
         'trucdtn': [3, 'tabTrucDTN'], 'thidua': [4, 'tabThiDua'], 'daythay': [5, 'tabDayThay'],
-        'danhba': [6, 'tabDanhBa'], 'codo': [7, 'tabCoDo'], 'khnhatruong': [8, 'tabKhNhaTruong'], 'khdoantn': [9, 'tabKhDoanTn']
+        'danhba': [6, 'tabDanhBa'], 'codo': [7, 'tabCoDo'], 'khnhatruong': [8, 'tabKhNhaTruong'],
+        'khdoantn': [9, 'tabKhDoanTn'], 'gvcn': [10, 'tabGvcn']
       };
 
       const target = tabMap[tab];
@@ -810,6 +873,10 @@
       if (tab === 'codo') taiTabCoDo(false);
       if (tab === 'khnhatruong') taiTabKhNhaTruong();
       if (tab === 'khdoantn') taiTabKhDoanTn();
+      if (tab === 'gvcn') {
+        document.getElementById("gvcnNgayBaoCao").value = new Date().toISOString().split('T')[0];
+        taiTabCoDo(false);
+      }
     }
 
     // ==================== CÁC HÀM TẢI DỮ LIỆU TỪNG TAB ====================
@@ -1037,6 +1104,8 @@
       if (!e.target.closest("#teacherInput")) listDiv.style.display = "none";
       if (!e.target.closest("#mGvNho")) gvNhoListDiv.style.display = "none";
       if (!e.target.closest("#nhGvNghi")) nhGvListDiv.style.display = "none";
+      if (!e.target.closest("#gvcnTenGv")) gvcnGvListDiv.style.display = "none";
+      if (!e.target.closest("#gvcnSearchHsInput")) gvcnHsListDiv.style.display = "none";
     });
 
     async function submitCoDo(e) {
@@ -1068,9 +1137,11 @@
         btn.disabled = false;
         btn.innerText = "Ghi Vào Sổ Nề Nếp";
         if (res.success) {
-          alert("✅ Đã ghi nhận học sinh vi phạm vào sổ Cờ đỏ thành công!");
+          let okMsg = "✅ Đã ghi nhận học sinh vi phạm vào sổ Cờ đỏ thành công!";
+          if (res.doiChieuGvcn) okMsg += `\nℹ️ Lưu ý: ${res.doiChieuGvcn}`;
+          alert(okMsg);
           if (!viPhamHomNay) viPhamHomNay = [];
-          viPhamHomNay.push({ gio: res.gio || "", maHs: payload.maHs, hoTen: payload.tenHocSinh, lop: payload.lop, noiDung: payload.noiDungViPham });
+          viPhamHomNay.push({ gio: res.gio || "", maHs: payload.maHs, hoTen: payload.tenHocSinh, lop: payload.lop, noiDung: payload.noiDungViPham, doiChieu: res.doiChieuGvcn || "" });
           if (isBchDoanUnlocked) renderZaloBaoCaoGVCN();
           xoaTrangHocSinh();
         } else if (res.isDuplicate) {
@@ -1083,7 +1154,7 @@
             btn.innerText = "Ghi Vào Sổ Nề Nếp";
             if (r2.success) {
               alert("✅ Đã ghi nhận bổ sung thành công!");
-              viPhamHomNay.push({ gio: r2.gio || "", maHs: payload.maHs, hoTen: payload.tenHocSinh, lop: payload.lop, noiDung: payload.noiDungViPham });
+              viPhamHomNay.push({ gio: r2.gio || "", maHs: payload.maHs, hoTen: payload.tenHocSinh, lop: payload.lop, noiDung: payload.noiDungViPham, doiChieu: r2.doiChieuGvcn || "" });
               if (isBchDoanUnlocked) renderZaloBaoCaoGVCN();
               xoaTrangHocSinh();
             }
@@ -1153,8 +1224,11 @@
 
       let html = "";
       Object.values(nhomLop).sort((a, b) => a.lop.localeCompare(b.lop)).forEach(item => {
-        let msg = `[ĐOÀN TRƯỜNG THPT PHẠM NGŨ LÃO]\nBáo cáo nề nếp ngày ${ngayHomNay} - Chi đoàn ${item.lop} có ${item.ds.length} HS vi phạm:\n`;
-        item.ds.forEach((hs, idx) => { msg += `${idx + 1}. ${hs.hoTen} (${hs.noiDung}${hs.gio ? ` - ${hs.gio}` : ""})\n`; });
+        let msg = `[ĐOÀN TRƯỜNG THPT PHẠM NGŨ LÃO]\nBáo cáo nề nếp ngày ${ngayHomNay} - Chi đoàn ${item.lop} có ${item.ds.length} HS:\n`;
+        item.ds.forEach((hs, idx) => {
+          const notePhep = hs.doiChieu ? ` [${hs.doiChieu}]` : "";
+          msg += `${idx + 1}. ${hs.hoTen} (${hs.noiDung}${hs.gio ? ` - ${hs.gio}` : ""})${notePhep}\n`;
+        });
         msg += `Kính gửi Thầy/Cô GVCN nắm thông tin phối hợp nhắc nhở!`;
         const encodedMsg = encodeURIComponent(msg);
 
@@ -1505,6 +1579,191 @@
       } catch (err) { btn.disabled = false; btn.innerText = "📩 Gửi Báo Cáo Nghỉ Họp"; alert("Lỗi kết nối: " + err.message); }
     }
 
+    // ==================== TAB 11: GVCN BÁO CÁO NHIỀU HỌC SINH ====================
+    const gvcnGvInput = document.getElementById("gvcnTenGv");
+    const gvcnGvListDiv = document.getElementById("gvcnGvAutocompleteList");
+    const gvcnHsInput = document.getElementById("gvcnSearchHsInput");
+    const gvcnHsListDiv = document.getElementById("gvcnHsAutocompleteList");
+    let dsHsGvcnDaChon = [];
+
+    function timGvcnTheoLop(lopStr) {
+      if (!lopStr || !dbDanhBa || dbDanhBa.length === 0) return "";
+      const lopClean = String(lopStr).trim().toUpperCase();
+      const found = dbDanhBa.find(gv => {
+        const cv = String(gv.chucVu || "").toUpperCase();
+        if (!cv.includes("GVCN")) return false;
+        const matchLop = cv.match(/1[012][A-Z]\d+/);
+        const lopCN = matchLop ? matchLop[0] : cv.replace(/GVCN[-:\s]*/g, "").trim();
+        return lopCN === lopClean;
+      });
+      return found ? found.hoTen : "";
+    }
+
+    gvcnGvInput.addEventListener("input", function() {
+      const q = removeVietnameseTones(this.value);
+      gvcnGvListDiv.innerHTML = "";
+      if (!q) { gvcnGvListDiv.style.display = "none"; return; }
+      const nguonGv = (dbDanhBa && dbDanhBa.length > 0) ? dbDanhBa : db;
+      const filtered = nguonGv.filter(item => item.searchKey.includes(q)).slice(0, 12);
+      if (filtered.length === 0) { gvcnGvListDiv.style.display = "none"; return; }
+
+      filtered.forEach(item => {
+        const row = document.createElement("div");
+        row.className = "autocomplete-item";
+        row.innerHTML = `<span class="item-name">${item.hoTen}</span><span class="item-badge">${item.chucVu || item.mon || "GV"}</span>`;
+        row.onpointerdown = function(e) {
+          e.preventDefault();
+          gvcnGvInput.value = item.hoTen;
+          gvcnGvListDiv.style.display = "none";
+        };
+        gvcnGvListDiv.appendChild(row);
+      });
+      gvcnGvListDiv.style.display = "block";
+    });
+
+    function xoaGvcnTenGv() {
+      gvcnGvInput.value = "";
+      gvcnGvListDiv.style.display = "none";
+      gvcnGvInput.focus();
+    }
+
+    gvcnHsInput.addEventListener("input", function() {
+      const q = removeVietnameseTones(this.value);
+      gvcnHsListDiv.innerHTML = "";
+      if (!q || q.length < 2 || !dbHocSinh) { gvcnHsListDiv.style.display = "none"; return; }
+      const words = q.split(" ").filter(w => w.length > 0);
+      const filtered = dbHocSinh.filter(hs => words.every(w => hs.searchKey.includes(w))).slice(0, 15);
+      if (filtered.length === 0) { gvcnHsListDiv.style.display = "none"; return; }
+
+      filtered.forEach(hs => {
+        const item = document.createElement("div");
+        item.className = "autocomplete-item";
+        item.innerHTML = `<div><span class="item-hs-name" style="color:#1e3a8a;">${hs.hoTen}</span><span style="font-size:12px; font-weight:700; color:#059669; margin-left:6px;">Lớp ${hs.lop}</span><div class="item-hs-sub">NS: ${hs.ngaySinh || "—"} • Mã: ${hs.maHs || "—"}</div></div>`;
+        item.onpointerdown = function(e) {
+          e.preventDefault();
+          themHsVaoDanhSachGvcn(hs);
+          gvcnHsInput.value = "";
+          gvcnHsListDiv.style.display = "none";
+          gvcnHsInput.focus();
+        };
+        gvcnHsListDiv.appendChild(item);
+      });
+      gvcnHsListDiv.style.display = "block";
+    });
+
+    function themHsVaoDanhSachGvcn(hs) {
+      const existed = dsHsGvcnDaChon.some(x => x.tenHocSinh === hs.hoTen && x.lop === hs.lop);
+      if (existed) {
+        alert(`⚠️ Học sinh ${hs.hoTen} (${hs.lop}) đã có trong danh sách bên dưới rồi!`);
+        return;
+      }
+
+      dsHsGvcnDaChon.push({
+        maHs: hs.maHs || "",
+        tenHocSinh: hs.hoTen,
+        lop: hs.lop,
+        ngaySinh: hs.ngaySinh || "",
+        loaiBaoCao: "Nghỉ học có phép",
+        lyDo: ""
+      });
+
+      if (!gvcnGvInput.value.trim()) {
+        const tenGvcn = timGvcnTheoLop(hs.lop);
+        if (tenGvcn) gvcnGvInput.value = tenGvcn;
+      }
+
+      renderDanhSachHsGvcn();
+    }
+
+    function capNhatMucHsGvcn(idx, field, val) {
+      if (dsHsGvcnDaChon[idx]) {
+        dsHsGvcnDaChon[idx][field] = val;
+      }
+    }
+
+    function xoaMotHsGvcn(idx) {
+      dsHsGvcnDaChon.splice(idx, 1);
+      renderDanhSachHsGvcn();
+    }
+
+    function xoaTatCaHsGvcn() {
+      dsHsGvcnDaChon = [];
+      renderDanhSachHsGvcn();
+    }
+
+    function renderDanhSachHsGvcn() {
+      const container = document.getElementById("gvcnSelectedHsContainer");
+      const lblCount = document.getElementById("lblCountHsGvcn");
+      const btnClearAll = document.getElementById("btnClearAllHsGvcn");
+
+      lblCount.innerText = dsHsGvcnDaChon.length;
+      btnClearAll.style.display = dsHsGvcnDaChon.length > 0 ? "inline-block" : "none";
+
+      if (dsHsGvcnDaChon.length === 0) {
+        container.innerHTML = `<div style="text-align:center; padding:14px; background:#fff; border:1px dashed #cbd5e1; border-radius:8px; font-size:12px; color:#64748b;">Chưa chọn học sinh nào. Hãy gõ tên học sinh ở ô phía trên để thêm.</div>`;
+        return;
+      }
+
+      let html = "";
+      dsHsGvcnDaChon.forEach((hs, idx) => {
+        html += `
+          <div style="background:#fff; border:1px solid #bfdbfe; border-left:4px solid #2563eb; border-radius:8px; padding:8px 10px; box-shadow:0 2px 4px rgba(0,0,0,0.04);">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+              <div style="font-size:13px; font-weight:800; color:#1e3a8a;">
+                ${idx + 1}. ${hs.tenHocSinh} <span style="background:#dbeafe; color:#1e40af; padding:1px 6px; border-radius:5px; font-size:11.5px;">${hs.lop}</span>
+              </div>
+              <button type="button" onclick="xoaMotHsGvcn(${idx})" style="background:none; border:none; color:#dc2626; font-size:12px; font-weight:700; cursor:pointer;">✕ Xóa</button>
+            </div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <select class="form-control" style="flex:1.1; min-width:155px; font-size:12px; padding:6px; font-weight:700; background:#f8fafc;" onchange="capNhatMucHsGvcn(${idx}, 'loaiBaoCao', this.value)">
+                <option value="Nghỉ học có phép" ${hs.loaiBaoCao === 'Nghỉ học có phép' ? 'selected' : ''}>🟢 Nghỉ học có phép</option>
+                <option value="Nghỉ học không phép" ${hs.loaiBaoCao === 'Nghỉ học không phép' ? 'selected' : ''}>🔴 Nghỉ học không phép</option>
+                <option value="Đi học muộn có phép" ${hs.loaiBaoCao === 'Đi học muộn có phép' ? 'selected' : ''}>🟡 Đi học muộn có phép</option>
+              </select>
+              <input type="text" class="form-control" style="flex:1; min-width:130px; font-size:12px; padding:6px; background:#fff;" placeholder="Lý do (nếu có)..." value="${hs.lyDo}" oninput="capNhatMucHsGvcn(${idx}, 'lyDo', this.value)">
+            </div>
+          </div>
+        `;
+      });
+      container.innerHTML = html;
+    }
+
+    async function submitGvcnBaoCao(e) {
+      e.preventDefault();
+      if (dsHsGvcnDaChon.length === 0) {
+        alert("⚠️ Vui lòng tìm và chọn ít nhất 1 học sinh vào danh sách!");
+        gvcnHsInput.focus();
+        return;
+      }
+
+      const btn = document.getElementById("btnSubmitGvcn");
+      btn.disabled = true;
+      btn.innerText = `⏳ Đang gửi báo cáo (${dsHsGvcnDaChon.length} HS)...`;
+
+      const payload = {
+        passGvcn: document.getElementById("gvcnPass").value,
+        ngayBaoCao: document.getElementById("gvcnNgayBaoCao").value,
+        tenGvcn: document.getElementById("gvcnTenGv").value,
+        dsHocSinh: dsHsGvcnDaChon
+      };
+
+      try {
+        const res = await apiPost("guiBaoCaoGvcnNhieuHs", { payload });
+        btn.disabled = false;
+        btn.innerText = "📤 Gửi Báo Cáo Danh Sách Học Sinh";
+        if (res.success) {
+          alert(res.message);
+          xoaTatCaHsGvcn();
+        } else {
+          alert("❌ Lỗi: " + res.error);
+        }
+      } catch (err) {
+        btn.disabled = false;
+        btn.innerText = "📤 Gửi Báo Cáo Danh Sách Học Sinh";
+        alert("Lỗi kết nối: " + err.message);
+      }
+    }
+
     // ==================== XUẤT ẢNH & IN TKB ====================
     function xuatAnhTKB() {
       if (!currentTeacher) return;
@@ -1563,7 +1822,7 @@
     async function saveNewPassBchDoan() {
       const newPass = document.getElementById("txtNewPassBchDoan").value;
       const res = await apiPost("doiPassBchDoanTuAdmin", { tokenPassword: verifiedAdminPassword, newPass });
-      if (res.success) { alert(`✅ Đã đổi mật khẩu BCH Đoàn thành: ${res.newPass}`); serverPayload.passBchDoanHienTai = res.newPass; document.getElementById("lblCurrentPassBchDoan").innerText = res.newPass; document.getElementById("txtNewPassBchDoan").value = ""; }
+      if (res.success) { alert(`✅ Đã đổi mật khẩu BCH Đoàn & GVCN thành: ${res.newPass}`); serverPayload.passBchDoanHienTai = res.newPass; document.getElementById("lblCurrentPassBchDoan").innerText = res.newPass; document.getElementById("txtNewPassBchDoan").value = ""; }
       else alert("❌ " + res.error);
     }
 
@@ -1591,7 +1850,7 @@
     }
 
     function exportExcelNghiHop() { exportExcelReportGeneric("layDuLieuXuatExcelNghiHop", "BaoCaoNghiHop", "Bao_Cao_GV_Nghi_Hop", [18, 20, 14, 24, 28, 16, 35, 32], "lượt báo cáo"); }
-    function exportExcelCoDo() { exportExcelReportGeneric("layDuLieuXuatExcelCoDo", "BaoCaoNeNepCoDo", "Bao_Cao_Ne_Nep_Co_Do", [20, 14, 14, 24, 10, 14, 32, 22], "lượt vi phạm"); }
+    function exportExcelCoDo() { exportExcelReportGeneric("layDuLieuXuatExcelCoDo", "BaoCaoNeNepCoDo", "Bao_Cao_Ne_Nep_Co_Do", [20, 14, 14, 24, 10, 14, 32, 22, 18, 36], "lượt ghi nhận"); }
     function exportExcelDayThay() { exportExcelReportGeneric("layDuLieuXuatExcelDayThay", "BaoCaoDayThay", "Bao_Cao_Day_Thay", [18, 20, 14, 24, 24, 14, 10, 14, 14, 28, 22, 22, 26], "buổi dạy thay"); }
 
     function triggerUploadFile(type) { currentUploadType = type; const inp = document.getElementById("generalExcelInput"); inp.value = ""; inp.click(); }
