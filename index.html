@@ -70,7 +70,7 @@
 
     /* === THANH ĐIỀU HƯỚNG 13 TAB NỔI 3D === */
     .nav-tabs {
-      display: grid; grid-template-columns: repeat(2, 1fr);
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
       background: #cbd5e1;
       border-radius: 12px;
       padding: 6px;
@@ -79,6 +79,8 @@
       box-shadow: inset 0 2px 5px rgba(15, 23, 42, 0.14);
     }
     .nav-tab-btn {
+      width: 100%;
+      min-width: 0;
       padding: 10px 6px;
       background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
       border: 1px solid #cbd5e1;
@@ -991,9 +993,11 @@
           localStorage.setItem("PNL_INIT_CACHE", JSON.stringify(freshData));
           document.getElementById("syncStatusPill").innerText = "✅ Đã đồng bộ";
           setTimeout(() => { document.getElementById("syncStatusPill").style.display = "none"; }, 2500);
+        } else {
+          document.getElementById("syncStatusPill").innerText = "⚠️ Chưa có dữ liệu";
         }
       } catch (err) {
-        document.getElementById("syncStatusPill").innerText = "⚠️ Chế độ Offline";
+        document.getElementById("syncStatusPill").innerText = "⚠️ Lỗi kết nối API";
       }
     };
 
@@ -2320,7 +2324,7 @@
         XLSX.utils.book_append_sheet(wb, ws, sheetName);
         const fileName = `${filePrefix}_${getLocalTodayISO()}.xlsx`;
         XLSX.writeFile(wb, fileName);
-        preview.innerHTML = `✅ Đã xuất thành công: <b>${fileName}</b> (${res.rows.length - 1} ${unitLabel}).`;
+        preview.innerHTML = `✅ Đã xuất thành công: <b>${escapeHtml(fileName)}</b> (${res.rows.length - 1} ${unitLabel}).`;
       } catch (err) {
         preview.style.display = "none";
         alert("Lỗi kết nối: " + err.message);
