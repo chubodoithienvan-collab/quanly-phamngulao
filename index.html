@@ -6,53 +6,40 @@
   <title>Hệ Thống Quản Lý - THPT Phạm Ngũ Lão</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: linear-gradient(180deg, #eef2f6 0%, #e2e8f0 100%); color: #0f172a; padding: 8px; min-height: 100vh; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #eef2f6; color: #0f172a; padding: 8px; min-height: 100vh; }
     .container { width: 100%; max-width: 660px; margin: 0 auto; }
-    .header-card { position: relative; background: linear-gradient(135deg, #1e3a8a 0%, #172554 60%, #0f172a 100%); color: #fff; text-align: center; padding: 14px 10px 14px; border-radius: 12px; margin-bottom: 10px; border: 1px solid #3b82f6; border-bottom: 4px solid #d97706; box-shadow: 0 8px 20px -4px rgba(15, 23, 42, 0.35); }
-    .btn-admin-entry { position: absolute; top: 9px; right: 9px; background: linear-gradient(180deg, #334155 0%, #1e293b 100%); border: 1px solid #64748b; border-bottom: 3px solid #0f172a; color: #f8fafc; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 14px; cursor: pointer; }
-    .sync-status-pill { position: absolute; top: 9px; left: 9px; background: rgba(15, 23, 42, 0.55); border: 1px solid rgba(148, 163, 184, 0.4); color: #93c5fd; font-size: 10px; font-weight: 600; padding: 3px 8px; border-radius: 12px; }
-    .logo-3d-wrap { width: 56px; height: 56px; margin: 0 auto 6px auto; border-radius: 50%; background: linear-gradient(145deg, #ffffff, #e2e8f0); padding: 3px; border: 2px solid #fbbf24; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+    .header-card { position: relative; background: linear-gradient(135deg, #1e3a8a 0%, #172554 60%, #0f172a 100%); color: #fff; text-align: center; padding: 14px 10px; border-radius: 12px; margin-bottom: 10px; border: 1px solid #3b82f6; border-bottom: 4px solid #d97706; }
+    .btn-admin-entry { position: absolute; top: 9px; right: 9px; background: #334155; color: #fff; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 14px; cursor: pointer; border: none; }
+    .sync-status-pill { position: absolute; top: 9px; left: 9px; background: rgba(15, 23, 42, 0.55); color: #93c5fd; font-size: 10px; font-weight: 600; padding: 3px 8px; border-radius: 12px; cursor: pointer;}
+    .logo-3d-wrap { width: 56px; height: 56px; margin: 0 auto 6px auto; border-radius: 50%; background: #fff; padding: 3px; border: 2px solid #fbbf24; display: none; align-items: center; justify-content: center; overflow: hidden; }
     .logo-3d-wrap img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
-    .header-sub-top { font-size: 10.5px; text-transform: uppercase; color: #fcd34d; font-weight: 700; margin-bottom: 2px; }
+    .header-sub-top { font-size: 10.5px; text-transform: uppercase; color: #fcd34d; font-weight: 700; }
     .header-title { font-size: 16px; font-weight: 800; text-transform: uppercase; }
-    .header-year { font-size: 13px; font-weight: 700; color: #bfdbfe; margin-top: 2px; }
+    .header-year { font-size: 13px; font-weight: 700; color: #bfdbfe; }
     .nav-tabs { display: grid; grid-template-columns: repeat(2, 1fr); background: #cbd5e1; border-radius: 12px; padding: 6px; margin-bottom: 10px; gap: 7px; }
-    .nav-tab-btn { padding: 10px 6px; background: #fff; border: 1px solid #cbd5e1; border-bottom: 3.5px solid #94a3b8; font-size: 12.5px; font-weight: 700; color: #1e293b; border-radius: 9px; cursor: pointer; text-align: center; }
+    .nav-tab-btn { padding: 10px 6px; background: #fff; border: 1px solid #cbd5e1; border-bottom: 3.5px solid #94a3b8; font-size: 12.5px; font-weight: 700; border-radius: 9px; cursor: pointer; text-align: center; }
     .nav-tab-btn.active { background: #2563eb; color: #fff; border-bottom-color: #1e3a8a; }
-    .search-card { position: relative; background: #fff; border-radius: 10px; padding: 5px 10px; margin-bottom: 8px; border: 1px solid #cbd5e1; display: flex; align-items: center; }
-    .search-input { flex: 1; border: none; outline: none; font-size: 14px; padding: 6px 0; background: transparent; }
-    .autocomplete-list { position: absolute; top: 100%; left: 0; right: 0; background: #fff; border: 1px solid #cbd5e1; border-radius: 10px; margin-top: 4px; max-height: 230px; overflow-y: auto; z-index: 1000; display: none; }
-    .autocomplete-item { padding: 9px 12px; cursor: pointer; font-size: 13.5px; border-bottom: 1px solid #f1f5f9; }
-    .autocomplete-item:hover { background: #eff6ff; }
     .schedule-card { background: #fff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 10px; margin-bottom: 10px; }
-    .schedule-header-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; padding-bottom: 6px; border-bottom: 1.5px solid #e2e8f0; }
-    .schedule-title { font-size: 14px; font-weight: 800; color: #1e3a8a; text-transform: uppercase; }
-    .week-table { width: 100%; table-layout: auto; border-collapse: collapse; text-align: left; }
-    .week-table th { background: #1e3a8a; color: #fff; padding: 7px 6px; font-size: 12px; text-align: center; border: 1px solid #1e40af; }
-    .week-table td { border: 1px solid #cbd5e1; padding: 6px 7px; font-size: 12.5px; vertical-align: middle; }
-    .pdf-viewer-frame { width: 100%; height: 74vh; min-height: 480px; border: 1px solid #cbd5e1; border-radius: 8px; }
+    .schedule-title { font-size: 14px; font-weight: 800; color: #1e3a8a; text-transform: uppercase; margin-bottom: 8px; }
+    .week-table { width: 100%; border-collapse: collapse; }
+    .week-table th { background: #1e3a8a; color: #fff; padding: 7px; font-size: 12px; border: 1px solid #1e40af; }
+    .week-table td { border: 1px solid #cbd5e1; padding: 6px; font-size: 12.5px; }
     .modal-overlay { position: fixed; inset: 0; background: rgba(15,23,42,0.7); z-index: 2000; display: none; align-items: center; justify-content: center; padding: 12px; }
     .modal-content { background: #fff; width: 100%; max-width: 480px; border-radius: 14px; padding: 16px; max-height: 92vh; overflow-y: auto; }
     .form-group { margin-bottom: 10px; }
-    .form-group label { display: block; font-size: 12px; font-weight: 700; color: #334155; margin-bottom: 3px; }
-    .form-control { width: 100%; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 13.5px; outline: none; background: #f8fafc; }
-    .btn-submit { width: 100%; padding: 11px; background: linear-gradient(180deg, #10b981 0%, #059669 100%); border: none; border-bottom: 3.5px solid #047857; color: #fff; border-radius: 9px; font-weight: 800; cursor: pointer; }
-    .btn-cancel { padding: 11px; background: #f1f5f9; border: 1px solid #cbd5e1; border-bottom: 3.5px solid #94a3b8; color: #334155; border-radius: 9px; font-weight: 700; cursor: pointer; }
-    .card-daythay { background: #fff; border: 1px solid #a7f3d0; border-radius: 10px; padding: 14px; margin-bottom: 14px; }
-    .buoi-card { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 10px; margin-bottom: 8px; }
-    .bgh-approve-box { background: #fff; border: 1.5px solid #93c5fd; border-radius: 10px; padding: 12px; }
+    .form-group label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 3px; }
+    .form-control { width: 100%; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 13.5px; outline: none; }
+    .btn-submit { width: 100%; padding: 11px; background: #10b981; border: none; color: #fff; border-radius: 9px; font-weight: 800; cursor: pointer; }
+    .btn-cancel { padding: 11px; background: #f1f5f9; border: 1px solid #cbd5e1; color: #334155; border-radius: 9px; font-weight: 700; cursor: pointer; }
     .don-cho-item { background: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid #f59e0b; border-radius: 8px; padding: 10px; margin-bottom: 8px; }
-    .admin-upload-grid { display: grid; grid-template-columns: 1fr; gap: 8px; margin-top: 8px; }
-    .upload-card-box { background: #fff; border: 1px solid #86efac; border-bottom: 3.5px solid #22c55e; border-radius: 9px; padding: 10px; text-align: center; cursor: pointer; }
-    .pass-change-box { background: #fff7ed; border: 1px solid #fed7aa; padding: 12px; border-radius: 10px; margin-top: 14px; }
   </style>
 </head>
 <body>
   <div class="container">
     <div class="header-card">
-      <div id="syncStatusPill" class="sync-status-pill">⚡ Đang đồng bộ...</div>
+      <div id="syncStatusPill" class="sync-status-pill">⚡ Đang kết nối...</div>
       <button class="btn-admin-entry" onclick="openAdminModal()">🔐 Quản trị</button>
-      <div id="logoContainer" class="logo-3d-wrap" style="display:none;"><img id="schoolLogoImg" alt="Logo"></div>
+      <div id="logoContainer" class="logo-3d-wrap"><img id="schoolLogoImg" alt="Logo"></div>
       <div class="header-sub-top">Trường THPT Phạm Ngũ Lão</div>
       <div class="header-title">HỆ THỐNG QUẢN LÝ NỘI BỘ</div>
       <div class="header-year">NĂM HỌC 2026 - 2027</div>
@@ -61,217 +48,267 @@
     <div class="nav-tabs">
       <button class="nav-tab-btn active" onclick="switchTab('tkb')">📅 Tra Cứu TKB</button>
       <button class="nav-tab-btn" onclick="switchTab('lichtuan')">📆 Lịch Tuần</button>
-      <button class="nav-tab-btn" onclick="switchTab('lichthang')">🗓️ Lịch Tháng</button>
-      <button class="nav-tab-btn" onclick="switchTab('trucdtn')">🎖️ Trực ĐTN</button>
-      <button class="nav-tab-btn" onclick="switchTab('thidua')">🏆 Thi Đua</button>
       <button class="nav-tab-btn" onclick="switchTab('daythay')">📚 Duyệt Dạy Thay</button>
       <button class="nav-tab-btn" onclick="switchTab('danhba')">📞 Danh Bạ GV</button>
-      <button class="nav-tab-btn" onclick="switchTab('codo')">🚩 Trực Cờ Đỏ</button>
-      <button class="nav-tab-btn" onclick="switchTab('khnhatruong')">🏫 KH Nhà Trường</button>
-      <button class="nav-tab-btn" onclick="switchTab('khdoantn')">📋 KH Đoàn TN</button>
-      <button class="nav-tab-btn" onclick="switchTab('gvcn')">👩‍🏫 GVCN Báo Cáo</button>
-      <button class="nav-tab-btn" onclick="switchTab('thongke')">📊 Thống Kê Nề Nếp</button>
-      <button class="nav-tab-btn" onclick="switchTab('theodoidaythay')">📑 Bảng Dạy Thay</button>
-      <button class="nav-tab-btn" onclick="switchTab('theodoinghihip')">📋 Bảng Nghỉ Họp</button>
     </div>
 
-    <div id="tabTKB" class="tab-pane">
-      <div class="search-card">
-        <span style="margin-right:7px; color:#2563eb;">🔍</span>
-        <input type="text" id="teacherInput" class="search-input" placeholder="Gõ tên GV để tra cứu TKB..." autocomplete="off">
-        <div id="autocompleteList" class="autocomplete-list"></div>
-      </div>
-      <div id="contentArea"><div style="text-align:center; padding:35px; color:#64748b;">Nhập tên giáo viên để xem TKB.</div></div>
-    </div>
-
-    <div id="tabLichTuan" class="tab-pane" style="display:none;">
+    <div id="tabtkb" class="tab-pane">
       <div class="schedule-card">
-        <div class="schedule-header-bar"><div class="schedule-title">📆 Lịch Tuần</div><div id="lblLichTuanUpdated" style="font-size:11px; color:#1e40af;"></div></div>
-        <div id="lichTuanContentArea"></div>
+        <div class="schedule-title">Tra cứu TKB</div>
+        <div id="contentArea" style="color:#64748b; text-align:center; padding:20px;">Nhập tên giáo viên để xem TKB.</div>
       </div>
     </div>
 
-    <div id="tabLichThang" class="tab-pane" style="display:none;">
-      <div class="schedule-card">
-        <div class="schedule-header-bar"><div class="schedule-title">🗓️ Lịch Tháng</div><select id="selectLichThangHistory" class="form-control" style="width:auto; font-size:12px;" onchange="doiFilePdf('lichthang', this.value)"></select></div>
-        <div id="lichThangContentArea"></div>
-      </div>
+    <div id="tablichtuan" class="tab-pane" style="display:none;">
+      <div class="schedule-card"><div class="schedule-title">📆 Lịch Tuần</div><div id="lichTuanContentArea">Đang tải...</div></div>
     </div>
 
-    <div id="tabTrucDTN" class="tab-pane" style="display:none;">
-      <div class="schedule-card">
-        <div class="schedule-header-bar"><div class="schedule-title">🎖️ Trực ĐTN</div><div id="lblTrucDTNUpdated" style="font-size:11px; color:#1e40af;"></div></div>
-        <div id="trucDTNContentArea"></div>
-      </div>
-    </div>
-
-    <div id="tabThiDua" class="tab-pane" style="display:none;">
-      <div class="schedule-card">
-        <div class="schedule-header-bar"><div class="schedule-title">🏆 Thi Đua Chi Đoàn</div><select id="selectThiDuaHistory" class="form-control" style="width:auto; font-size:12px;" onchange="doiFilePdf('thidua', this.value)"></select></div>
-        <div id="thiDuaContentArea"></div>
-      </div>
-    </div>
-
-    <div id="tabDayThay" class="tab-pane" style="display:none;">
-      <div id="authBox" style="background:#eff6ff; border:1.5px solid #93c5fd; padding:10px 12px; border-radius:10px; margin-bottom:10px;">
+    <div id="tabdaythay" class="tab-pane" style="display:none;">
+      <div class="schedule-card" style="background:#eff6ff; border-color:#93c5fd;">
         <div id="authLoggedOut">
-          <label style="font-size:12px; font-weight:800; color:#1e3a8a; display:block; margin-bottom:4px;">👤 ĐĂNG NHẬP TÀI KHOẢN CÁ NHÂN</label>
-          <input type="text" id="authUser" list="authUserList" class="form-control" placeholder="Gõ mã GV hoặc tên..." autocomplete="off" onfocus="taiDanhSachTaiKhoan()" style="margin-bottom:6px;">
+          <label style="font-size:12px; font-weight:800; color:#1e3a8a;">👤 ĐĂNG NHẬP TÀI KHOẢN</label>
+          <input type="text" id="authUser" list="authUserList" class="form-control" placeholder="Gõ mã GV (vd: gv001)..." style="margin:6px 0;" onfocus="taiDanhSachTaiKhoan()">
           <datalist id="authUserList"></datalist>
           <div style="display:flex; gap:6px;">
-            <input type="password" id="authPass" class="form-control" placeholder="Mật khẩu" style="flex:1;" onkeydown="if(event.key==='Enter'){dangNhapUI();}">
-            <button type="button" id="btnDangNhap" onclick="dangNhapUI()" style="padding:6px 12px; background:#1e3a8a; color:#fff; border:none; border-radius:7px; font-weight:700;">Đăng nhập</button>
+            <input type="password" id="authPass" class="form-control" placeholder="Mật khẩu" style="flex:1;">
+            <button onclick="dangNhapUI()" class="btn-submit" style="width:auto; padding:0 15px;">Đăng nhập</button>
           </div>
         </div>
         <div id="authLoggedIn" style="display:none;">
-          <div style="font-size:12.5px; color:#1e3a8a;">✅ <b id="authName"></b> <span id="authRole" style="background:#dbeafe; border-radius:10px; padding:1px 8px; font-size:11px; font-weight:700;"></span></div>
-          <div style="display:flex; gap:6px; margin-top:6px;">
-            <button type="button" onclick="moFormDoiMatKhau(false)" style="flex:1; padding:6px; background:#f8fafc; border:1px solid #cbd5e1; border-radius:7px; font-size:12px; font-weight:700;">🔑 Đổi mật khẩu</button>
-            <button type="button" onclick="dangXuatUI()" style="flex:1; padding:6px; background:#fee2e2; color:#b91c1c; border:1px solid #fca5a5; border-radius:7px; font-size:12px; font-weight:700;">Đăng xuất</button>
-          </div>
+          <div style="font-size:13px; color:#1e3a8a; font-weight:700;">✅ <span id="authName"></span> (<span id="authRole"></span>)</div>
+          <button onclick="dangXuatUI()" class="btn-cancel" style="margin-top:8px; width:100%;">Đăng xuất</button>
         </div>
       </div>
 
-      <div id="legacyPassBox" style="background:#fef2f2; border:1.5px solid #f87171; padding:10px 12px; border-radius:10px; margin-bottom:10px;">
-        <label style="font-size:12px; font-weight:800; color:#b91c1c; display:block; margin-bottom:4px;">🔑 HOẶC DÙNG MẬT KHẨU CHUNG TỔ TRƯỞNG / TỔ PHÓ:</label>
-        <input type="password" id="passChungToTruong" class="form-control" style="background:#fff;" placeholder="Nhập 1 lần dùng chung cho cả Dạy thay & Nghỉ họp...">
-      </div>
-
-      <div class="card-daythay">
-        <div style="font-size:14px; font-weight:800; color:#047857; margin-bottom:4px; text-align:center;">📝 Báo Cáo Dạy Thay</div>
-        <form id="dayThayForm" onsubmit="submitDayThay(event)">
-          <div class="form-group"><label>Giáo viên nhờ dạy (nghỉ):</label><input type="text" id="mGvNho" class="form-control" required></div>
-          <div class="form-group"><label>Giáo viên nhận dạy thay:</label><input type="text" id="mGvThay" class="form-control" required></div>
-          <div id="buoiContainer"></div>
-          <button type="button" class="btn-submit" style="background:#3b82f6; margin-bottom:10px;" onclick="themBuoiDayThay()">+ Thêm buổi dạy thay</button>
-          <div class="form-group"><label>Lý do:</label><textarea id="mLyDo" class="form-control" rows="2" required></textarea></div>
-          <button type="submit" id="btnSubmitForm" class="btn-submit">📤 Gửi Ban Giám Hiệu Duyệt</button>
+      <div class="schedule-card">
+        <div class="schedule-title">📝 Gửi Đơn Dạy Thay</div>
+        <form onsubmit="submitDayThay(event)">
+          <div class="form-group"><label>GV nhờ dạy:</label><input type="text" id="mGvNho" class="form-control" required></div>
+          <div class="form-group"><label>GV dạy thay:</label><input type="text" id="mGvThay" class="form-control" required></div>
+          <div class="form-group"><label>Lý do:</label><input type="text" id="mLyDo" class="form-control" required></div>
+          <button type="submit" id="btnSubmitForm" class="btn-submit">Gửi Duyệt</button>
         </form>
       </div>
 
-      <div class="card-daythay" style="border-color:#fcd34d; background:#fffbeb;">
-        <div style="font-size:14px; font-weight:800; color:#b45309; margin-bottom:4px; text-align:center;">📋 Báo Cáo Nghỉ Họp</div>
-        <form id="nghiHopForm" onsubmit="submitNghiHop(event)">
-          <div style="display:flex; gap:6px;">
-            <div class="form-group" style="flex:1;"><label>Ngày họp:</label><input type="date" id="nhNgayHop" class="form-control" required></div>
-            <div class="form-group" style="flex:1;"><label>Hình thức:</label><select id="nhHinhThuc" class="form-control" required><option value="Có phép">Có phép</option><option value="Không phép">Không phép</option></select></div>
-          </div>
-          <div class="form-group"><label>Giáo viên nghỉ họp:</label><input type="text" id="nhGvNghi" class="form-control" required></div>
-          <div class="form-group"><label>Tổ chuyên môn:</label><input type="text" id="nhToMon" class="form-control" required></div>
-          <div class="form-group"><label>Lý do:</label><textarea id="nhLyDo" class="form-control" rows="2"></textarea></div>
-          <button type="submit" id="btnSubmitNghiHop" class="btn-submit" style="background:#f59e0b;">📩 Gửi Báo Cáo</button>
-        </form>
-      </div>
-
-      <div class="bgh-approve-box">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-          <div style="font-size:13px; font-weight:800; color:#1e3a8a;">🛡️ BGH DUYỆT DẠY THAY</div>
-          <button type="button" onclick="taiTabDayThay(true)" style="padding:4px 8px; font-size:11px;">🔄 Làm mới</button>
-        </div>
-        <div id="legacyDuyetBox" style="display:flex; gap:6px; margin-bottom:10px;">
-          <input type="password" id="txtPassDuyetBGH" class="form-control" style="flex:1;" placeholder="Mật khẩu duyệt...">
-        </div>
-        <div id="bulkActionBar" style="display:none; background:#eff6ff; border:1.5px solid #93c5fd; border-radius:8px; padding:8px; margin-bottom:8px;">
-          <label style="font-size:12.5px; font-weight:800; color:#1e3a8a;"><input type="checkbox" id="chonTatCa" onchange="toggleChonTatCa(this.checked)"> Chọn tất cả (<span id="soDonDaChon">0</span>)</label>
-          <input type="text" id="bulkGhiChu" class="form-control" placeholder="Ghi chú duyệt..." style="margin:6px 0;">
-          <div style="display:flex; gap:6px;">
-            <button type="button" onclick="duyetHangLoat('approve')" class="btn-submit" style="background:#10b981;">✅ Duyệt</button>
-            <button type="button" onclick="duyetHangLoat('reject')" class="btn-submit" style="background:#ef4444;">❌ Từ chối</button>
-          </div>
-        </div>
-        <div id="dsDonChoDuyetList"></div>
+      <div class="schedule-card" style="border-color:#93c5fd;">
+        <div class="schedule-title">🛡️ BGH DUYỆT ĐƠN</div>
+        <div id="dsDonChoDuyetList">Đang tải danh sách...</div>
       </div>
     </div>
 
-    <div id="tabDanhBa" class="tab-pane" style="display:none;"><div class="search-card"><input type="text" id="dbSearchInput" class="search-input" placeholder="Tìm tên, môn..." oninput="debouncedFilterDanhBa()"></div><div id="danhBaListArea"></div></div>
-    <div id="tabCoDo" class="tab-pane" style="display:none;"><div class="schedule-card"><div id="warningDuplicate" style="color:red; display:none;"></div><form id="coDoForm" onsubmit="submitCoDo(event)"><input type="password" id="cdPass" class="form-control" placeholder="Mật khẩu cờ đỏ" required style="margin-bottom:8px;"><input type="text" id="cdTenHs" class="form-control" placeholder="Tên HS" required style="margin-bottom:8px;"><input type="text" id="cdLop" class="form-control" placeholder="Lớp" required style="margin-bottom:8px;"><input type="text" id="cdNguoiTruc" class="form-control" placeholder="Người trực" required style="margin-bottom:8px;"><textarea id="cdLoiKhac" class="form-control" placeholder="Lỗi vi phạm" required style="margin-bottom:8px;"></textarea><button type="submit" class="btn-submit" style="background:#dc2626;">Ghi nhận</button></form></div></div>
-    <div id="tabKhNhaTruong" class="tab-pane" style="display:none;"><div class="schedule-card"><div class="schedule-title">🏫 Kế Hoạch Nhà Trường</div><div id="khNhaTruongContentArea"></div></div></div>
-    <div id="tabKhDoanTn" class="tab-pane" style="display:none;"><div class="schedule-card"><div class="schedule-title">📋 Kế Hoạch Đoàn TN</div><div id="khDoanTnContentArea"></div></div></div>
-    <div id="tabGvcn" class="tab-pane" style="display:none;"><div class="schedule-card">Chức năng đang phát triển</div></div>
-    <div id="tabThongKe" class="tab-pane" style="display:none;"><div class="schedule-card">Chức năng đang phát triển</div></div>
-    <div id="tabTheoDoiDayThay" class="tab-pane" style="display:none;"><div class="schedule-card"><div class="schedule-title">📑 Bảng Dạy Thay</div><div id="dtTableContainer">Đang phát triển</div></div></div>
-    <div id="tabTheoDoiNghiHop" class="tab-pane" style="display:none;"><div class="schedule-card"><div class="schedule-title">📋 Bảng Nghỉ Họp</div><div id="nhTableContainer">Đang phát triển</div></div></div>
+    <div id="tabdanhba" class="tab-pane" style="display:none;">
+      <div class="schedule-card"><div class="schedule-title">📞 Danh Bạ</div><div id="danhBaListArea">Đang tải...</div></div>
+    </div>
   </div>
 
   <div id="adminModal" class="modal-overlay">
     <div class="modal-content">
-      <div style="font-size:16px; font-weight:800; text-align:center; margin-bottom:12px;">Quản Trị Hệ Thống</div>
+      <h3 style="text-align:center; margin-bottom:12px;">Quản Trị</h3>
       <div id="adminLoginSection">
         <input type="password" id="adminPasswordInput" class="form-control" placeholder="Mật khẩu Admin..." style="margin-bottom:10px;">
-        <div style="display:flex; gap:8px;"><button class="btn-submit" onclick="submitAdminLogin()">Đăng nhập</button><button class="btn-cancel" onclick="closeAdminModal()">Đóng</button></div>
+        <div style="display:flex; gap:8px;"><button onclick="submitAdminLogin()" class="btn-submit">Đăng nhập</button><button onclick="closeAdminModal()" class="btn-cancel">Đóng</button></div>
       </div>
       <div id="adminPanelSection" style="display:none;">
-        <div class="admin-upload-grid">
-          <div class="upload-card-box" onclick="alert('Chức năng cập nhật Excel')">📅 Cập nhật TKB</div>
-          <div class="upload-card-box" onclick="alert('Chức năng cập nhật Excel')">🎓 Cập nhật Học Sinh</div>
-          <div class="upload-card-box" onclick="alert('Chức năng cập nhật Excel')">📞 Cập nhật Danh Bạ</div>
+        <div class="form-group">
+          <label>Reset mật khẩu GV:</label>
+          <select id="selResetMaGV" class="form-control" style="margin-bottom:6px;"><option value="">-- Chọn GV --</option></select>
+          <button onclick="resetMatKhauGv()" class="btn-submit" style="background:#dc2626;">Reset</button>
+          <div id="ketQuaResetMk" style="display:none; margin-top:8px; font-size:12.5px;"></div>
         </div>
-        
-        <div class="pass-change-box" style="background:#fef2f2; border-color:#fecaca; margin-top:10px;">
-          <div style="font-size:13px; font-weight:800; color:#991b1b; margin-bottom:6px;">🔑 RESET MẬT KHẨU GIÁO VIÊN</div>
-          <div style="display:flex; gap:6px;">
-            <select id="selResetMaGV" class="form-control" style="flex:2;"><option value="">-- Chọn GV --</option></select>
-            <button type="button" class="btn-submit" style="flex:1; background:#dc2626; padding:8px;" onclick="resetMatKhauGv()">Reset</button>
-          </div>
-          <div id="ketQuaResetMk" style="display:none; margin-top:8px; padding:8px; background:#fff; border:1px solid #fecaca; font-size:12.5px;"></div>
-        </div>
-
-        <div style="display:flex; gap:8px; margin-top:15px;">
-          <button class="btn-cancel" style="flex:1; background:#fee2e2; color:#991b1b;" onclick="logoutAdmin()">Đăng xuất</button>
-          <button class="btn-cancel" style="flex:1;" onclick="closeAdminModal()">Đóng</button>
-        </div>
+        <button onclick="closeAdminModal()" class="btn-cancel" style="width:100%;">Đóng</button>
       </div>
-    </div>
-  </div>
-
-  <div id="pwdModal" style="display:none; position:fixed; inset:0; background:rgba(15,23,42,0.6); z-index:9999; align-items:center; justify-content:center; padding:16px;">
-    <div style="background:#fff; border-radius:12px; padding:16px; width:100%; max-width:340px;">
-      <div style="font-weight:800; margin-bottom:8px;">🔑 Đổi mật khẩu</div>
-      <input type="password" id="pwdCu" class="form-control" placeholder="Mật khẩu cũ" style="margin-bottom:6px;">
-      <input type="password" id="pwdMoi" class="form-control" placeholder="Mật khẩu mới" style="margin-bottom:6px;">
-      <input type="password" id="pwdMoi2" class="form-control" placeholder="Nhập lại MK mới" style="margin-bottom:10px;">
-      <div style="display:flex; gap:6px;"><button class="btn-submit" onclick="luuMatKhauMoi()">Lưu</button><button class="btn-cancel" onclick="dongFormDoiMatKhau()">Để sau</button></div>
     </div>
   </div>
 
   <script>
     const GAS_API_URL = "https://script.google.com/macros/s/AKfycbz1CqJCMTzE12FypQyzrwWImfVThxNS6kGmUyTWrR8--0Ldv9xYttqCPPd3S6yCd9B6Rg/exec";
-    const AUTH_KEY = "PNL_AUTH_V1";
-    let authSession = null;
-    try { authSession = JSON.parse(sessionStorage.getItem(AUTH_KEY) || "null"); } catch (e) {}
-    let dsTaiKhoan = [], donDaChon = new Set(), dsDonChoDuyet = null, verifiedAdminPassword = "";
-    let listDiv, dbDanhBa = null, buoiCount = 0;
+    let authSession = null, dsTaiKhoan = [], verifiedAdminPassword = "";
 
-    function escapeHtml(str) { return String(str ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
     function getAuthToken() { return authSession && authSession.token ? authSession.token : ""; }
-    function newRequestId() { return (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : "R_" + Date.now(); }
 
-    async function fetchJsonWithTimeout(url, options = {}, timeoutMs = 25000) {
-      const controller = new AbortController(); const timer = setTimeout(() => controller.abort(), timeoutMs);
+    async function apiGet(fn) {
+      const res = await fetch(GAS_API_URL + "?fn=" + fn);
+      return await res.json();
+    }
+
+    async function apiPost(fn, data) {
+      const payload = Object.assign({ fn: fn }, data);
+      if (getAuthToken()) payload.token = getAuthToken();
+      const res = await fetch(GAS_API_URL, { method: "POST", body: JSON.stringify(payload) });
+      return await res.json();
+    }
+
+    window.onload = async function() {
+      const pill = document.getElementById("syncStatusPill");
       try {
-        const res = await fetch(url, { ...options, signal: controller.signal });
-        if (!res.ok) throw new Error(`Lỗi HTTP ${res.status}`);
-        return await res.json();
-      } catch (err) { throw err; } finally { clearTimeout(timer); }
-    }
-    async function apiGet(fnName, paramsObj = {}) {
-      const params = new URLSearchParams({ fn: fnName, _t: Date.now() });
-      for (const [k, v] of Object.entries(paramsObj)) params.append(k, String(v));
-      return await fetchJsonWithTimeout(`${GAS_API_URL}?${params.toString()}`);
-    }
-    async function apiPost(fnName, dataObj) {
-      const payload = Object.assign({ fn: fnName }, dataObj);
-      const tk = getAuthToken();
-      if (tk) payload.token = tk;
-      const res = await fetchJsonWithTimeout(GAS_API_URL, { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify(payload) });
-      if (res.hetPhien) { luuPhien(null); alert("Phiên hết hạn, vui lòng đăng nhập lại."); }
-      if (res.canDoiMK) moFormDoiMatKhau(true);
-      return res;
+        const data = await apiGet("init");
+        if (data && data.success) {
+          if (data.logoBase64) {
+            document.getElementById("schoolLogoImg").src = data.logoBase64;
+            document.getElementById("logoContainer").style.display = "flex";
+          }
+          pill.innerText = "✅ Đã đồng bộ";
+          pill.style.color = "#86efac";
+          setTimeout(() => { pill.style.display = "none"; }, 3000);
+        } else {
+          pill.innerText = "⚠️ Lỗi dữ liệu";
+        }
+      } catch (e) {
+        pill.innerText = "❌ Lỗi kết nối API";
+        pill.style.color = "#fca5a5";
+      }
+    };
+
+    function switchTab(tab) {
+      document.querySelectorAll('.nav-tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-pane').forEach(p => p.style.display = 'none');
+      
+      const btn = Array.from(document.querySelectorAll('.nav-tab-btn')).find(b => b.getAttribute('onclick').includes("'" + tab + "'"));
+      if (btn) btn.classList.add('active');
+      
+      const pane = document.getElementById('tab' + tab);
+      if (pane) pane.style.display = 'block';
+
+      if (tab === 'daythay') taiTabDayThay();
+      if (tab === 'lichtuan') taiTabLichTuan();
+      if (tab === 'danhba') taiTabDanhBa();
     }
 
-    function luuPhien(sess) {
-      authSession = sess;
-      if (sess) sessionStorage.setItem(AUTH_KEY, JSON.stringify(sess)); else sessionStorage.removeItem(AUTH_KEY);
-      capNhatGiaoDienDangNhap();
+    async function taiTabLichTuan() {
+      const area = document.getElementById("lichTuanContentArea");
+      area.innerHTML = "⏳ Đang tải...";
+      try {
+        const res = await apiGet("lichtuan");
+        let html = `<table class="week-table"><tbody>`;
+        (res.rows || []).forEach(row => {
+          html += `<tr>` + row.map(c => `<td>${c}</td>`).join("") + `</tr>`;
+        });
+        html += `</tbody></table>`;
+        area.innerHTML = html;
+      } catch (e) { area.innerHTML = "❌ Lỗi tải lịch tuần"; }
     }
-    function capNhatGiaoDienDangNhap
+
+    async function taiTabDanhBa() {
+      const area = document.getElementById("danhBaListArea");
+      area.innerHTML = "⏳ Đang tải...";
+      try {
+        const res = await apiGet("danhba");
+        let html = "";
+        (res || []).forEach(gv => {
+          html += `<div style="padding:8px; border-bottom:1px solid #cbd5e1;"><b>${gv.hoTen}</b> - ${gv.mon} <br><span style="color:#64748b;">${gv.sdt || 'Chưa có SĐT'}</span></div>`;
+        });
+        area.innerHTML = html || "Chưa có dữ liệu.";
+      } catch (e) { area.innerHTML = "❌ Lỗi tải danh bạ"; }
+    }
+
+    async function taiTabDayThay() {
+      const wrap = document.getElementById("dsDonChoDuyetList");
+      wrap.innerHTML = "⏳ Đang tải...";
+      try {
+        const res = await apiGet("daythay");
+        let html = "";
+        (res.donChoDuyet || []).forEach(d => {
+          html += `<div class="don-cho-item"><div><b>${d.gvThay}</b> thay <b style="color:red">${d.gvNho}</b></div><div style="font-size:11px;">Mã: ${d.maDonGoc} - ${d.tongTiet} tiết</div></div>`;
+        });
+        wrap.innerHTML = html || "Không có đơn chờ duyệt.";
+      } catch (e) { wrap.innerHTML = "❌ Lỗi tải đơn"; }
+    }
+
+    async function taiDanhSachTaiKhoan() {
+      if (dsTaiKhoan.length) return;
+      try {
+        const res = await apiGet("dsTaiKhoan");
+        dsTaiKhoan = res.taiKhoan || [];
+        const dl = document.getElementById("authUserList");
+        dl.innerHTML = "";
+        dsTaiKhoan.forEach(a => { 
+          const o = document.createElement("option"); 
+          o.value = a.maGV; 
+          o.textContent = a.hoTen; 
+          dl.appendChild(o); 
+        });
+      } catch (e) {}
+    }
+
+    async function dangNhapUI() {
+      const maGV = document.getElementById("authUser").value.trim();
+      const mk = document.getElementById("authPass").value;
+      if (!maGV || !mk) { alert("Nhập mã GV và mật khẩu!"); return; }
+      try {
+        const res = await apiPost("dangNhap", { maGV: maGV, matKhau: mk });
+        if (res.success) {
+          authSession = { token: res.token, hoTen: res.hoTen, vaiTro: res.vaiTro };
+          document.getElementById("authLoggedOut").style.display = "none";
+          document.getElementById("authLoggedIn").style.display = "block";
+          document.getElementById("authName").innerText = res.hoTen;
+          document.getElementById("authRole").innerText = res.vaiTro;
+          alert("✅ Đăng nhập thành công!");
+        } else { alert("❌ " + res.error); }
+      } catch (e) { alert("Lỗi: " + e.message); }
+    }
+
+    function dangXuatUI() {
+      authSession = null;
+      document.getElementById("authLoggedOut").style.display = "block";
+      document.getElementById("authLoggedIn").style.display = "none";
+    }
+
+    async function submitDayThay(e) {
+      e.preventDefault();
+      const btn = document.getElementById("btnSubmitForm"); btn.disabled = true;
+      try {
+        const res = await apiPost("guiBaoCaoDayThay", { 
+          payload: { 
+            gvNho: document.getElementById("mGvNho").value, 
+            gvThay: document.getElementById("mGvThay").value, 
+            lyDo: document.getElementById("mLyDo").value, 
+            requestId: Date.now().toString() 
+          } 
+        });
+        if (res.success) alert("Gửi thành công!");
+        else alert("Lỗi: " + res.error);
+      } catch (err) { alert("Lỗi kết nối!"); }
+      btn.disabled = false;
+    }
+
+    function openAdminModal() { document.getElementById("adminModal").style.display = "flex"; setTimeout(taiDanhSachChoReset, 300); }
+    function closeAdminModal() { document.getElementById("adminModal").style.display = "none"; }
+    
+    async function submitAdminLogin() {
+      const pass = document.getElementById("adminPasswordInput").value.trim();
+      try {
+        const res = await apiPost("kiemTraMatKhau", { loai: "admin", matKhau: pass });
+        if (res.success) { 
+          verifiedAdminPassword = pass; 
+          document.getElementById("adminLoginSection").style.display = "none"; 
+          document.getElementById("adminPanelSection").style.display = "block"; 
+        } else alert("Sai mật khẩu!");
+      } catch (e) { alert("Lỗi mạng!"); }
+    }
+
+    async function taiDanhSachChoReset() {
+      const sel = document.getElementById("selResetMaGV");
+      if (!dsTaiKhoan.length) await taiDanhSachTaiKhoan();
+      sel.innerHTML = '<option value="">-- Chọn GV --</option>';
+      dsTaiKhoan.forEach(a => { 
+        const o = document.createElement("option"); 
+        o.value = a.maGV; 
+        o.textContent = a.hoTen; 
+        sel.appendChild(o); 
+      });
+    }
+
+    async function resetMatKhauGv() {
+      const maGV = document.getElementById("selResetMaGV").value;
+      if (!maGV) { alert("Chọn GV!"); return; }
+      try {
+        const res = await apiPost("adminResetMatKhau", { tokenPassword: verifiedAdminPassword, maGV: maGV });
+        const box = document.getElementById("ketQuaResetMk");
+        box.style.display = "block";
+        if (res.success) box.innerHTML = `<span style="color:green">✅ Đã reset: <b>${res.matKhauMoi}</b></span>`;
+        else box.innerHTML = `<span style="color:red">❌ ${res.error}</span>`;
+      } catch (e) { alert("Lỗi mạng!"); }
+    }
+  </script>
+</body>
+</html>
