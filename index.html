@@ -914,14 +914,38 @@
       }
     }
 
-    async function apiGet(fnName, paramsObj = {}) {
+    async function apiGet(fnName, paramsObj = {}, timeoutMs = 25000) {
       const params = new URLSearchParams({ fn: fnName, _t: Date.now() });
       for (const [k, v] of Object.entries(paramsObj)) {
         if (v !== undefined && v !== null && v !== "") {
           params.append(k, String(v));
         }
       }
-      return await fetchJsonWithTimeout(`${GAS_API_URL}?${params.toString()}`);
+      return await fetchJsonWithTimeout(`${GAS_API_URL}?${params.toString()}`, {}, timeoutMs);
+    }
+
+    async function retrySyncInit() {
+      const pill = document.getElementById("syncStatusPill");
+      if (pill) pill.innerText = "🔄 Đang đồng bộ lại...";
+      try {
+        const freshData = await apiGet("init", {}, 30000);
+        if (freshData && Array.isArray(freshData.danhSach)) {
+          applyInitialData(freshData);
+          safeSaveInitCache(freshData);
+          if (pill) {
+            pill.innerText = "✅ Đã đồng bộ";
+            setTimeout(() => { pill.style.display = "none"; }, 2500);
+          }
+        } else {
+          throw new Error((freshData && freshData.error) || "Dữ liệu khởi động không hợp lệ");
+        }
+      } catch (err) {
+        if (pill) {
+          pill.title = err.message;
+          pill.innerHTML = `⚠️ Lỗi kết nối <span style="text-decoration:underline; cursor:pointer; color:#fcd34d;" onclick="retrySyncInit()">Thử lại</span>`;
+        }
+        alert("❌ Không thể đồng bộ với Google Apps Script: " + err.message);
+      }
     }
 
     async function apiPost(fnName, dataObj) {
@@ -972,18 +996,32 @@
         }
       } catch (e) {}
 
-      // 2. Đồng bộ ngầm dữ liệu mới nhất từ Google Apps Script
-      try {
-        const freshData = await apiGet("init");
-        if (freshData && freshData.danhSach) {
-          applyInitialData(freshData);
-          safeSaveInitCache(freshData);
-          const pill = document.getElementById("syncStatusPill");
-          pill.innerText = "✅ Đã đồng bộ";
-          setTimeout(() => { pill.style.display = "none"; }, 2500);
+      // 2. Đồng bộ ngầm dữ liệu mới nhất từ Google Apps Script (có tự động thử lại nếu gặp cold-start / mạng chậm)
+      const pill = document.getElementById("syncStatusPill");
+      let synced = false;
+      for (let attempt = 1; attempt <= 2; attempt++) {
+        try {
+          if (attempt > 1 && pill) pill.innerText = "🔄 Đang thử lại...";
+          const freshData = await apiGet("init", {}, attempt === 1 ? 25000 : 30000);
+          if (freshData && freshData.success !== false && Array.isArray(freshData.danhSach)) {
+            applyInitialData(freshData);
+            safeSaveInitCache(freshData);
+            if (pill) {
+              pill.innerText = "✅ Đã đồng bộ";
+              setTimeout(() => { pill.style.display = "none"; }, 2500);
+            }
+            synced = true;
+            break;
+          } else if (freshData && freshData.error) {
+            throw new Error(freshData.error);
+          }
+        } catch (err) {
+          console.warn(`Lỗi đồng bộ init (lần ${attempt}):`, err.message);
+          if (attempt === 2 && pill) {
+            pill.title = err.message || "Lỗi kết nối API";
+            pill.innerHTML = `⚠️ Lỗi kết nối <span style="text-decoration:underline; cursor:pointer; color:#fcd34d;" onclick="retrySyncInit()">Thử lại</span>`;
+          }
         }
-      } catch (err) {
-        document.getElementById("syncStatusPill").innerText = "⚠️ Chế độ Offline";
       }
     };
 
@@ -2104,9 +2142,11 @@
       try {
         const res = await apiPost("duyetDayThayTrenApp", { maDonGoc, hanhDong, nguoiDuyet, passDuyet });
         if (res.success) {
-          alert(res.message);
+          alert(res.message || "✅ Đã cập nhật trạng thái đơn dạy thay!");
           dsDonChoDuyet = res.updatedTabData ? res.updatedTabData.donChoDuyet : [];
-        } else { alert("❌ " + res.error); }
+        } else {
+          alert("❌ " + (res.error || res.message || "Không thể xử lý đơn dạy thay (kiểm tra lại mật khẩu hoặc phiên bản Backend GAS)."));
+        }
       } catch (err) {
         alert("Lỗi kết nối: " + err.message);
       }
