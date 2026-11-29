@@ -298,9 +298,28 @@
 
     <!-- TAB 6: TỔ TRƯỞNG / TỔ PHÓ CM -->
     <div id="tabDayThay" class="tab-pane" style="display:none;">
-      <div style="background:#fef2f2; border:1.5px solid #f87171; padding:10px 12px; border-radius:10px; margin-bottom:10px; box-shadow: 0 2px 6px rgba(185, 28, 28, 0.08);">
+      <div id="authBox" style="background:#eff6ff; border:1.5px solid #93c5fd; padding:10px 12px; border-radius:10px; margin-bottom:10px;">
+        <div id="authLoggedOut">
+          <label style="font-size:12px; font-weight:800; color:#1e3a8a; display:block; margin-bottom:4px;">👤 ĐĂNG NHẬP TÀI KHOẢN CÁ NHÂN</label>
+          <input type="text" id="authUser" list="authUserList" class="form-control" placeholder="Gõ tên của bạn..." autocomplete="off" onfocus="taiDanhSachTaiKhoan()" style="margin-bottom:6px;">
+          <datalist id="authUserList"></datalist>
+          <div style="display:flex; gap:6px;">
+            <input type="password" id="authPass" class="form-control" placeholder="Mật khẩu" style="flex:1;" onkeydown="if(event.key==='Enter'){dangNhapUI();}">
+            <button type="button" id="btnDangNhap" onclick="dangNhapUI()" style="padding:6px 12px; background:#1e3a8a; color:#fff; border:none; border-bottom:2.5px solid #172554; border-radius:7px; font-size:12.5px; font-weight:700; cursor:pointer;">Đăng nhập</button>
+          </div>
+        </div>
+        <div id="authLoggedIn" style="display:none;">
+          <div style="font-size:12.5px; color:#1e3a8a;">✅ <b id="authName"></b> <span id="authRole" style="background:#dbeafe; border-radius:10px; padding:1px 8px; font-size:11px; font-weight:700;"></span></div>
+          <div style="display:flex; gap:6px; margin-top:6px;">
+            <button type="button" onclick="moFormDoiMatKhau(false)" style="flex:1; padding:6px; background:#f8fafc; border:1px solid #cbd5e1; border-radius:7px; font-size:12px; font-weight:700; cursor:pointer;">🔑 Đổi mật khẩu</button>
+            <button type="button" onclick="dangXuatUI()" style="flex:1; padding:6px; background:#fee2e2; color:#b91c1c; border:1px solid #fca5a5; border-radius:7px; font-size:12px; font-weight:700; cursor:pointer;">Đăng xuất</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="legacyPassBox" style="background:#fef2f2; border:1.5px solid #f87171; padding:10px 12px; border-radius:10px; margin-bottom:10px; box-shadow: 0 2px 6px rgba(185, 28, 28, 0.08);">
         <label style="font-size:12px; font-weight:800; color:#b91c1c; display:block; margin-bottom:4px;">
-          🔑 MẬT KHẨU TỔ TRƯỞNG / TỔ PHÓ CHUYÊN MÔN (*):
+          🔑 HOẶC DÙNG MẬT KHẨU CHUNG TỔ TRƯỞNG / TỔ PHÓ (tạm thời):
         </label>
         <input type="password" id="passChungToTruong" class="form-control" style="background:#fff; border-color:#fca5a5;" placeholder="Nhập 1 lần dùng chung cho cả Dạy thay & Nghỉ họp...">
       </div>
@@ -422,7 +441,7 @@
           <button type="button" onclick="taiTabDayThay(true)" style="padding:4px 8px; font-size:11px; border-radius:6px; border:1px solid #cbd5e1; background:#f8fafc; cursor:pointer;">🔄 Làm mới</button>
         </div>
 
-        <div style="display:flex; gap:6px; margin-bottom:10px; flex-wrap:wrap;">
+        <div id="legacyDuyetBox" style="display:flex; gap:6px; margin-bottom:10px; flex-wrap:wrap;">
           <select id="selNguoiDuyetBGH" class="form-control" style="flex:1.2; font-size:12.5px; padding:6px;">
             <option value="Thầy Bùi Văn Hiền">Thầy Bùi Văn Hiền (HT)</option>
             <option value="Thầy Bùi Văn Sơn">Thầy Bùi Văn Sơn (PHT)</option>
@@ -786,6 +805,19 @@
     </div>
   </div>
 
+  <div id="pwdModal" style="display:none; position:fixed; inset:0; background:rgba(15,23,42,0.6); z-index:9999; align-items:center; justify-content:center; padding:16px;">
+    <div style="background:#fff; border-radius:12px; padding:16px; width:100%; max-width:340px;">
+      <div id="pwdModalTitle" style="font-weight:800; color:#1e3a8a; margin-bottom:8px;">🔑 Đổi mật khẩu</div>
+      <input type="password" id="pwdCu" class="form-control" placeholder="Mật khẩu hiện tại" style="margin-bottom:6px;">
+      <input type="password" id="pwdMoi" class="form-control" placeholder="Mật khẩu mới (từ 6 ký tự)" style="margin-bottom:6px;">
+      <input type="password" id="pwdMoi2" class="form-control" placeholder="Nhập lại mật khẩu mới" style="margin-bottom:10px;">
+      <div style="display:flex; gap:6px;">
+        <button type="button" onclick="luuMatKhauMoi()" style="flex:1; padding:8px; background:#059669; color:#fff; border:none; border-radius:7px; font-weight:700; cursor:pointer;">Lưu</button>
+        <button type="button" onclick="dongFormDoiMatKhau()" style="flex:1; padding:8px; background:#f1f5f9; border:1px solid #cbd5e1; border-radius:7px; font-weight:700; cursor:pointer;">Để sau</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     // ==================== CẤU HÌNH KẾT NỐI API GOOGLE APPS SCRIPT ====================
     const GAS_API_URL = "https://script.google.com/macros/s/AKfycbz1CqJCMTzE12FypQyzrwWImfVThxNS6kGmUyTWrR8--0Ldv9xYttqCPPd3S6yCd9B6Rg/exec";
@@ -895,6 +927,99 @@
     const OFFLINE_QUEUE_KEY = "PNL_OFFLINE_QUEUE_V1";
     let lastSyncErrorReason = "";
 
+    // ==================== TÀI KHOẢN CÁ NHÂN (v3) ====================
+    const AUTH_KEY = "PNL_AUTH_V1"; // sessionStorage: token mất khi đóng tab, KHÔNG đưa vào PNL_INIT_CACHE
+    let authSession = null;
+    try { authSession = JSON.parse(sessionStorage.getItem(AUTH_KEY) || "null"); } catch (e) { authSession = null; }
+    let dsTaiKhoan = [];
+    let donDaChon = new Set();
+    let _nhReqId = null;
+    const TEN_VAI_TRO = { GV: "Giáo viên", ToTruong: "Tổ trưởng", ToPho: "Tổ phó", CoDo: "Cờ đỏ", BCH: "BCH Đoàn", BGH: "BGH / Bí thư Đoàn", Admin: "Quản trị" };
+
+    function getAuthToken() { return authSession && authSession.token ? authSession.token : ""; }
+    function newRequestId() {
+      return (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : "R_" + Date.now() + "_" + Math.random().toString(36).slice(2, 10);
+    }
+    function luuPhien(sess) {
+      authSession = sess;
+      try { sess ? sessionStorage.setItem(AUTH_KEY, JSON.stringify(sess)) : sessionStorage.removeItem(AUTH_KEY); } catch (e) {}
+      capNhatGiaoDienDangNhap();
+    }
+    function xuLyPhanHoiXacThuc(out) {
+      try {
+        if (out && out.hetPhien && authSession) { luuPhien(null); alert("⏰ Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại."); }
+        else if (out && out.canDoiMK) { moFormDoiMatKhau(true); }
+      } catch (e) {}
+    }
+    function capNhatGiaoDienDangNhap() {
+      const out = document.getElementById("authLoggedOut"), inn = document.getElementById("authLoggedIn");
+      if (!out || !inn) return;
+      const dangNhap = !!getAuthToken();
+      out.style.display = dangNhap ? "none" : "block";
+      inn.style.display = dangNhap ? "block" : "none";
+      const legacy = document.getElementById("legacyPassBox");
+      if (legacy) legacy.style.display = dangNhap ? "none" : "block";
+      const legacyDuyet = document.getElementById("legacyDuyetBox");
+      if (legacyDuyet) legacyDuyet.style.display = dangNhap ? "none" : "flex";
+      if (dangNhap) {
+        document.getElementById("authName").textContent = authSession.hoTen || "";
+        document.getElementById("authRole").textContent = TEN_VAI_TRO[authSession.vaiTro] || authSession.vaiTro || "";
+      }
+    }
+    async function taiDanhSachTaiKhoan() {
+      if (dsTaiKhoan.length) return;
+      try {
+        const res = await apiGet("dsTaiKhoan");
+        dsTaiKhoan = (res && res.taiKhoan) || [];
+        const dl = document.getElementById("authUserList");
+        if (!dl) return;
+        dl.innerHTML = "";
+        dsTaiKhoan.forEach(a => { const o = document.createElement("option"); o.value = `${a.hoTen} (${a.maGV})`; dl.appendChild(o); });
+      } catch (e) {}
+    }
+    async function dangNhapUI() {
+      const raw = document.getElementById("authUser").value.trim();
+      const mk = document.getElementById("authPass").value;
+      if (!raw || !mk) { alert("⚠️ Vui lòng chọn tên và nhập mật khẩu!"); return; }
+      let acc = dsTaiKhoan.find(a => `${a.hoTen} (${a.maGV})` === raw);
+      if (!acc) {
+        const hit = dsTaiKhoan.filter(a => removeVietnameseTones(a.hoTen) === removeVietnameseTones(raw));
+        if (hit.length === 1) acc = hit[0];
+        else { alert(hit.length > 1 ? "⚠️ Có nhiều người trùng tên, hãy chọn đúng dòng trong danh sách gợi ý." : "⚠️ Không tìm thấy tên này. Hãy chọn từ danh sách gợi ý."); return; }
+      }
+      const btn = document.getElementById("btnDangNhap");
+      btn.disabled = true; btn.textContent = "Đang đăng nhập...";
+      try {
+        const res = await apiPost("dangNhap", { maGV: acc.maGV, matKhau: mk }, 0);
+        if (res.success) {
+          document.getElementById("authPass").value = "";
+          luuPhien({ token: res.token, hoTen: res.hoTen, vaiTro: res.vaiTro });
+          if (res.batDoiMK) moFormDoiMatKhau(true);
+        } else { alert("❌ " + res.error); }
+      } catch (err) { alert("Lỗi kết nối: " + err.message); }
+      btn.disabled = false; btn.textContent = "Đăng nhập";
+    }
+    async function dangXuatUI() {
+      try { await apiPost("dangXuat", {}, 0); } catch (e) {}
+      luuPhien(null);
+    }
+    function moFormDoiMatKhau(batBuoc) {
+      document.getElementById("pwdModalTitle").textContent = batBuoc ? "🔑 Đổi mật khẩu lần đầu (bắt buộc)" : "🔑 Đổi mật khẩu";
+      ["pwdCu", "pwdMoi", "pwdMoi2"].forEach(id => document.getElementById(id).value = "");
+      document.getElementById("pwdModal").style.display = "flex";
+    }
+    function dongFormDoiMatKhau() { document.getElementById("pwdModal").style.display = "none"; }
+    async function luuMatKhauMoi() {
+      const cu = document.getElementById("pwdCu").value, moi = document.getElementById("pwdMoi").value, moi2 = document.getElementById("pwdMoi2").value;
+      if (moi.length < 6) { alert("⚠️ Mật khẩu mới phải có ít nhất 6 ký tự!"); return; }
+      if (moi !== moi2) { alert("⚠️ Hai lần nhập mật khẩu mới không khớp!"); return; }
+      try {
+        const res = await apiPost("doiMatKhauCaNhan", { matKhauCu: cu, matKhauMoi: moi }, 0);
+        if (res.success) { dongFormDoiMatKhau(); alert("✅ Đã đổi mật khẩu thành công!"); }
+        else { alert("❌ " + res.error); }
+      } catch (err) { alert("Lỗi kết nối: " + err.message); }
+    }
+
     async function fetchJsonWithTimeout(url, options = {}, timeoutMs = 25000) {
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), timeoutMs);
@@ -943,14 +1068,21 @@
 
     async function apiPost(fnName, dataObj, retries = 1) {
       const payload = Object.assign({ fn: fnName }, dataObj);
+      const tk = getAuthToken(); // gắn token tại thời điểm gửi (kể cả khi đồng bộ hàng đợi offline)
+      if (tk) {
+        payload.token = tk;
+        if (payload.payload && typeof payload.payload === "object") payload.payload = Object.assign({}, payload.payload, { token: tk });
+      }
       let lastErr;
       for (let attempt = 0; attempt <= retries; attempt++) {
         try {
-          return await fetchJsonWithTimeout(GAS_API_URL, {
+          const out = await fetchJsonWithTimeout(GAS_API_URL, {
             method: "POST",
             headers: { "Content-Type": "text/plain;charset=utf-8" },
             body: JSON.stringify(payload)
           });
+          xuLyPhanHoiXacThuc(out);
+          return out;
         } catch (err) {
           lastErr = err;
           if (attempt < retries) {
@@ -978,6 +1110,9 @@
     }
 
     function enqueueOfflineAction(fnName, dataObj, moTa) {
+      if (dataObj && dataObj.payload && typeof dataObj.payload === "object" && !dataObj.payload.requestId) {
+        dataObj.payload.requestId = newRequestId();
+      }
       const q = getOfflineQueue();
       q.push({
         id: "Q_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7),
@@ -1022,12 +1157,17 @@
       if (pill) { pill.style.display = "block"; pill.innerText = `🔄 Đang đồng bộ (${q.length})...`; }
 
       const remaining = [];
-      let syncedCount = 0;
+      let syncedCount = 0, canDangNhap = false;
+      const biBoQua = [];
       for (const item of q) {
         try {
           const res = await apiPost(item.fnName, item.dataObj, 0);
           if (res && res.success) {
-            syncedCount++;
+            syncedCount++; // gồm cả duplicate:true — máy chủ đã có bản ghi này rồi
+          } else if (res && (res.hetPhien || res.canDoiMK)) {
+            remaining.push(item); canDangNhap = true; // giữ lại, gửi sau khi đăng nhập lại
+          } else if (res && res.canhBaoTrung) {
+            biBoQua.push(`${item.moTa}: ${res.error}`); // đơn trùng nghiệp vụ → bỏ, báo cho người dùng
           } else if (res && res.error && String(res.error).toLowerCase().includes("mật khẩu")) {
             if (notifyUser) alert(`⚠️ Mục "${item.moTa}" không gửi được: ${res.error}`);
           } else {
@@ -1040,6 +1180,8 @@
       saveOfflineQueue(remaining);
       isFlushingQueue = false;
       updateSyncPillStatus();
+      if (biBoQua.length) alert("ℹ️ Một số mục đã tồn tại trên hệ thống nên không gửi lại:\n- " + biBoQua.join("\n- "));
+      if (canDangNhap && notifyUser) alert("🔐 Còn mục chờ gửi nhưng phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại để gửi.");
 
       if (syncedCount > 0 && notifyUser) {
         alert(`✅ Đã đồng bộ thành công ${syncedCount} báo cáo đang chờ lên hệ thống!`);
@@ -2143,7 +2285,7 @@
     async function submitDayThay(e) {
       e.preventDefault();
       const passChung = document.getElementById("passChungToTruong").value.trim();
-      if (!passChung) { alert("⚠️ Vui lòng nhập Mật khẩu Tổ trưởng / Tổ phó ở ô trên cùng!"); return; }
+      if (!passChung && !getAuthToken()) { alert("⚠️ Vui lòng đăng nhập tài khoản, hoặc nhập Mật khẩu chung Tổ trưởng / Tổ phó ở ô trên cùng!"); return; }
 
       const danhSachBuoi = [];
       let loiValidate = "";
@@ -2197,14 +2339,18 @@
       btn.innerText = "Đang kiểm tra & gửi...";
 
       const payload = {
-        passToTruong: passChung, gvNho: document.getElementById("mGvNho").value,
+        requestId: newRequestId(), passToTruong: passChung, gvNho: document.getElementById("mGvNho").value,
         gvThay: document.getElementById("mGvThay").value, lyDo: document.getElementById("mLyDo").value, danhSachBuoi
       };
 
       const tongTietFallback = danhSachBuoi.reduce((acc, b) => acc + (Number(b.soTiet) || 1), 0);
 
       try {
-        const res = await apiPost("guiBaoCaoDayThay", { payload }, 1);
+        let res = await apiPost("guiBaoCaoDayThay", { payload }, 1);
+        if (res && res.canhBaoTrung && confirm("⚠️ " + res.error)) {
+          payload.forceSubmit = true;
+          res = await apiPost("guiBaoCaoDayThay", { payload }, 1);
+        }
         btn.disabled = false;
         btn.innerText = "📤 Gửi Ban Giám Hiệu Duyệt";
         if (res.success) {
@@ -2278,43 +2424,99 @@
 
     function renderDanhSachDonChoDuyet() {
       const area = document.getElementById("dsDonChoDuyetArea");
+      const ids = new Set((dsDonChoDuyet || []).map(d => d.maDonGoc));
+      donDaChon.forEach(id => { if (!ids.has(id)) donDaChon.delete(id); });
       if (!dsDonChoDuyet || dsDonChoDuyet.length === 0) {
         area.innerHTML = '<div style="font-size:12px; color:#15803d; text-align:center; padding:8px;">✅ Hiện không có đơn dạy thay nào đang chờ duyệt.</div>';
         return;
       }
       area.innerHTML = "";
       const frag = document.createDocumentFragment();
+
+      const head = document.createElement("label");
+      head.style.cssText = "display:flex; align-items:center; gap:6px; font-size:12px; font-weight:700; color:#1e3a8a; margin-bottom:6px;";
+      head.innerHTML = '<input type="checkbox" id="chkChonTatCaDon" style="width:18px; height:18px;"> Chọn tất cả (' + dsDonChoDuyet.length + ' đơn)';
+      head.querySelector("input").addEventListener("change", ev => {
+        donDaChon = ev.target.checked ? new Set(dsDonChoDuyet.map(d => d.maDonGoc)) : new Set();
+        area.querySelectorAll(".chk-don").forEach(c => c.checked = ev.target.checked);
+        capNhatThanhDuyet();
+      });
+      frag.appendChild(head);
+
       dsDonChoDuyet.forEach(don => {
         const buoiLines = (don.chiTietBuoi || []).map(b => `${b.ngayDay} (${b.tiet} - Lớp ${b.lop} - ${b.mon})`).join("; ");
         const card = document.createElement("div");
         card.className = "don-cho-item";
         card.innerHTML = `
-          <div style="font-weight:800; color:#1e3a8a;">${escapeHtml(don.gvThay)} <span style="font-weight:400; color:#475569;">dạy thay</span> ${escapeHtml(don.gvNho)}</div>
-          <div style="font-size:11.5px; color:#334155; margin:3px 0;">📚 <b>${escapeHtml(don.tongTiet)} tiết</b>: ${escapeHtml(buoiLines)}</div>
-          <div style="font-size:11.5px; color:#64748b; margin-bottom:6px;">📝 Lý do: <i>${escapeHtml(don.lyDo)}</i></div>
-          <div style="display:flex; gap:6px;">
+          <label style="display:flex; align-items:flex-start; gap:8px;">
+            <input type="checkbox" class="chk-don" style="width:18px; height:18px; margin-top:2px; flex:none;">
+            <div style="flex:1;">
+              <div style="font-weight:800; color:#1e3a8a;">${escapeHtml(don.gvThay)} <span style="font-weight:400; color:#475569;">dạy thay</span> ${escapeHtml(don.gvNho)}</div>
+              <div style="font-size:11.5px; color:#334155; margin:3px 0;">📚 <b>${escapeHtml(don.tongTiet)} tiết</b>: ${escapeHtml(buoiLines)}</div>
+              <div style="font-size:11.5px; color:#64748b;">📝 Lý do: <i>${escapeHtml(don.lyDo)}</i></div>
+            </div>
+          </label>
+          <div style="display:flex; gap:6px; margin-top:6px;">
             <button type="button" class="btn-approve-don" style="flex:1; padding:6px; background:#059669; color:#fff; border:none; border-bottom:2.5px solid #047857; border-radius:6px; font-weight:700; font-size:12px; cursor:pointer;">✅ Duyệt đơn</button>
             <button type="button" class="btn-reject-don" style="flex:1; padding:6px; background:#dc2626; color:#fff; border:none; border-bottom:2.5px solid #991b1b; border-radius:6px; font-weight:700; font-size:12px; cursor:pointer;">❌ Từ chối</button>
           </div>`;
-        card.querySelector(".btn-approve-don").addEventListener("click", () => xuLyDuyetTrenApp(don.maDonGoc, "approve"));
-        card.querySelector(".btn-reject-don").addEventListener("click", () => xuLyDuyetTrenApp(don.maDonGoc, "reject"));
+        const chk = card.querySelector(".chk-don");
+        chk.checked = donDaChon.has(don.maDonGoc);
+        chk.addEventListener("change", () => {
+          chk.checked ? donDaChon.add(don.maDonGoc) : donDaChon.delete(don.maDonGoc);
+          const all = document.getElementById("chkChonTatCaDon");
+          if (all) all.checked = donDaChon.size === dsDonChoDuyet.length;
+          capNhatThanhDuyet();
+        });
+        card.querySelector(".btn-approve-don").addEventListener("click", () => thucHienDuyet([don.maDonGoc], "approve"));
+        card.querySelector(".btn-reject-don").addEventListener("click", () => thucHienDuyet([don.maDonGoc], "reject"));
         frag.appendChild(card);
       });
+
+      const bar = document.createElement("div");
+      bar.id = "thanhDuyetHangLoat";
+      bar.style.cssText = "position:sticky; bottom:8px; display:none; gap:6px; align-items:center; background:#1e3a8a; color:#fff; padding:8px 10px; border-radius:10px; box-shadow:0 4px 14px rgba(0,0,0,0.25); margin-top:8px;";
+      bar.innerHTML = `<span id="lblSoDonChon" style="flex:1; font-size:12.5px; font-weight:700;"></span>
+        <button type="button" id="btnDuyetNhieu" style="padding:7px 10px; background:#059669; color:#fff; border:none; border-radius:7px; font-weight:700; font-size:12px; cursor:pointer;"></button>
+        <button type="button" id="btnTuChoiNhieu" style="padding:7px 10px; background:#dc2626; color:#fff; border:none; border-radius:7px; font-weight:700; font-size:12px; cursor:pointer;">❌ Từ chối</button>`;
+      bar.querySelector("#btnDuyetNhieu").addEventListener("click", () => thucHienDuyet(Array.from(donDaChon), "approve"));
+      bar.querySelector("#btnTuChoiNhieu").addEventListener("click", () => thucHienDuyet(Array.from(donDaChon), "reject"));
+      frag.appendChild(bar);
       area.appendChild(frag);
+      capNhatThanhDuyet();
     }
 
-    async function xuLyDuyetTrenApp(maDonGoc, hanhDong) {
+    function capNhatThanhDuyet() {
+      const bar = document.getElementById("thanhDuyetHangLoat");
+      if (!bar) return;
+      const n = donDaChon.size;
+      bar.style.display = n > 0 ? "flex" : "none";
+      document.getElementById("lblSoDonChon").textContent = `Đã chọn ${n} đơn`;
+      document.getElementById("btnDuyetNhieu").textContent = `✅ Duyệt ${n} đơn`;
+    }
+
+    // Duyệt 1 hoặc nhiều đơn qua API duyetHangLoat (dùng token nếu đã đăng nhập, ngược lại dùng tên + mật khẩu BGH cũ)
+    async function thucHienDuyet(ids, hanhDong) {
+      if (!ids || !ids.length) return;
+      const token = getAuthToken();
       const nguoiDuyet = document.getElementById("selNguoiDuyetBGH").value;
       const passDuyet = document.getElementById("txtPassDuyetBGH").value;
-      if (!passDuyet) { alert("⚠️ Vui lòng nhập Mật khẩu duyệt của BGH / Bí thư Đoàn!"); return; }
-      if (!confirm(`Xác nhận ${hanhDong === "approve" ? "DUYỆT" : "TỪ CHỐI"} đơn dạy thay này với tư cách ${nguoiDuyet}?`)) return;
+      if (!token && !passDuyet) { alert("⚠️ Vui lòng đăng nhập tài khoản BGH, hoặc nhập Mật khẩu duyệt của BGH / Bí thư Đoàn!"); return; }
+      let ghiChu = "";
+      if (hanhDong === "reject") {
+        ghiChu = (prompt("Nhập lý do từ chối (bắt buộc):") || "").trim();
+        if (!ghiChu) { alert("⚠️ Cần nhập lý do từ chối."); return; }
+      }
+      const tenHd = hanhDong === "approve" ? "DUYỆT" : "TỪ CHỐI";
+      if (!confirm(`Xác nhận ${tenHd} ${ids.length} đơn dạy thay?`)) return;
 
       document.getElementById("dsDonChoDuyetArea").innerHTML = '<div style="font-size:12px; color:#0284c7; text-align:center;">⏳ Đang cập nhật trạng thái...</div>';
       try {
-        const res = await apiPost("duyetDayThayTrenApp", { maDonGoc, hanhDong, nguoiDuyet, passDuyet });
+        const res = await apiPost("duyetHangLoat", { ids, hanhDong, ghiChu, nguoiDuyet, passDuyet }, 0);
         if (res.success) {
           alert(res.message);
-          dsDonChoDuyet = res.updatedTabData ? res.updatedTabData.donChoDuyet : [];
+          ids.forEach(id => donDaChon.delete(id));
+          if (res.updatedTabData) dsDonChoDuyet = res.updatedTabData.donChoDuyet || [];
         } else { alert("❌ " + res.error); }
       } catch (err) {
         alert("Lỗi kết nối: " + err.message);
@@ -2369,7 +2571,7 @@
     async function submitNghiHop(e) {
       e.preventDefault();
       const passChung = document.getElementById("passChungToTruong").value.trim();
-      if (!passChung) { alert("⚠️ Vui lòng nhập Mật khẩu Tổ trưởng / Tổ phó ở ô trên cùng!"); return; }
+      if (!passChung && !getAuthToken()) { alert("⚠️ Vui lòng đăng nhập tài khoản, hoặc nhập Mật khẩu chung Tổ trưởng / Tổ phó ở ô trên cùng!"); return; }
       const toChuyenMon = document.getElementById("nhToMon").value;
       if (!toChuyenMon) { alert("⚠️ Vui lòng chọn Tổ chuyên môn!"); return; }
 
@@ -2377,7 +2579,9 @@
       btn.disabled = true;
       btn.innerText = "⏳ Đang gửi báo cáo...";
 
+      if (!_nhReqId) _nhReqId = newRequestId(); // giữ nguyên ID nếu bấm gửi lại sau lỗi mạng
       const payload = {
+        requestId: _nhReqId,
         passToTruong: passChung,
         ngayHop: document.getElementById("nhNgayHop").value,
         hinhThuc: document.getElementById("nhHinhThuc").value,
@@ -2388,11 +2592,16 @@
       };
 
       try {
-        const res = await apiPost("guiBaoCaoNghiHop", { payload });
+        let res = await apiPost("guiBaoCaoNghiHop", { payload });
+        if (res && res.canhBaoTrung && confirm("⚠️ " + res.error)) {
+          payload.forceSubmit = true;
+          res = await apiPost("guiBaoCaoNghiHop", { payload });
+        }
         btn.disabled = false;
         btn.innerText = "📩 Gửi Báo Cáo Nghỉ Họp";
         if (res.success) {
           alert("✅ " + res.message);
+          _nhReqId = null;
           document.getElementById("nhGvNghi").value = ""; document.getElementById("nhToMon").value = ""; document.getElementById("nhLyDo").value = "";
         } else { alert("❌ Lỗi: " + res.error); }
       } catch (err) { btn.disabled = false; btn.innerText = "📩 Gửi Báo Cáo Nghỉ Họp"; alert("Lỗi kết nối: " + err.message); }
@@ -3262,6 +3471,8 @@
       container.innerHTML = html;
     }
     const debouncedRenderBangTheoDoiNghiHop = debounce(renderBangTheoDoiNghiHop, 150);
+  
+    capNhatGiaoDienDangNhap(); // khôi phục trạng thái đăng nhập từ sessionStorage khi mở lại trang
   </script>
 </body>
 </html>
