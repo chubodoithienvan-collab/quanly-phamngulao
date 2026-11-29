@@ -1,24 +1,127 @@
 <!DOCTYPE html>
-<html>
-<head><meta charset="UTF-8"><title>Test API</title></head>
-<body style="font-family:sans-serif; padding:20px;">
-  <h2>Test Kết Nối API</h2>
-  <button onclick="loadData()" style="padding:10px 20px; font-size:16px; cursor:pointer;">Gọi API (fn=init)</button>
-  <pre id="result" style="background:#eee; padding:15px; margin-top:20px; white-space:pre-wrap;">Chưa có dữ liệu...</pre>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>THPT Phạm Ngũ Lão</title>
+  <style>
+    body { font-family: sans-serif; background: #f1f5f9; padding: 15px; margin: 0; }
+    .container { max-width: 600px; margin: 0 auto; }
+    .header { background: #1e3a8a; color: white; padding: 15px; border-radius: 10px; text-align: center; margin-bottom: 10px; font-weight: bold; }
+    .status-pill { position: fixed; top: 5px; left: 5px; background: #334155; color: #93c5fd; font-size: 11px; padding: 4px 8px; border-radius: 10px; cursor: pointer; z-index: 999; }
+    .card { background: white; padding: 15px; border-radius: 10px; margin-bottom: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+    input, button { width: 100%; padding: 10px; margin: 5px 0; box-sizing: border-box; border-radius: 6px; border: 1px solid #cbd5e1; }
+    button { background: #2563eb; color: white; border: none; font-weight: bold; cursor: pointer; }
+    button:active { background: #1d4ed8; }
+    #log { background: #1e293b; color: #10b981; padding: 10px; font-family: monospace; font-size: 12px; border-radius: 6px; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <div id="syncStatusPill" class="status-pill" onclick="syncData()">⚡ Đang tải dữ liệu...</div>
+  
+  <div class="container">
+    <div class="header">HỆ THỐNG THPT PHẠM NGŨ LÃO</div>
+
+    <!-- KHU VỰC ĐĂNG NHẬP -->
+    <div class="card" id="loginBox">
+      <h3 style="margin-top:0; color:#1e3a8a;">Đăng nhập Tổ trưởng/Tổ phó</h3>
+      <input type="text" id="username" placeholder="Tên của bạn (VD: Nguyễn Văn A)">
+      <input type="password" id="password" placeholder="Mật khẩu">
+      <button onclick="dangNhap()">Đăng nhập</button>
+    </div>
+
+    <div class="card" id="userBox" style="display:none; text-align:center; background:#dcfce7; color:#166534;">
+      <div>✅ Đã đăng nhập: <b id="lblUser"></b></div>
+      <button onclick="dangXuat()" style="background:#ef4444; margin-top:10px;">Đăng xuất</button>
+    </div>
+
+    <!-- KHU VỰC TEST DỮ LIỆU -->
+    <div class="card">
+      <h3 style="margin-top:0;">Kết quả đồng bộ</h3>
+      <div id="log">Đang chờ dữ liệu từ Google Apps Script...</div>
+      <button onclick="syncData()" style="margin-top:10px; background:#10b981;">Tải lại dữ liệu</button>
+    </div>
+  </div>
 
   <script>
-    const API_URL = "https://script.google.com/macros/s/AKfycbz1CqJCMTzE12FypQyzrwWImfVThxNS6kGmUyTWrR8--0Ldv9xYttqCPPd3S6yCd9B6Rg/exec";
+    const GAS_API_URL = "https://script.google.com/macros/s/AKfycbz1CqJCMTzE12FypQyzrwWImfVThxNS6kGmUyTWrR8--0Ldv9xYttqCPPd3S6yCd9B6Rg/exec";
+    const logBox = document.getElementById("log");
+    const statusPill = document.getElementById("syncStatusPill");
 
-    async function loadData() {
-      const resBox = document.getElementById("result");
-      resBox.innerText = "Đang tải...";
+    // Hàm chạy ngay khi mở trang
+    window.onload = () => {
+      syncData();
+      taiDanhSachTaiKhoan();
+    };
+
+    // Gọi API test dữ liệu
+    async function syncData() {
+      statusPill.innerText = "⚡ Đang đồng bộ...";
+      logBox.innerText = "Đang gọi API...";
       try {
-        const response = await fetch(API_URL + "?fn=init");
-        const data = await response.json();
-        resBox.innerText = "KẾT QUẢ TỪ API:\n" + JSON.stringify(data, null, 2).substring(0, 1000) + "...\n\n✅ Nếu bạn thấy chữ này, nghĩa là API hoạt động tốt và lỗi nằm ở file index.html cũ.";
-      } catch (error) {
-        resBox.innerText = "❌ LỖI KHI GỌI API:\n" + error.message;
+        const res = await fetch(GAS_API_URL + "?fn=init&_t=" + Date.now());
+        const data = await res.json();
+        
+        if (data && data.success) {
+          statusPill.innerText = "✅ Đã đồng bộ";
+          logBox.innerText = "KẾT NỐI THÀNH CÔNG!\n";
+          logBox.innerText += "- Số giáo viên: " + (data.danhSach ? data.danhSach.length : 0) + "\n";
+          logBox.innerText += "- Ngày: " + data.ngayHomNay;
+          statusPill.style.background = "#065f46";
+        } else {
+          statusPill.innerText = "⚠️ Lỗi dữ liệu";
+          logBox.innerText = "Lỗi phản hồi: " + JSON.stringify(data);
+        }
+      } catch (err) {
+        statusPill.innerText = "❌ Lỗi kết nối";
+        logBox.innerText = "Lỗi fetch: " + err.message;
+        statusPill.style.background = "#991b1b";
       }
+    }
+
+    // Tải danh sách tài khoản
+    let dsTaiKhoan = [];
+    async function taiDanhSachTaiKhoan() {
+      try {
+        const res = await fetch(GAS_API_URL + "?fn=dsTaiKhoan");
+        const data = await res.json();
+        if (data && data.success) dsTaiKhoan = data.taiKhoan;
+      } catch (e) {}
+    }
+
+    // Đăng nhập
+    async function dangNhap() {
+      const userVal = document.getElementById("username").value.trim();
+      const passVal = document.getElementById("password").value;
+      if (!userVal || !passVal) { alert("Nhập đủ tên và mật khẩu!"); return; }
+      
+      const acc = dsTaiKhoan.find(a => a.hoTen.toLowerCase().includes(userVal.toLowerCase()));
+      if (!acc) { alert("Không tìm thấy tên này trong hệ thống!"); return; }
+
+      try {
+        const res = await fetch(GAS_API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ fn: "dangNhap", maGV: acc.maGV, matKhau: passVal })
+        });
+        const data = await res.json();
+        if (data.success) {
+          document.getElementById("loginBox").style.display = "none";
+          document.getElementById("userBox").style.display = "block";
+          document.getElementById("lblUser").innerText = data.hoTen;
+          sessionStorage.setItem("PNL_TOKEN", data.token);
+          alert("Đăng nhập thành công!");
+        } else {
+          alert("Lỗi: " + data.error);
+        }
+      } catch (e) { alert("Lỗi kết nối: " + e.message); }
+    }
+
+    function dangXuat() {
+      sessionStorage.removeItem("PNL_TOKEN");
+      document.getElementById("loginBox").style.display = "block";
+      document.getElementById("userBox").style.display = "none";
+      document.getElementById("password").value = "";
     }
   </script>
 </body>
