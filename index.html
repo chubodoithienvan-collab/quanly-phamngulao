@@ -1479,6 +1479,7 @@
 
     function renderDatalistGv() {
       const dl = document.getElementById("gvListThay");
+      if (!dl) return;
       dl.innerHTML = "";
       const frag = document.createDocumentFragment();
       db.forEach(t => {
@@ -2938,6 +2939,8 @@
       html += `</tbody></table></div>`;
       container.innerHTML = html;
     }
+
+    const debouncedRenderBangTheoDoiDayThay = debounce(renderBangTheoDoiDayThay, 150);
 
     // ==================== TAB 14: BẢNG THEO DÕI NGHỈ HỌP TRỰC TUYẾN ====================
     let dsTheoDoiNghiHop = [];
