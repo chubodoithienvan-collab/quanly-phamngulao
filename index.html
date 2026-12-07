@@ -323,15 +323,6 @@
             <div id="gvNhoAutocompleteList" class="autocomplete-list"></div>
           </div>
 
-          <div class="form-group" style="position:relative;">
-            <label>Giáo viên nhận dạy thay (*):</label>
-            <div style="display:flex; gap:4px;">
-              <input type="text" id="mGvThay" class="form-control" style="background:#fff;" placeholder="Gõ tên giáo viên dạy thay (không dấu)..." autocomplete="off" required>
-              <button type="button" onclick="xoaGvThay()" style="border:1px solid #cbd5e1; background:#f1f5f9; padding:0 10px; border-radius:8px; cursor:pointer;">✕</button>
-            </div>
-            <div id="gvThayAutocompleteList" class="autocomplete-list"></div>
-          </div>
-
           <label style="font-size:12px; font-weight:700; color:#1e3a8a; margin-bottom:4px; display:block;">Danh sách các buổi dạy thay trong tuần:</label>
           <div id="buoiContainer"></div>
           <button type="button" class="btn-add-buoi" onclick="themBuoiDayThay()">+ Thêm buổi dạy thay</button>
@@ -586,28 +577,7 @@
           </div>
         </div>
 
-        <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:6px; margin-bottom:10px; text-align:center;">
-          <div style="background:#dcfce7; border:1px solid #86efac; border-radius:8px; padding:6px 4px;">
-            <div style="font-size:10.5px; color:#166534; font-weight:700;">✅ Đã duyệt</div>
-            <div id="kpiDtDaDuyet" style="font-size:12px; color:#15803d; font-weight:800; margin-top:2px;">0 tiết (0 buổi)</div>
-          </div>
-          <div style="background:#fef9c3; border:1px solid #fde047; border-radius:8px; padding:6px 4px;">
-            <div style="font-size:10.5px; color:#854d0e; font-weight:700;">⏳ Chờ duyệt</div>
-            <div id="kpiDtChoDuyet" style="font-size:12px; color:#a16207; font-weight:800; margin-top:2px;">0 tiết (0 buổi)</div>
-          </div>
-          <div style="background:#fee2e2; border:1px solid #fca5a5; border-radius:8px; padding:6px 4px;">
-            <div style="font-size:10.5px; color:#991b1b; font-weight:700;">❌ Từ chối</div>
-            <div id="kpiDtTuChoi" style="font-size:12px; color:#b91c1c; font-weight:800; margin-top:2px;">0 tiết (0 buổi)</div>
-          </div>
-        </div>
-
         <div style="display:flex; gap:6px; margin-bottom:8px; flex-wrap:wrap;">
-          <select id="dtFilterTrangThai" class="form-control" style="flex:1; min-width:110px; font-size:12px; padding:6px;" onchange="renderBangTheoDoiDayThay()">
-            <option value="ALL">Tất cả trạng thái</option>
-            <option value="da_duyet">✅ Đã duyệt</option>
-            <option value="cho_duyet">⏳ Chờ duyệt</option>
-            <option value="tu_choi">❌ Từ chối</option>
-          </select>
           <input type="text" id="dtFilterGv" class="form-control" style="flex:1.2; min-width:120px; font-size:12px; padding:6px;" placeholder="Lọc tên GV..." oninput="debouncedRenderBangTheoDoiDayThay()">
           <input type="text" id="dtFilterLopMon" class="form-control" style="flex:1; min-width:100px; font-size:12px; padding:6px;" placeholder="Lọc lớp / môn..." oninput="debouncedRenderBangTheoDoiDayThay()">
         </div>
@@ -1581,8 +1551,6 @@
     // ==================== TỔ TRƯỞNG / TỔ PHÓ CM (DẠY THAY & NGHỈ HỌP) ====================
     const gvNhoInput = document.getElementById("mGvNho");
     const gvNhoListDiv = document.getElementById("gvNhoAutocompleteList");
-    const gvThayInput = document.getElementById("mGvThay");
-    const gvThayListDiv = document.getElementById("gvThayAutocompleteList");
 
     let selectedGvNhoObj = null;
     let danhSachMonGvNho = [];
@@ -1802,21 +1770,22 @@
       capNhatDanhSachMonCacBuoi(item);
     });
 
-    ganGoiYKhongDau(gvThayInput, gvThayListDiv, function(item) {
-      gvThayInput.value = item.hoTen;
-    });
+    function ganGoiYGvThayTheoTiet(card) {
+      if (!card) return;
+      card.querySelectorAll(".b-gv-thay-tiet").forEach(inputEl => {
+        const wrap = inputEl.closest(".b-lop-tiet-wrap");
+        const listDivEl = wrap ? wrap.querySelector(".b-gv-thay-autocomplete") : null;
+        ganGoiYKhongDau(inputEl, listDivEl, function(item) {
+          inputEl.value = item.hoTen;
+        });
+      });
+    }
 
     function xoaGvNho() {
       gvNhoInput.value = "";
       gvNhoListDiv.style.display = "none";
       capNhatDanhSachMonCacBuoi(null, "");
       gvNhoInput.focus();
-    }
-
-    function xoaGvThay() {
-      gvThayInput.value = "";
-      gvThayListDiv.style.display = "none";
-      gvThayInput.focus();
     }
 
     function layGiaTriMonCuaBuoi(card) {
@@ -1841,6 +1810,7 @@
         const cb = card.querySelector(`.b-tiet-cb[value="${t}"]`);
         const wrap = card.querySelector(`.b-lop-tiet-wrap[data-tiet="${t}"]`);
         const inp = card.querySelector(`.b-lop-tiet[data-tiet="${t}"]`);
+        const inpGvThay = card.querySelector(`.b-gv-thay-tiet[data-tiet="${t}"]`);
         const isChecked = cb ? cb.checked : false;
         if (wrap) {
           wrap.style.opacity = isChecked ? "1" : "0.55";
@@ -1853,6 +1823,11 @@
           } else if (!inp.value.trim() && lopChinhVal) {
             inp.value = lopChinhVal;
           }
+        }
+        if (inpGvThay) {
+          inpGvThay.disabled = !isChecked;
+          inpGvThay.required = isChecked;
+          if (!isChecked) inpGvThay.value = "";
         }
       }
 
@@ -1910,14 +1885,16 @@
         </div>
         <div style="margin-bottom:6px;">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px; gap:6px; flex-wrap:wrap;">
-            <label style="font-size:11px; font-weight:700; color:#047857; margin:0;">Lớp dạy thay theo từng tiết (Tiết 1 → Tiết 5):</label>
+            <label style="font-size:11px; font-weight:700; color:#047857; margin:0;">Phân công từng tiết: Lớp và GV nhận dạy thay</label>
             <input type="text" class="b-lop-chinh" placeholder="Điền nhanh lớp chung (vd: 10C8)..." oninput="apDungLopChungChoCard(this.closest('.buoi-card'), this.value)" style="font-size:11px; padding:3px 7px; border:1px solid #93c5fd; border-radius:6px; background:#fff; width:175px;">
           </div>
-          <div style="display:grid; grid-template-columns:repeat(5, 1fr); gap:4px;">
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(145px, 1fr)); gap:6px;">
             ${[1, 2, 3, 4, 5].map(t => `
-              <div class="b-lop-tiet-wrap" data-tiet="${t}" style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:6px; padding:4px 3px; text-align:center;">
-                <div style="font-size:10px; font-weight:800; color:#334155; margin-bottom:2px;">Tiết ${t}</div>
-                <input type="text" class="form-control b-lop-tiet" data-tiet="${t}" placeholder="Lớp" style="background:#fff; padding:4px 3px; font-size:11.5px; text-align:center;">
+              <div class="b-lop-tiet-wrap" data-tiet="${t}" style="position:relative; background:#f8fafc; border:1px solid #cbd5e1; border-radius:6px; padding:6px;">
+                <div style="font-size:10.5px; font-weight:800; color:#334155; margin-bottom:4px; text-align:center;">Tiết ${t}</div>
+                <input type="text" class="form-control b-lop-tiet" data-tiet="${t}" placeholder="Lớp" style="background:#fff; padding:5px; font-size:11.5px; text-align:center; margin-bottom:4px;">
+                <input type="text" class="form-control b-gv-thay-tiet" data-tiet="${t}" placeholder="GV dạy thay (gõ không dấu)" autocomplete="off" style="background:#fff; padding:5px; font-size:11.5px;">
+                <div class="autocomplete-list b-gv-thay-autocomplete"></div>
               </div>
             `).join("")}
           </div>
@@ -1926,6 +1903,7 @@
       `;
       document.getElementById("buoiContainer").appendChild(div);
       renderOptionsMonChoSelect(div.querySelector(".b-mon-select"), dsMonHienTai, monMacDinh);
+      ganGoiYGvThayTheoTiet(div);
       dongBoOLopTheoTiet(div);
     }
 
@@ -1964,6 +1942,7 @@
 
       const danhSachBuoi = [];
       let loiValidate = "";
+      const phanCongDaNhap = new Set();
 
       document.querySelectorAll(".buoi-card").forEach((c, idx) => {
         if (loiValidate) return;
@@ -1979,13 +1958,28 @@
         const chiTietTietLop = [];
         for (const t of checkedTiet) {
           const inpLop = c.querySelector(`.b-lop-tiet[data-tiet="${t}"]`);
+          const inpGvThay = c.querySelector(`.b-gv-thay-tiet[data-tiet="${t}"]`);
           const lopT = inpLop ? inpLop.value.trim() : "";
+          const gvThayT = inpGvThay ? inpGvThay.value.trim() : "";
           if (!lopT) {
             loiValidate = `⚠️ Buổi dạy ${idx + 1}: Vui lòng điền lớp dạy thay cho Tiết ${t}!`;
             if (inpLop) inpLop.focus();
             return;
           }
-          chiTietTietLop.push({ tiet: t, lop: lopT });
+          if (!gvThayT) {
+            loiValidate = `⚠️ Buổi dạy ${idx + 1}: Vui lòng chọn giáo viên nhận dạy thay cho Tiết ${t}!`;
+            if (inpGvThay) inpGvThay.focus();
+            return;
+          }
+
+          const keyTrung = `${ngayDay}|${t}|${removeVietnameseTones(gvThayT)}`;
+          if (phanCongDaNhap.has(keyTrung)) {
+            loiValidate = `⚠️ ${gvThayT} đang được phân công trùng vào Tiết ${t} ngày ${ngayDay}. Vui lòng kiểm tra lại.`;
+            if (inpGvThay) inpGvThay.focus();
+            return;
+          }
+          phanCongDaNhap.add(keyTrung);
+          chiTietTietLop.push({ tiet: t, lop: lopT, gvThay: gvThayT });
         }
 
         // Gom các tiết liên tiếp có cùng lớp để hiển thị gọn gàng
@@ -2016,7 +2010,7 @@
 
       const payload = {
         passToTruong: passChung, gvNho: document.getElementById("mGvNho").value,
-        gvThay: document.getElementById("mGvThay").value, lyDo: document.getElementById("mLyDo").value, danhSachBuoi
+        lyDo: document.getElementById("mLyDo").value, danhSachBuoi
       };
 
       try {
@@ -2027,7 +2021,7 @@
           alert("✅ Đã lưu báo cáo dạy thay thành công!");
           if (res.updatedTabData) { dsDonChoDuyet = res.updatedTabData.donChoDuyet || []; dbDanhBa = res.updatedTabData.danhBa || []; }
           hienThiNutZaloBaoBGH(payload, res.tongTietDon, window.location.href);
-          document.getElementById("mGvNho").value = ""; document.getElementById("mGvThay").value = ""; document.getElementById("mLyDo").value = "";
+          document.getElementById("mGvNho").value = ""; document.getElementById("mLyDo").value = "";
           capNhatDanhSachMonCacBuoi(null, "");
           document.getElementById("buoiContainer").innerHTML = ""; buoiCount = 0; themBuoiDayThay();
         } else { alert("❌ Lỗi: " + res.error); }
@@ -2037,8 +2031,18 @@
     function hienThiNutZaloBaoBGH(payload, tongTietDon, webAppUrl) {
       const box = document.getElementById("zaloDayThaySuccessBox");
       const btnWrap = document.getElementById("zaloDayThayButtons");
-      let msg = `[BÁO CÁO DẠY THAY - THPT PHẠM NGŨ LÃO]\n- GV nhờ dạy: ${payload.gvNho}\n- GV dạy thay: ${payload.gvThay}\n- Tổng số tiết: ${tongTietDon} tiết (${payload.danhSachBuoi.length} buổi)\n`;
-      payload.danhSachBuoi.forEach((b, i) => { msg += `  + Buổi ${i + 1}: ${b.ngayDay} (${b.tiet}) - Lớp ${b.lop} (${b.mon})\n`; });
+      let msg = `[BÁO CÁO DẠY THAY - THPT PHẠM NGŨ LÃO]\n- GV nhờ dạy: ${payload.gvNho}\n- Tổng số tiết: ${tongTietDon} tiết (${payload.danhSachBuoi.length} buổi)\n`;
+      payload.danhSachBuoi.forEach((b, i) => {
+        const chiTietTiet = Array.isArray(b.chiTietTietLop) ? b.chiTietTietLop : [];
+        if (chiTietTiet.length > 0) {
+          chiTietTiet.forEach(ct => {
+            msg += `  + Buổi ${i + 1}: ${b.ngayDay} (Tiết ${ct.tiet}) - Lớp ${ct.lop} (${b.mon}) - GV thay: ${ct.gvThay}\n`;
+          });
+        } else {
+          // Tương thích với payload cũ có một GV thay dùng chung.
+          msg += `  + Buổi ${i + 1}: ${b.ngayDay} (${b.tiet}) - Lớp ${b.lop} (${b.mon})\n`;
+        }
+      });
       msg += `- Lý do: ${payload.lyDo}\n👉 Duyệt trực tiếp tại App: ${webAppUrl}`;
 
       btnWrap.innerHTML = "";
@@ -2092,11 +2096,11 @@
       area.innerHTML = "";
       const frag = document.createDocumentFragment();
       dsDonChoDuyet.forEach(don => {
-        const buoiLines = (don.chiTietBuoi || []).map(b => `${b.ngayDay} (${b.tiet} - Lớp ${b.lop} - ${b.mon})`).join("; ");
+        const buoiLines = (don.chiTietBuoi || []).map(b => `${b.ngayDay} (${b.tiet} - Lớp ${b.lop} - ${b.mon} - GV thay: ${b.gvThay || don.gvThay || "—"})`).join("; ");
         const card = document.createElement("div");
         card.className = "don-cho-item";
         card.innerHTML = `
-          <div style="font-weight:800; color:#1e3a8a;">${escapeHtml(don.gvThay)} <span style="font-weight:400; color:#475569;">dạy thay</span> ${escapeHtml(don.gvNho)}</div>
+          <div style="font-weight:800; color:#1e3a8a;">${escapeHtml(don.gvNho)} <span style="font-weight:400; color:#475569;">nhờ dạy thay</span></div>
           <div style="font-size:11.5px; color:#334155; margin:3px 0;">📚 <b>${escapeHtml(don.tongTiet)} tiết</b>: ${escapeHtml(buoiLines)}</div>
           <div style="font-size:11.5px; color:#64748b; margin-bottom:6px;">📝 Lý do: <i>${escapeHtml(don.lyDo)}</i></div>
           <div style="display:flex; gap:6px;">
@@ -2903,55 +2907,27 @@
       const container = document.getElementById("dtTableContainer");
       if (!container) return;
 
-      const fTrangThai = document.getElementById("dtFilterTrangThai")?.value || "ALL";
       const fGv = removeVietnameseTones(document.getElementById("dtFilterGv")?.value || "");
       const fLopMon = removeVietnameseTones(document.getElementById("dtFilterLopMon")?.value || "");
 
-      let tDaDuyet = 0, bDaDuyet = 0;
-      let tChoDuyet = 0, bChoDuyet = 0;
-      let tTuChoi = 0, bTuChoi = 0;
-
       const filtered = dsTheoDoiDayThay.filter(item => {
-        const stRaw = removeVietnameseTones(item.trangThai || "");
-        const stCode = stRaw.includes("da duyet") || stRaw === "approved" ? "da_duyet"
-                     : (stRaw.includes("tu choi") || stRaw === "rejected" ? "tu_choi" : "cho_duyet");
-        const soTiet = Number(item.soTiet) || 1;
-
-        if (stCode === "da_duyet") { tDaDuyet += soTiet; bDaDuyet++; }
-        else if (stCode === "tu_choi") { tTuChoi += soTiet; bTuChoi++; }
-        else { tChoDuyet += soTiet; bChoDuyet++; }
-
-        if (fTrangThai !== "ALL" && stCode !== fTrangThai) return false;
         if (fGv && !removeVietnameseTones(`${item.gvNho || ""} ${item.gvThay || ""}`).includes(fGv)) return false;
         if (fLopMon && !removeVietnameseTones(`${item.lop || ""} ${item.mon || ""}`).includes(fLopMon)) return false;
         return true;
       });
-
-      document.getElementById("kpiDtDaDuyet").innerText = `${tDaDuyet} tiết (${bDaDuyet} buổi)`;
-      document.getElementById("kpiDtChoDuyet").innerText = `${tChoDuyet} tiết (${bChoDuyet} buổi)`;
-      document.getElementById("kpiDtTuChoi").innerText = `${tTuChoi} tiết (${bTuChoi} buổi)`;
 
       if (filtered.length === 0) {
         container.innerHTML = '<div class="placeholder-state">Không có dữ liệu dạy thay phù hợp với bộ lọc hiện tại.</div>';
         return;
       }
 
-      let html = `<div class="week-table-scroll"><table class="week-table"><thead><tr><th>Ngày / Tiết</th><th>Lớp - Môn</th><th>GV Nhờ ➔ GV Thay</th><th>Trạng thái</th></tr></thead><tbody>`;
+      let html = `<div class="week-table-scroll"><table class="week-table"><thead><tr><th>Ngày / Tiết</th><th>Lớp - Môn</th><th>GV Nhờ ➔ GV Thay</th></tr></thead><tbody>`;
       filtered.forEach(item => {
-        const stRaw = removeVietnameseTones(item.trangThai || "");
-        let badge = `<span style="background:#fef9c3; color:#854d0e; padding:2px 6px; border-radius:6px; font-size:11px; font-weight:700;">⏳ Chờ duyệt</span>`;
-        if (stRaw.includes("da duyet") || stRaw === "approved") {
-          badge = `<span style="background:#dcfce7; color:#166534; padding:2px 6px; border-radius:6px; font-size:11px; font-weight:700;">✅ Đã duyệt</span>`;
-        } else if (stRaw.includes("tu choi") || stRaw === "rejected") {
-          badge = `<span style="background:#fee2e2; color:#991b1b; padding:2px 6px; border-radius:6px; font-size:11px; font-weight:700;">❌ Từ chối</span>`;
-        }
-
         html += `
           <tr>
             <td style="text-align:center;"><b>${escapeHtml(item.ngayDay || "")}</b><br><span style="font-size:11px; color:#475569;">${escapeHtml(item.tiet || "")} (${escapeHtml(item.soTiet || 1)}t)</span></td>
             <td style="text-align:center;"><b>${escapeHtml(item.lop || "")}</b><br><span style="font-size:11px; color:#1e40af;">${escapeHtml(item.mon || "")}</span></td>
             <td><span style="color:#64748b;">${escapeHtml(item.gvNho || "")}</span><br>➔ <b style="color:#047857;">${escapeHtml(item.gvThay || "")}</b></td>
-            <td style="text-align:center;">${badge}${item.nguoiDuyet ? `<div style="font-size:10px; color:#64748b; margin-top:2px;">${escapeHtml(item.nguoiDuyet)}</div>` : ""}</td>
           </tr>`;
       });
       html += `</tbody></table></div>`;
